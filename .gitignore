@@ -1,0 +1,36 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Runtime Databases, Vector Stores, Backups & Raw PDFs
+data/chroma/
+data/fastembed_cache/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/pdfs/**/*.pdf
+backups/
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db

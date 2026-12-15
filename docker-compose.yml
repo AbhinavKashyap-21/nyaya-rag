@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nyaya-rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      NYAYA_DB_PATH: /app/data/db/nyaya_rag.db
+      NYAYA_CHROMA_DIR: /app/data/chroma
+      NYAYA_EVAL_DATASET: /app/evals/golden_set.json
+      NYAYA_ADK_MODEL: ${NYAYA_ADK_MODEL:-gemini-3.5-flash-lite}
+      NYAYA_DEFAULT_TOP_K: ${NYAYA_DEFAULT_TOP_K:-5}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    volumes:
+      - nyaya_chroma:/app/data/chroma
+      - nyaya_sqlite:/app/data/db
+      - ./evals:/app/evals:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  nyaya_chroma:
+  nyaya_sqlite:

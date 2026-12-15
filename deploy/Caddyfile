@@ -1,0 +1,39 @@
+{
+  admin off
+}
+
+{$NYAYA_SITE_ADDRESS::80} {
+  encode gzip zstd
+
+  header {
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    -Server
+  }
+
+  request_body {
+    max_size 64KB
+  }
+
+  handle_path /api/* {
+    reverse_proxy api:8000 {
+      header_up X-Real-IP {remote_host}
+      header_up X-Forwarded-For {remote_host}
+    }
+  }
+
+  @backend_routes path /query /evals /evals/* /health /chunks/* /corpus/* /crosswalk
+  handle @backend_routes {
+    reverse_proxy api:8000 {
+      header_up X-Real-IP {remote_host}
+      header_up X-Forwarded-For {remote_host}
+    }
+  }
+
+  handle {
+    root * /srv
+    try_files {path} /index.html
+    file_server
+  }
+}

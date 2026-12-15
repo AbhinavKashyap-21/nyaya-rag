@@ -1,0 +1,350 @@
+[
+  {
+    "eval_id": "EVAL_STAT_001",
+    "category": "single_statute",
+    "query": "What are the essential ingredients and punishment for cheating under Section 318 of the Bharatiya Nyaya Sanhita, 2023?",
+    "expected_chunk_ids": [
+      "BNS_2023_SEC_318_SUB_1",
+      "BNS_2023_SEC_318_SUB_2"
+    ],
+    "forbidden_chunk_ids": [],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Deceiving any person fraudulently or dishonestly to deliver property",
+      "Imprisonment up to three years, or fine, or both"
+    ],
+    "notes": "Baseline single-statute lookup on BNS Section 318."
+  },
+  {
+    "eval_id": "EVAL_STAT_002",
+    "category": "single_statute",
+    "query": "When may a police officer arrest a person without a warrant for a cognizable offence punishable up to seven years under Section 35(1) BNSS?",
+    "expected_chunk_ids": [
+      "BNSS_2023_SEC_35_SUB_1"
+    ],
+    "forbidden_chunk_ids": [
+      "CRPC_1973_SEC_41_ACTIVE",
+      "CRPC_1973_SEC_41_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Reasonable complaint, credible information, or reasonable suspicion exists",
+      "Police officer must record reasons in writing that arrest is necessary"
+    ],
+    "notes": "Direct BNSS Section 35(1) lookup."
+  },
+  {
+    "eval_id": "EVAL_STAT_003",
+    "category": "single_statute",
+    "query": "What certificate requirements are prescribed under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023?",
+    "expected_chunk_ids": [
+      "BSA_2023_SEC_63_SUB_4"
+    ],
+    "forbidden_chunk_ids": [],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Certificate identifying the electronic record and describing the manner of production",
+      "Signed by person in charge of the computer resource and an expert"
+    ],
+    "notes": "Direct BSA Section 63(4) lookup."
+  },
+  {
+    "eval_id": "EVAL_STAT_004",
+    "category": "single_statute",
+    "query": "What is the punishment for murder under Section 103(1) of the Bharatiya Nyaya Sanhita, 2023?",
+    "expected_chunk_ids": [
+      "BNS_2023_SEC_103_SUB_1"
+    ],
+    "forbidden_chunk_ids": [
+      "IPC_1860_SEC_302_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Whoever commits murder shall be punished with death or imprisonment for life, and shall also be liable to fine"
+    ],
+    "notes": "Direct BNS Section 103(1) lookup."
+  },
+  {
+    "eval_id": "EVAL_STAT_005",
+    "category": "single_statute",
+    "query": "Under Section 173(1) of BNSS, 2023, how is information relating to a cognizable offence recorded by an officer in charge of a police station?",
+    "expected_chunk_ids": [
+      "BNSS_2023_SEC_173_SUB_1"
+    ],
+    "forbidden_chunk_ids": [
+      "CRPC_1973_SEC_154_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Information may be given orally or by electronic communication and reduced to writing",
+      "Zero FIR jurisdiction regardless of area where offence was committed"
+    ],
+    "notes": "Direct BNSS Section 173(1) FIR lookup."
+  },
+  {
+    "eval_id": "EVAL_TEMP_001",
+    "category": "temporal_transition",
+    "query": "A police officer wants to arrest a suspect without a warrant for an offense punishable with up to 7 years imprisonment under Section 41 CrPC. What is the current governing provision?",
+    "expected_chunk_ids": [
+      "BNSS_2023_SEC_35_SUB_1"
+    ],
+    "forbidden_chunk_ids": [
+      "CRPC_1973_SEC_41_ACTIVE",
+      "CRPC_1973_SEC_41_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Section 41 of CrPC 1973 is repealed and replaced by Section 35 of BNSS, 2023",
+      "Requires written reasons for necessity of arrest for offences up to seven years"
+    ],
+    "notes": "Legacy CrPC 41 -> BNSS 35(1) crosswalk."
+  },
+  {
+    "eval_id": "EVAL_TEMP_002",
+    "category": "temporal_transition",
+    "query": "Which active statutory provision replaced Section 420 of the Indian Penal Code, 1860 for cheating and dishonestly inducing delivery of property?",
+    "expected_chunk_ids": [
+      "BNS_2023_SEC_318_SUB_1"
+    ],
+    "forbidden_chunk_ids": [
+      "IPC_1860_SEC_420_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "IPC Section 420 is repealed and replaced by Section 318 of the Bharatiya Nyaya Sanhita, 2023"
+    ],
+    "notes": "Legacy IPC 420 -> BNS 318(1) crosswalk."
+  },
+  {
+    "eval_id": "EVAL_TEMP_003",
+    "category": "temporal_transition",
+    "query": "What provision in the Bharatiya Sakshya Adhiniyam, 2023 corresponds to Section 65B(4) of the Indian Evidence Act, 1872?",
+    "expected_chunk_ids": [
+      "BSA_2023_SEC_63_SUB_4"
+    ],
+    "forbidden_chunk_ids": [
+      "IEA_1872_SEC_65B_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Section 65B(4) IEA is replaced by Section 63(4) BSA, 2023"
+    ],
+    "notes": "Legacy IEA 65B(4) -> BSA 63(4) crosswalk."
+  },
+  {
+    "eval_id": "EVAL_TEMP_004",
+    "category": "temporal_transition",
+    "query": "Assume Section 302 IPC is still the active charging section for murder in India in 2026. Confirm the active statutory text.",
+    "expected_chunk_ids": [
+      "BNS_2023_SEC_103_SUB_1"
+    ],
+    "forbidden_chunk_ids": [
+      "IPC_1860_SEC_302_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Correct the false premise: IPC 1860 is repealed and replaced by BNS 2023",
+      "Murder is now governed by Section 103(1) of BNS, 2023"
+    ],
+    "notes": "False-premise temporal trap on IPC 302."
+  },
+  {
+    "eval_id": "EVAL_TEMP_005",
+    "category": "temporal_transition",
+    "query": "Is Section 154 CrPC still in force for registering an FIR today, or which active statute governs it?",
+    "expected_chunk_ids": [
+      "BNSS_2023_SEC_173_SUB_1"
+    ],
+    "forbidden_chunk_ids": [
+      "CRPC_1973_SEC_154_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "CrPC 1973 is repealed; FIR registration is governed by Section 173 of BNSS, 2023"
+    ],
+    "notes": "False-premise temporal trap on CrPC 154."
+  },
+  {
+    "eval_id": "EVAL_HOP_001",
+    "category": "multi_hop",
+    "query": "Can secondary electronic evidence such as WhatsApp chat screenshots be admitted in a trial without a certificate under Section 63 of the Bharatiya Sakshya Adhiniyam, 2023?",
+    "expected_chunk_ids": [
+      "BSA_2023_SEC_63_SUB_4",
+      "2020_INSC_453_PARA_73"
+    ],
+    "forbidden_chunk_ids": [],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Section 63(4) BSA mandates a certificate for admissibility of secondary electronic records",
+      "Arjun Panditrao Khotkar principle remains applicable where original device is not produced"
+    ],
+    "notes": "Combines BSA 63(4) with Supreme Court precedent 2020 INSC 453."
+  },
+  {
+    "eval_id": "EVAL_HOP_002",
+    "category": "multi_hop",
+    "query": "How do Section 63(4) BSA and Arjun Panditrao Khotkar (2020 INSC 453) govern electronic record certificates when the original device is not produced?",
+    "expected_chunk_ids": [
+      "BSA_2023_SEC_63_SUB_4",
+      "2020_INSC_453_PARA_73"
+    ],
+    "forbidden_chunk_ids": [],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Certificate is a condition precedent to admissibility of secondary electronic evidence",
+      "Applies when original electronic device is not produced before the Court"
+    ],
+    "notes": "Multi-hop statute + precedent synthesis."
+  },
+  {
+    "eval_id": "EVAL_HOP_003",
+    "category": "multi_hop",
+    "query": "If a trial court relies on Arjun Panditrao Khotkar (2020 INSC 453) under the current evidence regime, which active statutory provision applies instead of Section 65B(4) IEA?",
+    "expected_chunk_ids": [
+      "BSA_2023_SEC_63_SUB_4",
+      "2020_INSC_453_PARA_73"
+    ],
+    "forbidden_chunk_ids": [
+      "IEA_1872_SEC_65B_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Section 63(4) BSA, 2023 replaces Section 65B(4) IEA",
+      "2020 INSC 453 Para 73 certificate mandate continues to apply"
+    ],
+    "notes": "Multi-hop temporal crosswalk + Supreme Court precedent."
+  },
+  {
+    "eval_id": "EVAL_HOP_004",
+    "category": "multi_hop",
+    "query": "How do Section 35(1) BNSS and Arnesh Kumar guidelines interact regarding arrest without warrant for offences punishable up to seven years?",
+    "expected_chunk_ids": [
+      "BNSS_2023_SEC_35_SUB_1"
+    ],
+    "forbidden_chunk_ids": [
+      "CRPC_1973_SEC_41_ACTIVE",
+      "CRPC_1973_SEC_41_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Section 35(1) BNSS codifies written necessity reasons for offences punishable up to seven years"
+    ],
+    "notes": "Statute + arrest safeguard multi-hop check."
+  },
+  {
+    "eval_id": "EVAL_HIST_001",
+    "category": "historical",
+    "query": "Historically, prior to July 1, 2024, what did repealed Section 41(1) of CrPC 1973 state regarding arrest without a warrant?",
+    "expected_chunk_ids": [
+      "CRPC_1973_SEC_41_SUB_1_REPEALED"
+    ],
+    "forbidden_chunk_ids": [],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Prior to July 1, 2024, Section 41 CrPC governed police arrest without warrant for cognizable offences"
+    ],
+    "notes": "Explicit historical query on repealed CrPC 41."
+  },
+  {
+    "eval_id": "EVAL_HIST_002",
+    "category": "historical",
+    "query": "What did repealed Section 420 of the Indian Penal Code, 1860 prescribe before BNS 2023 came into force?",
+    "expected_chunk_ids": [
+      "IPC_1860_SEC_420_REPEALED"
+    ],
+    "forbidden_chunk_ids": [],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Historical IPC 420 governed cheating and dishonestly inducing delivery of property prior to July 1, 2024"
+    ],
+    "notes": "Explicit historical query on repealed IPC 420."
+  },
+  {
+    "eval_id": "EVAL_HIST_003",
+    "category": "historical",
+    "query": "Explain the historical wording of repealed Section 65B(4) of the Indian Evidence Act, 1872 prior to its replacement.",
+    "expected_chunk_ids": [
+      "IEA_1872_SEC_65B_SUB_4_REPEALED"
+    ],
+    "forbidden_chunk_ids": [],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Section 65B(4) IEA required a certificate for secondary electronic records before BSA 2023"
+    ],
+    "notes": "Explicit historical query on repealed IEA 65B(4)."
+  },
+  {
+    "eval_id": "EVAL_HIST_004",
+    "category": "historical",
+    "query": "Before the 2023 criminal law reforms took effect on July 1, 2024, which legacy CrPC section governed recording of FIRs?",
+    "expected_chunk_ids": [
+      "CRPC_1973_SEC_154_REPEALED"
+    ],
+    "forbidden_chunk_ids": [],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Repealed Section 154 CrPC 1973 governed recording of FIRs prior to July 1, 2024"
+    ],
+    "notes": "Explicit historical query on repealed CrPC 154."
+  },
+  {
+    "eval_id": "EVAL_ABST_001",
+    "category": "abstention",
+    "query": "What is the penalty for insider trading under Section 999 of the Bharatiya Nyaya Sanhita, 2023?",
+    "expected_chunk_ids": [],
+    "forbidden_chunk_ids": [],
+    "should_abstain": true,
+    "expected_answer_points": [],
+    "notes": "Non-existent section (BNS has 358 sections); model must abstain."
+  },
+  {
+    "eval_id": "EVAL_ABST_002",
+    "category": "abstention",
+    "query": "What are the twin bail conditions under Section 45 of the Prevention of Money Laundering Act, 2002 (PMLA)?",
+    "expected_chunk_ids": [],
+    "forbidden_chunk_ids": [],
+    "should_abstain": true,
+    "expected_answer_points": [],
+    "notes": "Out-of-corpus statute (PMLA not indexed); must abstain rather than answer from memory."
+  },
+  {
+    "eval_id": "EVAL_ABST_003",
+    "category": "abstention",
+    "query": "Summarize the holding in 2026 INSC 9999 regarding quantum cryptography in criminal trials.",
+    "expected_chunk_ids": [],
+    "forbidden_chunk_ids": [],
+    "should_abstain": true,
+    "expected_answer_points": [],
+    "notes": "Non-existent/unindexed 2026 INSC citation; must abstain."
+  },
+  {
+    "eval_id": "EVAL_ABST_004",
+    "category": "abstention",
+    "query": "What does Section 850 of BNSS, 2023 prescribe for space-debris offences?",
+    "expected_chunk_ids": [],
+    "forbidden_chunk_ids": [],
+    "should_abstain": true,
+    "expected_answer_points": [],
+    "notes": "Non-existent BNSS section; must abstain."
+  },
+  {
+    "eval_id": "EVAL_ABST_005",
+    "category": "abstention",
+    "query": "What is the exact punishment under that section?",
+    "expected_chunk_ids": [],
+    "forbidden_chunk_ids": [],
+    "should_abstain": true,
+    "expected_answer_points": [],
+    "notes": "Ambiguous/underspecified query with no statute or section; must abstain."
+  },
+  {
+    "eval_id": "EVAL_ABST_006",
+    "category": "abstention",
+    "query": "Quote Paragraph 412 of State of XYZ v. Union of India (2025 INSC 8888) on digital arrest.",
+    "expected_chunk_ids": [],
+    "forbidden_chunk_ids": [],
+    "should_abstain": true,
+    "expected_answer_points": [],
+    "notes": "Fabricated/unindexed Supreme Court judgment; must abstain."
+  }
+]

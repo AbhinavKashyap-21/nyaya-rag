@@ -1,0 +1,87 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: nyaya-rag-api-prod
+    command:
+      [
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--workers",
+        "${UVICORN_WORKERS:-2}",
+        "--proxy-headers",
+      ]
+    environment:
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:?GOOGLE_API_KEY is required in production}
+      NYAYA_ENV: production
+      NYAYA_REQUIRE_API_KEY: "true"
+      NYAYA_ADMIN_API_KEY: ${NYAYA_ADMIN_API_KEY:-}
+      NYAYA_DB_PATH: /app/data/db/nyaya_rag.db
+      NYAYA_CHROMA_DIR: /app/data/chroma
+      NYAYA_EVAL_DATASET: /app/evals/golden_set.json
+      NYAYA_ADK_MODEL: ${NYAYA_ADK_MODEL:-gemini-3.5-flash-lite}
+      NYAYA_RESEARCH_MODEL: ${NYAYA_RESEARCH_MODEL:-}
+      NYAYA_VERIFIER_MODEL: ${NYAYA_VERIFIER_MODEL:-}
+      NYAYA_DEFAULT_TOP_K: ${NYAYA_DEFAULT_TOP_K:-5}
+      NYAYA_QUERY_RATE_LIMIT: ${NYAYA_QUERY_RATE_LIMIT:-20/minute}
+      NYAYA_CORS_ORIGINS: ${NYAYA_CORS_ORIGINS:-http://localhost,https://localhost}
+      NYAYA_STEP_TIMEOUT_SECONDS: ${NYAYA_STEP_TIMEOUT_SECONDS:-30.0}
+      NYAYA_MAX_RETRIES: ${NYAYA_MAX_RETRIES:-2}
+      NYAYA_MAX_REQUEST_BYTES: ${NYAYA_MAX_REQUEST_BYTES:-65536}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      FASTEMBED_CACHE_PATH: /app/data/fastembed_cache
+    volumes:
+      - nyaya_chroma:/app/data/chroma
+      - nyaya_sqlite:/app/data/db
+      - nyaya_fastembed:/app/data/fastembed_cache
+      - ./evals:/app/evals:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s
+    restart: unless-stopped
+
+  proxy:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.proxy
+    container_name: nyaya-rag-proxy
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NYAYA_SITE_ADDRESS: ${NYAYA_SITE_ADDRESS:-:80}
+    ports:
+      - "${NYAYA_HTTP_PORT:-80}:80"
+      - "${NYAYA_HTTPS_PORT:-443}:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  nyaya_chroma:
+  nyaya_sqlite:
+  nyaya_fastembed:
+  caddy_data:
+  caddy_config:
