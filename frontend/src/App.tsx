@@ -9,6 +9,7 @@ import { EvalModal } from "./components/EvalModal";
 import { Footer } from "./components/Footer";
 import { HistorySidebar } from "./components/HistorySidebar";
 import { LoadingPipeline } from "./components/LoadingPipeline";
+import { OpeningSplash } from "./components/OpeningSplash";
 import { QueryWorkbench } from "./components/QueryWorkbench";
 import { ServiceDownScreen } from "./components/ServiceDownScreen";
 import { TopBar } from "./components/TopBar";
@@ -285,8 +286,6 @@ export function App() {
 
       setIsLoading(true);
       setError(null);
-      setSelectedChunkId(null);
-      setExpandedIds(new Set());
 
       const startedAt = performance.now();
 
@@ -312,10 +311,15 @@ export function App() {
           latencyMs,
         };
 
+        setSelectedChunkId(null);
+        setExpandedIds(new Set());
         setActiveEntry(entry);
         setHistory((prev) => [entry, ...prev].slice(0, MAX_HISTORY_ITEMS));
         void checkHealth();
       } catch (err) {
+        if (controller.signal.aborted) {
+          return;
+        }
         if (err instanceof NyayaApiError) {
           setError(err.info);
         } else {
@@ -471,6 +475,7 @@ export function App() {
 
   return (
     <div className="app-shell">
+      <OpeningSplash backendReady={healthStatus !== "checking"} />
       <TopBar
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}

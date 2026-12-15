@@ -4,12 +4,12 @@ import {
   FlaskConical,
   Moon,
   RefreshCw,
-  Scale,
   Sun,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import type { CorpusStatsResponse, HealthResponse, ThemeMode } from "../types/api";
+import { NyayaLogo } from "./NyayaLogo";
 
 interface TopBarProps {
   theme: ThemeMode;
@@ -98,15 +98,18 @@ export function TopBar({
   return (
     <header className="topbar">
       <div className="brand-group">
-        <div className="brand-mark" aria-hidden="true">
-          <Scale size={16} strokeWidth={2} />
-        </div>
-        <div className="brand-title-wrap">
-          <h1 className="brand-name">Nyaya-RAG</h1>
-          <span className="brand-subtitle">
-            Citation-Grounded Indian Case Law &amp; Statute Research
-          </span>
-        </div>
+        <a
+          href="/"
+          aria-label="Nyaya-RAG Home"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            textDecoration: "none",
+            borderRadius: "8px",
+          }}
+        >
+          <NyayaLogo compact />
+        </a>
       </div>
 
       <div className="topbar-controls">

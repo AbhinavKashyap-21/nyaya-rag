@@ -23,9 +23,26 @@ class Settings(BaseSettings):
     nyaya_env: str = Field(default="development", alias="NYAYA_ENV")
     nyaya_require_api_key: bool = Field(default=False, alias="NYAYA_REQUIRE_API_KEY")
     nyaya_adk_model: str = Field(default="gemini-3.5-flash-lite", alias="NYAYA_ADK_MODEL")
-    llm_provider: Literal["gemini", "ollama"] = Field(
+    llm_provider: Literal["gemini", "ollama", "nvidia"] = Field(
         default="gemini",
         validation_alias=AliasChoices("NYAYA_LLM_PROVIDER", "LLM_PROVIDER"),
+    )
+    nvidia_api_key: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("NYAYA_NVIDIA_API_KEY", "NVIDIA_API_KEY"),
+    )
+    nvidia_base_url: str = Field(
+        default="https://integrate.api.nvidia.com/v1",
+        validation_alias=AliasChoices("NYAYA_NVIDIA_BASE_URL", "NVIDIA_BASE_URL"),
+    )
+    nvidia_model: str = Field(
+        default="qwen/qwen4-35b-a3b",
+        validation_alias=AliasChoices("NYAYA_NVIDIA_MODEL", "NVIDIA_MODEL"),
+    )
+    nvidia_timeout_seconds: float = Field(
+        default=30.0,
+        gt=0.0,
+        validation_alias=AliasChoices("NYAYA_NVIDIA_TIMEOUT_SECONDS", "NVIDIA_TIMEOUT_SECONDS"),
     )
     ollama_base_url: str = Field(
         default="http://localhost:11434",
@@ -101,6 +118,13 @@ class Settings(BaseSettings):
             if not key or key == "your-gemini-api-key":
                 raise ValueError(
                     "GOOGLE_API_KEY must be set to a valid Gemini API key when "
+                    "NYAYA_REQUIRE_API_KEY=true or NYAYA_ENV=production."
+                )
+        if self.llm_provider == "nvidia" and (self.nyaya_require_api_key or is_prod):
+            nkey = (self.nvidia_api_key or "").strip()
+            if not nkey:
+                raise ValueError(
+                    "NVIDIA_API_KEY must be set when LLM_PROVIDER=nvidia and "
                     "NYAYA_REQUIRE_API_KEY=true or NYAYA_ENV=production."
                 )
 

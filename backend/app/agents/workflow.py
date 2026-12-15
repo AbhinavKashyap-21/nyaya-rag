@@ -13,6 +13,7 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from app.agents.resilience import (
+    call_nvidia_chat,
     call_ollama_chat,
     is_ollama_available,
     run_with_timeout_and_retry,
@@ -97,8 +98,10 @@ Follow these rules strictly:
      "lawful control" (from Section 63(2)) or "original device in custody" unless those exact
      conditions appear in the retrieved chunk text—adding unretrieved conditions causes entailment
      rejection.
-6. If no relevant provisions or judgments are found in the corpus (for example, a non-existent
-   section), do NOT guess or cite from memory—respond plainly with:
+6. If the retrieved evidence does not contain the specific section, statute, or case asked about
+   (for example, a non-existent section like BNS 999, an unindexed statute like PMLA Section 45,
+   or an unindexed judgment citation), do NOT summarize unrelated retrieved chunks or mention
+   general knowledge from memory—respond ONLY with the exact sentence:
    "No verified provision or precedent found in the corpus."
 7. If the question mentions a case name or judicial guideline that does NOT appear in
    `<retrieved_evidence>` (for example, Arnesh Kumar), do NOT discuss its holding from memory—
@@ -178,6 +181,10 @@ class NyayaResearchWorkflow:
         ollama_model: str = "llama3.2:latest",
         enable_ollama_fallback: bool = True,
         ollama_timeout_seconds: float = 25.0,
+        nvidia_api_key: str | None = None,
+        nvidia_base_url: str = "https://integrate.api.nvidia.com/v1",
+        nvidia_model: str = "qwen/qwen4-35b-a3b",
+        nvidia_timeout_seconds: float = 30.0,
     ) -> None:
         self.model = model
         self.step_timeout_seconds = step_timeout_seconds
@@ -190,6 +197,10 @@ class NyayaResearchWorkflow:
         self.ollama_model = ollama_model
         self.enable_ollama_fallback = enable_ollama_fallback
         self.ollama_timeout_seconds = ollama_timeout_seconds
+        self.nvidia_api_key = (nvidia_api_key or "").strip() or None
+        self.nvidia_base_url = nvidia_base_url
+        self.nvidia_model = nvidia_model
+        self.nvidia_timeout_seconds = nvidia_timeout_seconds
         self.toolset = LegalResearchToolset(
             retriever=retriever,
             max_synthesis_chunks=max_synthesis_chunks,
@@ -204,6 +215,10 @@ class NyayaResearchWorkflow:
             ollama_model=ollama_model,
             enable_ollama_fallback=enable_ollama_fallback,
             ollama_timeout_seconds=ollama_timeout_seconds,
+            nvidia_api_key=self.nvidia_api_key,
+            nvidia_base_url=nvidia_base_url,
+            nvidia_model=nvidia_model,
+            nvidia_timeout_seconds=nvidia_timeout_seconds,
         )
         self._agent = build_research_agent(toolset=self.toolset, model=model)
         self._app = App(name=app_name, root_agent=self._agent)
@@ -262,9 +277,42 @@ class NyayaResearchWorkflow:
             base_url=self.ollama_base_url,
             model=self.ollama_model,
             system_prompt=RESEARCH_AGENT_INSTRUCTION,
-            user_prompt=prompt_text,
+            user_prompt=(
+                f"{prompt_text}\n\n"
+                "IMPORTANT: Every legal statement MUST include the exact chunk ID in square "
+                "brackets (e.g., [BNS_2023_SEC_1_SUB_1]) copied from <retrieved_evidence>."
+            ),
             timeout_seconds=self.ollama_timeout_seconds,
             num_ctx=4096,
+        )
+
+    async def _run_nvidia_synthesis(
+        self,
+        question: str,
+        response_mode: ResponseMode,
+        evidence_chunks: list[LegalChunk],
+        crosswalk_notes: list[str] | None = None,
+    ) -> str:
+        if not self.nvidia_api_key:
+            raise ValueError("NVIDIA_API_KEY is required when llm_provider='nvidia'.")
+        prompt_text = self._build_synthesis_prompt(
+            question=question,
+            response_mode=response_mode,
+            evidence_chunks=evidence_chunks,
+            crosswalk_notes=crosswalk_notes,
+        )
+        return await call_nvidia_chat(
+            api_key=self.nvidia_api_key,
+            base_url=self.nvidia_base_url,
+            model=self.nvidia_model,
+            system_prompt=RESEARCH_AGENT_INSTRUCTION,
+            user_prompt=(
+                f"{prompt_text}\n\n"
+                "IMPORTANT: Every legal statement MUST include the exact chunk ID in square "
+                "brackets (e.g., [BNS_2023_SEC_1_SUB_1]) copied from <retrieved_evidence>."
+            ),
+            timeout_seconds=self.nvidia_timeout_seconds,
+            max_tokens=1200,
         )
 
     async def _run_research_turn(
@@ -448,12 +496,23 @@ class NyayaResearchWorkflow:
                 retrieved_ids = list(retrieved_snapshot.keys())
                 synthesis_chunks = list(retrieved_snapshot.values())[: self.max_synthesis_chunks]
                 provider_used = (
-                    f"ollama:{self.ollama_model}" if self.llm_provider == "ollama" else "gemini"
+                    f"ollama:{self.ollama_model}"
+                    if self.llm_provider == "ollama"
+                    else f"nvidia:{self.nvidia_model}"
+                    if self.llm_provider == "nvidia"
+                    else "gemini"
                 )
 
                 try:
                     if self.llm_provider == "ollama":
                         draft_text = await self._run_ollama_synthesis(
+                            question=question,
+                            response_mode=response_mode,
+                            evidence_chunks=synthesis_chunks,
+                            crosswalk_notes=crosswalk_notes,
+                        )
+                    elif self.llm_provider == "nvidia":
+                        draft_text = await self._run_nvidia_synthesis(
                             question=question,
                             response_mode=response_mode,
                             evidence_chunks=synthesis_chunks,
@@ -508,6 +567,18 @@ class NyayaResearchWorkflow:
                     )
                 except Exception as exc:
                     if (
+                        self.llm_provider == "gemini"
+                        and _is_rate_limit_error(exc)
+                        and self.nvidia_api_key
+                    ):
+                        provider_used = f"nvidia:{self.nvidia_model}"
+                        draft_text = await self._run_nvidia_synthesis(
+                            question=question,
+                            response_mode=response_mode,
+                            evidence_chunks=synthesis_chunks,
+                            crosswalk_notes=crosswalk_notes,
+                        )
+                    elif (
                         self.llm_provider == "gemini"
                         and _is_rate_limit_error(exc)
                         and self.enable_ollama_fallback

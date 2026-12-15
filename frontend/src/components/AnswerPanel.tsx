@@ -68,7 +68,7 @@ function classifyGuardrailReason(reason: string): { tag: string; headline: strin
   ) {
     return {
       tag: "MISSING_CITATIONS",
-      headline: "Draft omitted required inline [CHUNK_ID] citations",
+      headline: "Draft omitted required inline source citations",
     };
   }
   if (lower.includes("unretrieved") || lower.includes("fabricated")) {
@@ -87,6 +87,10 @@ function classifyGuardrailReason(reason: string): { tag: string; headline: strin
     tag: "ZERO_HALLUCINATION_GUARD",
     headline: "Guardrail Triggered — No Unsupported Provision Asserted",
   };
+}
+
+function formatVerificationReason(reason: string): string {
+  return reason.replace(/\[CHUNK_ID\]/g, "source");
 }
 
 export function AnswerPanel({
@@ -384,7 +388,7 @@ export function AnswerPanel({
               <p className="abstention-callout-title">{guardrailMeta.headline}</p>
             </div>
             <p className="abstention-callout-text">
-              {response.verification_reason ||
+              {formatVerificationReason(response.verification_reason) ||
                 "The verifier could not confirm authoritative, active corpus support for this query and intentionally refused to fabricate a citation."}
             </p>
           </div>
@@ -401,7 +405,8 @@ export function AnswerPanel({
           <div>
             <span className="verification-reason-label">Verification Note</span>
             <p className="verification-reason-text">
-              {response.verification_reason || "No verification note returned."}
+              {formatVerificationReason(response.verification_reason) ||
+                "No verification note returned."}
             </p>
           </div>
         </div>

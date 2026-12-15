@@ -110,3 +110,50 @@ async def call_ollama_chat(
         return ""
     content = message.get("content")
     return content.strip() if isinstance(content, str) else ""
+
+
+async def call_nvidia_chat(
+    *,
+    api_key: str,
+    base_url: str,
+    model: str,
+    system_prompt: str,
+    user_prompt: str,
+    timeout_seconds: float = 30.0,
+    max_tokens: int = 1200,
+) -> str:
+    """Calls NVIDIA NIM's OpenAI-compatible /chat/completions endpoint."""
+    url = f"{base_url.rstrip('/')}/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        "temperature": 0.0,
+        "max_tokens": max_tokens,
+    }
+    if "qwen" in model.lower():
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    async with httpx.AsyncClient(timeout=timeout_seconds) as client:
+        resp = await client.post(url, headers=headers, json=payload)
+        resp.raise_for_status()
+        data = resp.json()
+
+    if not isinstance(data, dict):
+        return ""
+    choices = data.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return ""
+    first = choices[0]
+    if not isinstance(first, dict):
+        return ""
+    message = first.get("message")
+    if not isinstance(message, dict):
+        return ""
+    content = message.get("content")
+    return content.strip() if isinstance(content, str) else ""

@@ -206,6 +206,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         ollama_model=settings.ollama_model,
         enable_ollama_fallback=settings.enable_ollama_fallback,
         ollama_timeout_seconds=settings.ollama_timeout_seconds,
+        nvidia_api_key=settings.nvidia_api_key,
+        nvidia_base_url=settings.nvidia_base_url,
+        nvidia_model=settings.nvidia_model,
+        nvidia_timeout_seconds=settings.nvidia_timeout_seconds,
     )
 
     app.state.services = AppServices(

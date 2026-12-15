@@ -11,6 +11,7 @@ from google.genai import types
 from pydantic import BaseModel, Field, ValidationError
 
 from app.agents.resilience import (
+    call_nvidia_chat,
     call_ollama_chat,
     is_ollama_available,
     is_transient_llm_error,
@@ -30,7 +31,22 @@ ENTAILMENT_ABSTENTION_RESPONSE = (
     "passages. Inspect the cited source chunks directly or narrow your question."
 )
 
+MISSING_CITATIONS_RESPONSE = (
+    "I retrieved relevant provisions from the corpus, but abstained from returning the draft "
+    "because inline source citations could not be verified. Inspect the retrieved authorities "
+    "on the right or narrow your question."
+)
+
 CHUNK_CITATION_PATTERN = re.compile(r"\[([A-Z0-9_]+)\]")
+_OPENING_ABSENCE_RE = re.compile(
+    r"(?:"
+    r"no\s+(?:verified\s+)?(?:provision|precedent|case|section|authority)\s+(?:or\s+\w+\s+)?(?:found|present|exists?)\s+in\s+the\s+(?:retrieved\s+)?(?:corpus|evidence)"
+    r"|(?:retrieved\s+(?:corpus|evidence|chunks|passages)\s+(?:does|do)\s+not\s+(?:contain|include|have))"
+    r"|(?:does\s+not\s+(?:appear|exist)\s+in\s+the\s+retrieved\s+(?:corpus|evidence))"
+    r"|(?:is\s+not\s+(?:present|found|contained)\s+in\s+the\s+retrieved\s+(?:corpus|evidence))"
+    r")",
+    re.IGNORECASE,
+)
 
 
 def _strip_json_code_fences(raw: str) -> str:
@@ -119,6 +135,10 @@ class CitationVerifier:
         ollama_model: str = "llama3.2:latest",
         enable_ollama_fallback: bool = True,
         ollama_timeout_seconds: float = 25.0,
+        nvidia_api_key: str | None = None,
+        nvidia_base_url: str = "https://integrate.api.nvidia.com/v1",
+        nvidia_model: str = "qwen/qwen4-35b-a3b",
+        nvidia_timeout_seconds: float = 30.0,
     ) -> None:
         self.min_chunks_required = min_chunks_required
         self.step_timeout_seconds = step_timeout_seconds
@@ -129,6 +149,10 @@ class CitationVerifier:
         self.ollama_model = ollama_model
         self.enable_ollama_fallback = enable_ollama_fallback
         self.ollama_timeout_seconds = ollama_timeout_seconds
+        self.nvidia_api_key = (nvidia_api_key or "").strip() or None
+        self.nvidia_base_url = nvidia_base_url
+        self.nvidia_model = nvidia_model
+        self.nvidia_timeout_seconds = nvidia_timeout_seconds
         self._agent = build_verifier_agent(model=model)
         self._app = App(name=app_name, root_agent=self._agent)
         self._runner = InMemoryRunner(app=self._app)
@@ -142,6 +166,20 @@ class CitationVerifier:
         cited_ids = extract_cited_chunk_ids(draft_answer)
         available_ids = set(retrieved_chunks.keys())
         invalid_ids = [cid for cid in cited_ids if cid not in available_ids]
+
+        normalized_draft = draft_answer.strip().lower()
+        opening_window = draft_answer.strip()[:260]
+        if normalized_draft.startswith(
+            "no verified provision or precedent found in the corpus"
+        ) or _OPENING_ABSENCE_RE.search(opening_window) is not None:
+            return VerificationOutcome(
+                passed=False,
+                abstained=True,
+                final_answer=ABSTENTION_RESPONSE,
+                cited_chunk_ids=[],
+                invalid_chunk_ids=[],
+                reason="NO_CORPUS_MATCH: Draft confirmed no matching authority exists in the retrieved corpus.",
+            )
 
         # Abstain immediately if no evidence was retrieved or non-existent chunk IDs were cited
         if len(available_ids) < self.min_chunks_required:
@@ -168,10 +206,10 @@ class CitationVerifier:
             return VerificationOutcome(
                 passed=False,
                 abstained=True,
-                final_answer=ABSTENTION_RESPONSE,
+                final_answer=MISSING_CITATIONS_RESPONSE,
                 cited_chunk_ids=[],
                 invalid_chunk_ids=[],
-                reason="MISSING_CITATIONS: Draft omitted required inline [CHUNK_ID] citations from retrieved evidence.",
+                reason="MISSING_CITATIONS: Draft omitted required inline source citations from retrieved evidence.",
             )
 
         try:
@@ -231,11 +269,15 @@ class CitationVerifier:
 
         if self.llm_provider == "ollama":
             final_text = await self._run_ollama_entailment(prompt)
+        elif self.llm_provider == "nvidia":
+            final_text = await self._run_nvidia_entailment(prompt)
         else:
             try:
                 final_text = await self._run_gemini_entailment(prompt)
             except Exception as exc:
-                if (
+                if is_transient_llm_error(exc) and self.nvidia_api_key:
+                    final_text = await self._run_nvidia_entailment(prompt)
+                elif (
                     is_transient_llm_error(exc)
                     and self.enable_ollama_fallback
                     and await is_ollama_available(self.ollama_base_url)
@@ -301,6 +343,24 @@ class CitationVerifier:
             timeout_seconds=self.ollama_timeout_seconds,
             num_ctx=4096,
             json_mode=True,
+        )
+
+    async def _run_nvidia_entailment(self, prompt: str) -> str:
+        if not self.nvidia_api_key:
+            raise ValueError("NVIDIA_API_KEY is required for NVIDIA entailment verification.")
+        nvidia_system = (
+            f"{VERIFIER_INSTRUCTION}\n\n"
+            "Respond ONLY with valid JSON matching this schema (no markdown fences):\n"
+            '{"is_grounded": boolean, "unsupported_claims": [string], "reason": string}'
+        )
+        return await call_nvidia_chat(
+            api_key=self.nvidia_api_key,
+            base_url=self.nvidia_base_url,
+            model=self.nvidia_model,
+            system_prompt=nvidia_system,
+            user_prompt=prompt,
+            timeout_seconds=self.nvidia_timeout_seconds,
+            max_tokens=1024,
         )
 
 

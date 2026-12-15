@@ -2,7 +2,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
-  FlaskConical,
   History,
   Loader2,
   Play,
@@ -21,6 +20,7 @@ import type {
   EvalRunResponse,
   EvalSummary,
 } from "../types/api";
+import { NyayaLogo } from "./NyayaLogo";
 
 interface EvalModalProps {
   isOpen: boolean;
@@ -347,11 +347,9 @@ export function EvalModal({ isOpen, onClose }: EvalModalProps) {
         aria-labelledby="eval-modal-title"
       >
         <div className="eval-modal-header">
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div className="empty-icon-ring" style={{ width: 34, height: 34, borderRadius: 9 }}>
-              <FlaskConical size={16} aria-hidden="true" />
-            </div>
-            <div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+            <NyayaLogo compact />
+            <div style={{ minWidth: 0 }}>
               <h2 id="eval-modal-title" className="eval-modal-title">
                 Golden-Set Benchmark
               </h2>

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { fetchCrosswalkMappings } from "../lib/api";
 import type { CrosswalkEntry } from "../types/api";
+import { NyayaLogo } from "./NyayaLogo";
 
 interface CrosswalkModalProps {
   isOpen: boolean;
@@ -118,10 +119,8 @@ export function CrosswalkModal({
     >
       <div className="crosswalk-modal-dialog enter-glide">
         <div className="crosswalk-modal-header">
-          <div style={{ display: "flex", alignItems: "center", gap: 11, minWidth: 0 }}>
-            <div className="empty-icon-ring" style={{ width: 34, height: 34, borderRadius: 9, flexShrink: 0 }}>
-              <ArrowLeftRight size={15} aria-hidden="true" />
-            </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+            <NyayaLogo compact />
             <div style={{ minWidth: 0 }}>
               <h2 id="crosswalk-modal-title" className="eval-modal-title">
                 Criminal Law Crosswalk Explorer
@@ -224,9 +223,8 @@ export function CrosswalkModal({
                     <div className="crosswalk-card-main">
                       <div className="crosswalk-card-left">
                         <span
-                          className={`meta-pill ${
-                            reverseDirection ? "meta-pill--active" : "meta-pill--repealed"
-                          }`}
+                          className={`meta-pill ${reverseDirection ? "meta-pill--active" : "meta-pill--repealed"
+                            }`}
                         >
                           {leftPill}
                         </span>
@@ -239,9 +237,8 @@ export function CrosswalkModal({
                         <div className="crosswalk-card-target">
                           <ArrowRight size={13} className="crosswalk-arrow" aria-hidden="true" />
                           <span
-                            className={`meta-pill ${
-                              reverseDirection ? "meta-pill--repealed" : "meta-pill--active"
-                            }`}
+                            className={`meta-pill ${reverseDirection ? "meta-pill--repealed" : "meta-pill--active"
+                              }`}
                           >
                             {rightPill}
                           </span>

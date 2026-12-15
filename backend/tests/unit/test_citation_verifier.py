@@ -6,6 +6,7 @@ from app.agents.resilience import run_with_timeout_and_retry
 from app.agents.verifier import (
     ABSTENTION_RESPONSE,
     ENTAILMENT_ABSTENTION_RESPONSE,
+    MISSING_CITATIONS_RESPONSE,
     CitationVerifier,
     EntailmentVerdict,
     _strip_json_code_fences,
@@ -42,6 +43,26 @@ async def test_verifier_abstains_when_no_chunks_retrieved() -> None:
     assert outcome.reason.startswith("NO_CORPUS_MATCH:")
 
 
+async def test_verifier_abstains_on_opening_prose_refusal() -> None:
+    verifier = CitationVerifier(min_chunks_required=1)
+    chunks = {"BNS_2023_SEC_318_SUB_1": _sample_chunk()}
+
+    outcome = await verifier.verify_and_finalize(
+        question="What did 2026 INSC 9999 hold?",
+        draft_answer=(
+            "The retrieved evidence does not contain any case with citation 2026 INSC 9999. "
+            "Section 318(1) BNS defines cheating [BNS_2023_SEC_318_SUB_1]."
+        ),
+        retrieved_chunks=chunks,
+    )
+
+    assert outcome.abstained is True
+    assert outcome.passed is False
+    assert outcome.cited_chunk_ids == []
+    assert outcome.final_answer == ABSTENTION_RESPONSE
+    assert outcome.reason.startswith("NO_CORPUS_MATCH:")
+
+
 async def test_verifier_abstains_on_fabricated_chunk_id() -> None:
     verifier = CitationVerifier(min_chunks_required=1)
     chunks = {"BNS_2023_SEC_318_SUB_1": _sample_chunk()}
@@ -71,7 +92,7 @@ async def test_verifier_abstains_when_draft_has_no_citations() -> None:
     assert outcome.abstained is True
     assert outcome.passed is False
     assert outcome.cited_chunk_ids == []
-    assert outcome.final_answer == ABSTENTION_RESPONSE
+    assert outcome.final_answer == MISSING_CITATIONS_RESPONSE
     assert outcome.reason.startswith("MISSING_CITATIONS:")
 
 

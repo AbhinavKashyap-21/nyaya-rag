@@ -10,6 +10,7 @@ from typing import Any
 from pydantic import AliasChoices, BaseModel, Field
 
 from app.agents.workflow import NyayaResearchWorkflow
+from app.core.config import get_settings
 from app.core.database import NyayaDatabase
 from app.core.telemetry import configure_telemetry, legal_span
 from app.retrieval.hybrid_search import HybridLegalRetriever
@@ -451,12 +452,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 async def _main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
+    settings = get_settings()
     reranker = LegalCrossEncoderReranker()
     retriever = HybridLegalRetriever(
         persist_directory=str(args.chroma_dir),
         reranker=reranker,
     )
-    workflow = NyayaResearchWorkflow(retriever=retriever, model=args.model)
+    workflow = NyayaResearchWorkflow(
+        retriever=retriever,
+        model=args.model,
+        llm_provider=settings.llm_provider,
+        ollama_base_url=settings.ollama_base_url,
+        ollama_model=settings.ollama_model,
+        enable_ollama_fallback=settings.enable_ollama_fallback,
+        ollama_timeout_seconds=settings.ollama_timeout_seconds,
+        nvidia_api_key=settings.nvidia_api_key,
+        nvidia_base_url=settings.nvidia_base_url,
+        nvidia_model=settings.nvidia_model,
+        nvidia_timeout_seconds=settings.nvidia_timeout_seconds,
+    )
     db = NyayaDatabase(db_path=args.db_path)
     await db.initialize()
 
