@@ -628,7 +628,6 @@ async def get_eval_history(
     limit: int = Query(default=20, ge=1, le=100),
 ) -> EvalHistoryResponse:
     services = _get_services(request)
-    verify_admin_api_key(request, services.admin_api_key)
     raw_runs = await services.db.get_eval_runs(limit=limit)
     items = [EvalRunHistoryItem.model_validate(item) for item in raw_runs]
     return EvalHistoryResponse(count=len(items), runs=items)

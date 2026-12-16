@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -68,11 +69,12 @@ def test_api_hardening_rate_limit_admin_key_and_error_shapes(
         reranker=None,
     )
     db_path = tmp_path / "hardening.db"
-    db_path.write_text("", encoding="utf-8")
+    db = NyayaDatabase(db_path=db_path)
+    asyncio.run(db.initialize())
 
     previous_services = getattr(app.state, "services", None)
     app.state.services = AppServices(
-        db=NyayaDatabase(db_path=db_path),
+        db=db,
         retriever=retriever,
         workflow=None,  # type: ignore[arg-type]
         default_eval_dataset=tmp_path / "missing_golden.json",
@@ -120,9 +122,9 @@ def test_api_hardening_rate_limit_admin_key_and_error_shapes(
         assert "Retry-After" in res_429.headers
         assert res_429.json()["error"] == "rate_limit_exceeded"
 
-        # 5. GET /evals/history requires admin key and returns saved runs
-        hist_401 = client.get("/evals/history")
-        assert hist_401.status_code == 401
+        # 5. GET /evals/history is public read-only while POST /evals stays admin-protected
+        hist_200 = client.get("/evals/history")
+        assert hist_200.status_code == 200
     finally:
         app.state.services = previous_services
 
