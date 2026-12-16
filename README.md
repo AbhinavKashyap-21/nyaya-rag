@@ -6,6 +6,15 @@ Nyaya-RAG is a production-hardened legal research assistant for Indian statutory
 
 ---
 
+## Live App & Demo Video
+
+- **Live Workbench (Vercel + Render):** [nyaya-rag.vercel.app](https://nyaya-rag.vercel.app)
+- **Highlight Demo (51.5s, 1080p):** [Watch / Download `nyaya-rag-live-demo.mp4`](https://github.com/AbhinavKashyap-21/nyaya-rag/releases/download/demo-v1/nyaya-rag-live-demo.mp4)
+- **Full Narrated Walkthrough (5m07s, 1080p):** [Watch / Download `nyaya-rag-walkthrough-1080p.mp4`](https://github.com/AbhinavKashyap-21/nyaya-rag/releases/download/demo-v1/nyaya-rag-walkthrough-1080p.mp4)
+- **Verified Benchmarks & Quality:** `3,202`-chunk corpus (`2,953` statutory + `249` Supreme Court judgment chunks) · `24/24` deterministic retrieval & temporal pass · `91.7%` Recall@5 · `91.7%` abstention accuracy · `0.0%` repealed-law leaks (`FN = 0`) · `54` passing `pytest` tests & `mypy --strict` clean.
+
+---
+
 ## Key Capabilities
 
 - **Temporal Legal Awareness & Crosswalk Explorer**
