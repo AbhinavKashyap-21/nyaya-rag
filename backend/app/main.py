@@ -182,12 +182,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await db.initialize()
 
     reranker: LegalCrossEncoderReranker | None = None
-    try:
-        reranker = LegalCrossEncoderReranker()
-    except Exception as exc:  # noqa: BLE001
-        logging.getLogger(__name__).warning(
-            "Cross-encoder reranker unavailable (%s); falling back to RRF ranking only.",
-            exc,
+    if settings.nyaya_enable_reranker:
+        try:
+            reranker = LegalCrossEncoderReranker()
+        except Exception as exc:  # noqa: BLE001
+            logging.getLogger(__name__).warning(
+                "Cross-encoder reranker unavailable (%s); falling back to RRF ranking only.",
+                exc,
+            )
+    else:
+        logging.getLogger(__name__).info(
+            "Cross-encoder reranker disabled via NYAYA_ENABLE_RERANKER=false; using RRF ranking."
         )
     retriever = HybridLegalRetriever(
         persist_directory=str(settings.nyaya_chroma_dir),
