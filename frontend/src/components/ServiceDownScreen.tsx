@@ -80,17 +80,27 @@ export function ServiceDownScreen({
         <div className="service-down-badge-row">
           <span className="status-badge status-badge--abstained">
             <ServerOff size={13} aria-hidden="true" />
-            <span>BACKEND UNREACHABLE · {badgeCode}</span>
+            <span>
+              {import.meta.env.DEV
+                ? `BACKEND UNREACHABLE · ${badgeCode}`
+                : "SERVICE TEMPORARILY UNAVAILABLE"}
+            </span>
           </span>
         </div>
 
-        <h2 className="service-down-title">Nyaya-RAG Research Engine is Offline</h2>
+        <h2 className="service-down-title">
+          {import.meta.env.DEV
+            ? "Nyaya-RAG Research Engine is Offline"
+            : "Nyaya-RAG Research Engine is Waking Up"}
+        </h2>
         <p className="service-down-lead">
-          The frontend cannot reach the FastAPI retrieval and verification server. Live legal
-          queries and evaluations are paused until the backend responds.
+          {import.meta.env.DEV
+            ? "The frontend cannot reach the FastAPI retrieval and verification server. Live legal queries and evaluations are paused until the backend responds."
+            : "The legal research server is starting up or temporarily unreachable. Please wait a few seconds and retry—cold starts can take up to 45 seconds."}
         </p>
 
-        <div className="diagnostic-box">
+        {import.meta.env.DEV && (
+          <div className="diagnostic-box">
           <div className="diagnostic-row">
             <span className="diagnostic-key">endpoint</span>
             <code className="diagnostic-val">GET {healthUrl}</code>
@@ -129,7 +139,8 @@ export function ServiceDownScreen({
               <code>{STARTUP_CMD}</code>
             </pre>
           </div>
-        </div>
+          </div>
+        )}
 
         <div className="service-down-actions">
           <button
