@@ -124,8 +124,9 @@ async def call_nvidia_chat(
 ) -> str:
     """Calls NVIDIA NIM's OpenAI-compatible /chat/completions endpoint."""
     url = f"{base_url.rstrip('/')}/chat/completions"
+    clean_key = api_key.strip().strip('"').strip("'")
     headers = {
-        "Authorization": f"Bearer {api_key}",
+        "Authorization": f"Bearer {clean_key}",
         "Content-Type": "application/json",
     }
     payload: dict[str, Any] = {
