@@ -39,6 +39,8 @@ export interface QueryResponse {
   llm_provider_used?: string;
   /** Filled for "law" answers and when an AI answer was held back. */
   law?: LawSection[];
+  /** What was searched for, when the question was not in English. */
+  english_question?: string | null;
 }
 
 /** Matches `CorpusStatsResponse` in backend/app/ingestion/schemas.py */

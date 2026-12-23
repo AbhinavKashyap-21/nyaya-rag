@@ -2,8 +2,10 @@ import {
   Check,
   Copy,
   Download,
+  Languages,
   Link2,
   MessageSquarePlus,
+  PencilLine,
   Printer,
   RotateCcw,
   Square,
@@ -30,10 +32,14 @@ interface AnswerPanelProps {
   onRetryFresh: () => void;
   onRerunAs: (mode: ResponseMode) => void;
   onNewQuestion: () => void;
+  onEditEnglish: (question: string) => void;
 }
 
 function explainAbstention(reason: string): string {
   const lower = reason.toLowerCase();
+  if (lower.startsWith("translation_failed")) {
+    return "Nyaya searches in English and couldn’t translate this question, so it searched for nothing. Try again, or ask it in English.";
+  }
   if (/rate_limited|rate limit|429/.test(lower)) {
     return "The model is rate limited right now. The sections it found are listed as sources. Wait about 15 seconds, then try again.";
   }
@@ -89,6 +95,7 @@ function buildBrief(
     "# Nyaya research brief",
     "",
     `- **Question:** ${question}`,
+    ...(response.english_question ? [`- **Searched in English as:** ${response.english_question}`] : []),
     `- **Status:** ${status}`,
     `- **Checker note:** ${response.verification_reason}`,
     `- **Generated:** ${entry.timestamp}`,
@@ -121,10 +128,12 @@ export function AnswerPanel({
   onRetryFresh,
   onRerunAs,
   onNewQuestion,
+  onEditEnglish,
 }: AnswerPanelProps) {
   const { question, response, latencyMs } = entry;
   const [copied, copy] = useCopy();
   const law = response.law ?? [];
+  const english = response.english_question ?? null;
   const lawText = law
     .map((s) => [s.title, ...s.passages.map((p) => `${p.text} [${p.chunk_id}]`)].filter(Boolean).join("\n\n"))
     .join("\n\n");
@@ -157,6 +166,19 @@ export function AnswerPanel({
         </div>
       </header>
 
+      {english !== null && (
+        <div className="fallback searched-as" role="note">
+          <p>
+            <Languages size={16} aria-hidden="true" /> An AI put your question into English to search:{" "}
+            <b lang="en">“{english}”</b> If that isn’t what you meant, change it.
+          </p>
+          <button type="button" className="tool" onClick={() => onEditEnglish(english)}>
+            <PencilLine size={16} aria-hidden="true" />
+            Change the English
+          </button>
+        </div>
+      )}
+
       {law.length > 0 ? (
         <>
           {response.abstained && (
@@ -168,7 +190,7 @@ export function AnswerPanel({
               </button>
             </div>
           )}
-          <LawText key={entry.id} question={question} sections={law} selectedChunkId={selectedChunkId} onSelectChunk={onSelectChunk} />
+          <LawText key={entry.id} question={english ?? question} sections={law} selectedChunkId={selectedChunkId} onSelectChunk={onSelectChunk} />
           <p className="study-note">
             Copied word for word from the library. Search can pick the wrong section, so check that it fits
             your facts.
@@ -258,7 +280,7 @@ export function AnswerPanel({
       <details className="checker">
         <summary>How this was checked</summary>
         <p>
-          {response.verification_reason.replace(/\[CHUNK_ID\]/g, "source").replace(/^QUOTED: /, "") ||
+          {response.verification_reason.replace(/\[CHUNK_ID\]/g, "source").replace(/^QUOTED: /, "").replace("No AI was used.", english === null ? "No AI was used." : "AI was used only to put your question into English.") ||
             "No note was returned."}
         </p>
         <p>

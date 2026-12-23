@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://nyaya-rag.vercel.app"><b>Open the app</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/AbhinavKashyap-21/nyaya-rag/releases/download/demo-v1/nyaya-rag-live-demo.mp4">51-second film</a> &nbsp;·&nbsp;
-  <a href="https://github.com/AbhinavKashyap-21/nyaya-rag/releases/download/demo-v1/nyaya-rag-walkthrough-1080p.mp4">5-minute walkthrough</a> &nbsp;·&nbsp;
+  <a href="https://github.com/AbhinavKashyap-21/nyaya-rag/releases/download/demo-v2/nyaya-rag-film.mp4">66-second film</a> &nbsp;·&nbsp;
+  <a href="https://github.com/AbhinavKashyap-21/nyaya-rag/releases/download/demo-v1/nyaya-rag-walkthrough-1080p.mp4">5-minute walkthrough of the first version</a> &nbsp;·&nbsp;
   <a href="#how-good-is-the-search">How good is the search?</a> &nbsp;·&nbsp;
   <a href="#run-it">Run it</a> &nbsp;·&nbsp;
   <a href="https://github.com/AbhinavKashyap-21/nyaya-rag/actions/workflows/ci.yml"><img src="https://github.com/AbhinavKashyap-21/nyaya-rag/actions/workflows/ci.yml/badge.svg" alt="CI status" align="center"></a>
@@ -24,7 +24,7 @@ On 1 July 2024, three new codes replaced India's Penal Code, Criminal Procedure 
 
 | Page | What it does |
 |---|---|
-| **Ask** | Get the five closest sections, word for word, with no AI and no API key. Or ask for a plain explanation, an IRAC brief or a moot pack, each checked against its sources. |
+| **Ask** | Get the five closest sections, word for word, with no AI and no API key. Or ask for a plain explanation, an IRAC brief or a moot pack, each checked against its sources. Questions can be in English, Hindi or Hinglish. |
 | **Convert** | Look up any of 1,234 sections by its old or new number, and see which words changed. |
 | **Study** | Tick off the ingredients of 34 offences and rules, answer problems in IRAC form, build case briefs, and argue against a moot opponent that may only cite the library. Explanations come in 11 Indian languages beside the English. |
 | **Drill** | Learn the new section numbers. Each one comes back after 1, 3, 7, 16, 35 and 90 days. |
@@ -64,7 +64,7 @@ flowchart TB
 - **It can't cite what it didn't find.** A citation to a passage the search did not return, a claim with no citation, or a claim the passage does not support stops the draft.
 - **It says when it doesn't know.** Ask for section 999 of the BNS and it answers that there is no such section in the library.
 - **It knows the date.** Ask for the law as it stood in an earlier year and the old codes come back, marked as repealed.
-- **It works without a model.** If the AI is slow, down or wrong, you still get the law.
+- **It works without a model.** If the AI is slow, down or wrong, you still get the law. Only questions in Hindi or Hinglish need the AI first, to put them into English. You see that English and can change it, and if it fails, nothing is searched.
 
 ## How good is the search?
 
@@ -73,9 +73,9 @@ flowchart TB
   <img src="docs/readme/accuracy-light.svg" width="100%" alt="Of 100 questions the search had never seen, the right section came first for 45, was in the top five for 28 more, and was missed for 27.">
 </picture>
 
-These 100 questions were written in everyday language ("paid online for a laptop and the seller sent a brick") and run once, on 23 December 2026. The right section was in the first five for 73 of them. That is why the app lists five and asks you to pick, instead of choosing for you.
+These 100 questions were written in everyday language ("paid online for a laptop and the seller sent a brick") and never used for tuning. The chart shows the first run, on 23 December 2026: the right section was in the first five for 73 of them. On the fuller library that is live now it is 74, and it still comes first for 45. That is why the app lists five and asks you to pick, instead of choosing for you.
 
-Sets that were later used for tuning score 86% to 99%, and are not evidence of accuracy. This measures the search only, not whether a written explanation is right. [All the results, and how to repeat them](docs/search-accuracy.md).
+Sets that were later used for tuning score 86% to 99%, and are not evidence of accuracy. A separate set of 70 questions, asked in three languages, found the right section for 61 in Hindi, 59 in Hinglish and 59 in English. This measures the search only, not whether a written explanation is right. [All the results, and how to repeat them](docs/search-accuracy.md).
 
 ## Run it
 
@@ -96,7 +96,7 @@ npm install
 npm run dev -- --port 5173
 ```
 
-Open http://localhost:5173. The law itself needs no key. For AI explanations, put a `GOOGLE_API_KEY` in `.env`, or use a local Ollama model: see [settings](docs/development.md#settings).
+Open http://localhost:5173. For questions in English, the law itself needs no key. For AI explanations, and for questions in Hindi or Hinglish, put a `GOOGLE_API_KEY` in `.env`, or use a local Ollama model: see [settings](docs/development.md#settings).
 
 ## Inside
 

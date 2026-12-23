@@ -15,7 +15,7 @@ ENABLE_OLLAMA_FALLBACK=true
 OLLAMA_MODEL=llama3.2:latest
 ```
 
-`LLM_PROVIDER` is `gemini` (the default), `nvidia` or `ollama`. The law itself needs no model and no key.
+`LLM_PROVIDER` is `gemini` (the default), `nvidia` or `ollama`. For questions in English, the law itself needs no model and no key. Questions in Hindi or Hinglish need a model to put them into English.
 
 A first visit to the app plays the intro (`frontend/public/intro.html`, one file with no build step); the footer links back to it. Vite proxies `/query`, `/evals`, `/health`, `/corpus`, `/chunks`, `/crosswalk`, `/study`, `/feedback` and `/judgments` to `http://127.0.0.1:8000`.
 
@@ -51,6 +51,8 @@ python -m app.ingestion.build_crosswalk --active-dir ../data/pdfs/active --front
   - Built-in **Criminal Law Crosswalk Explorer** mapping legacy sections to active BNS/BNSS/BSA provisions (`GET /crosswalk`).
 - **Hybrid Retrieval (section-level fusion of meaning, words and titles)**
   - Combines FastEmbed dense embeddings in ChromaDB, two SQLite FTS5 keyword searches (exact section numbers and stemmed words) and section-title similarity. Every passage votes for its section, everyday words are matched to statutory ones ("cheated me" → cheating), and the top sections bring their other subsections, so the punishment arrives with the definition. A cross-encoder reranker is available with `NYAYA_ENABLE_RERANKER=true`; it is off by default because it is slow and didn't improve the scores.
+- **Questions in Hindi and Hinglish**
+  - `backend/app/question_language.py` spots a question that isn't in English and asks the model for an English version. It rejects one that adds a section number or loses a number. The reader sees the English (`english_question` in the response), and if there is none, nothing is searched.
 - **Fail-closed citation verification**
   - Every response runs through `CitationVerifier`: unretrieved IDs, missing `[CHUNK_ID]` citations, or unentailed claims trigger a structured abstention (`NO_CORPUS_MATCH`, `MISSING_CITATIONS`, `ENTAILMENT_GUARD`, `AMBIGUOUS_QUERY`, `SYNTHESIS_TIMEOUT`, or `RATE_LIMITED`) instead of fabricating law.
 - **Primary Gemini + Optional Local Ollama Fallback**

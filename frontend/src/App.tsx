@@ -608,7 +608,8 @@ export function App() {
                     </h1>
                     <p>
                       You get the law itself, word for word. Ask for an explanation and it is checked
-                      against the sections it cites, and held back if they don’t support it.
+                      against the sections it cites, and held back if they don’t support it. You can ask in Hindi or
+                      Hinglish too.
                     </p>
                   </>
                 )}
@@ -686,6 +687,10 @@ export function App() {
                       void executeQuery(activeEntry.question, settings);
                     }}
                     onNewQuestion={startOver}
+                    onEditEnglish={(english) => {
+                      setQuestion(english);
+                      focusComposer();
+                    }}
                   />
                 )}
               </div>

@@ -33,6 +33,7 @@ from app.feedback import router as feedback_router
 from app.ingestion.crosswalk import load_crosswalk_rows
 from app.ingestion.schemas import CorpusStatsResponse, LegalStatus
 from app.ingestion.statute_parser import _format_crosswalk_ref
+from app.question_language import NOT_TRANSLATED, NOT_TRANSLATED_ANSWER, in_english, needs_english
 from app.retrieval.hybrid_search import HybridLegalRetriever
 from app.retrieval.reranker import LegalCrossEncoderReranker
 from app.study import router as study_router
@@ -117,6 +118,8 @@ class QueryResponse(BaseModel):
     llm_provider_used: str = "gemini"
     # The sections found, word for word. Empty when an AI answer passed its checks.
     law: list[LawSection] = Field(default_factory=list)
+    # What was searched for, when the question was not in English.
+    english_question: str | None = None
 
 
 class EvalRunRequest(BaseModel):
@@ -527,13 +530,27 @@ async def query_legal_agent(payload: QueryRequest, request: Request) -> QueryRes
 
     tracer = configure_telemetry(service_name="nyaya-rag-api")
 
+    question = payload.question
+    if needs_english(question):
+        english = await in_english(services.workflow, question)
+        if english is None:
+            return QueryResponse(
+                answer=NOT_TRANSLATED_ANSWER,
+                abstained=True,
+                verified=False,
+                cited_chunk_ids=[],
+                verification_reason=NOT_TRANSLATED,
+                llm_provider_used="none",
+            )
+        question = english
+
     with legal_span(tracer, "nyaya.api.query", {"user_id": payload.user_id}):
         corpus_version = services.retriever.active_corpus_version or "default"
         result = (
             None
             if payload.bypass_cache
             else await services.db.get_cached_response(
-                question=payload.question,
+                question=question,
                 corpus_version=corpus_version,
                 include_repealed=payload.include_repealed,
                 as_of_year=payload.as_of_year,
@@ -543,7 +560,7 @@ async def query_legal_agent(payload: QueryRequest, request: Request) -> QueryRes
         if result is None:
             try:
                 result = await services.workflow.answer_query(
-                    question=payload.question,
+                    question=question,
                     user_id=payload.user_id,
                     include_repealed=payload.include_repealed,
                     as_of_year=payload.as_of_year,
@@ -558,7 +575,7 @@ async def query_legal_agent(payload: QueryRequest, request: Request) -> QueryRes
                 ("SYNTHESIS_TIMEOUT", "EMPTY_DRAFT", "RATE_LIMITED", "MODEL_UNAVAILABLE")
             ):
                 await services.db.set_cached_response(
-                    question=payload.question,
+                    question=question,
                     corpus_version=corpus_version,
                     response=result,
                     include_repealed=payload.include_repealed,
@@ -599,6 +616,7 @@ async def query_legal_agent(payload: QueryRequest, request: Request) -> QueryRes
         )
 
     return QueryResponse(
+        english_question=question if question != payload.question else None,
         answer=result.answer,
         abstained=result.abstained,
         verified=result.verified,
@@ -608,7 +626,7 @@ async def query_legal_agent(payload: QueryRequest, request: Request) -> QueryRes
         crosswalks=crosswalks,
         llm_provider_used=result.llm_provider_used,
         law=quote_the_law(
-            payload.question,
+            question,
             list(result.retrieved_chunks.values())[: services.workflow.synthesis_limit],
         )
         if result.abstained or payload.response_mode == "law"
