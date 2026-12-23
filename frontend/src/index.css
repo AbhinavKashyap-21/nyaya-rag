@@ -1382,6 +1382,10 @@ a {
   background: var(--violet-soft);
 }
 
+.searched-as svg {
+  vertical-align: -2px;
+}
+
 .fallback .tool {
   margin-left: -10px;
   color: var(--violet);
