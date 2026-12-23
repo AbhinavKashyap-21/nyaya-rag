@@ -280,7 +280,7 @@ export function AnswerPanel({
       <details className="checker">
         <summary>How this was checked</summary>
         <p>
-          {response.verification_reason.replace(/\[CHUNK_ID\]/g, "source").replace(/^QUOTED: /, "") ||
+          {response.verification_reason.replace(/\[CHUNK_ID\]/g, "source").replace(/^QUOTED: /, "").replace("No AI was used.", english === null ? "No AI was used." : "AI was used only to put your question into English.") ||
             "No note was returned."}
         </p>
         <p>
