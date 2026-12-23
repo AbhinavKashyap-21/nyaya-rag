@@ -38,6 +38,8 @@ MISSING_CITATIONS_RESPONSE = (
 )
 
 CHUNK_CITATION_PATTERN = re.compile(r"\[([A-Z0-9_]+)\]")
+_LOOSE_CITATION_RE = re.compile(r"\[([A-Z0-9]+_\d{4}_[A-Z]+_[^\[\]]*|\d{4}_[A-Z]+_[^\[\]]*)\]")
+_LOOSE_ID_RE = re.compile(r"(?:[A-Z]+_\d{4}_SEC|\d{4}_[A-Z]+_\d+)_[A-Z0-9_]+")
 _OPENING_ABSENCE_RE = re.compile(
     r"(?:"
     r"no\s+(?:verified\s+)?(?:provision|precedent|case|section|authority)\s+(?:or\s+\w+\s+)?(?:found|present|exists?)\s+in\s+the\s+(?:retrieved\s+)?(?:corpus|evidence)"
@@ -51,7 +53,9 @@ _OPENING_ABSENCE_RE = re.compile(
 
 def _strip_json_code_fences(raw: str) -> str:
     cleaned = raw.strip()
-    fence_match = re.match(r"^```(?:json)?\s*\n?(.*?)\n?```$", cleaned, flags=re.DOTALL | re.IGNORECASE)
+    fence_match = re.match(
+        r"^```(?:json)?\s*\n?(.*?)\n?```$", cleaned, flags=re.DOTALL | re.IGNORECASE
+    )
     if fence_match is not None:
         return fence_match.group(1).strip()
     return cleaned
@@ -80,6 +84,16 @@ class VerificationOutcome(BaseModel):
     cited_chunk_ids: list[str]
     invalid_chunk_ids: list[str]
     reason: str
+
+
+def tidy_citations(draft_text: str) -> str:
+    """Rewrites ``[ID(a)(i)]`` and ``[ID, ID]`` as plain ``[ID]`` marks, so every one is checked."""
+
+    def plain(match: re.Match[str]) -> str:
+        ids = dict.fromkeys(_LOOSE_ID_RE.findall(match.group(1)))
+        return " ".join(f"[{cid}]" for cid in ids) or match.group(0)
+
+    return _LOOSE_CITATION_RE.sub(plain, draft_text)
 
 
 def extract_cited_chunk_ids(draft_text: str) -> list[str]:
@@ -169,9 +183,10 @@ class CitationVerifier:
 
         normalized_draft = draft_answer.strip().lower()
         opening_window = draft_answer.strip()[:260]
-        if normalized_draft.startswith(
-            "no verified provision or precedent found in the corpus"
-        ) or _OPENING_ABSENCE_RE.search(opening_window) is not None:
+        if (
+            normalized_draft.startswith("no verified provision or precedent found in the corpus")
+            or _OPENING_ABSENCE_RE.search(opening_window) is not None
+        ):
             return VerificationOutcome(
                 passed=False,
                 abstained=True,

@@ -10,6 +10,7 @@ from app.agents.verifier import (
     CitationVerifier,
     EntailmentVerdict,
     _strip_json_code_fences,
+    tidy_citations,
 )
 from app.ingestion.schemas import ChunkMetadata, DocumentType, LegalChunk, LegalStatus
 
@@ -213,3 +214,16 @@ async def test_run_with_timeout_and_retry_recovers_on_429() -> None:
     )
     assert result == "ok"
     assert attempts == 2
+
+
+@pytest.mark.parametrize(
+    ("written", "tidied"),
+    [
+        ("Arrest [BNSS_2023_SEC_35_SUB_1(b)(i)-(ii)].", "Arrest [BNSS_2023_SEC_35_SUB_1]."),
+        ("[BNS_2023_SEC_303, 2020_INSC_453_PARA_32]", "[BNS_2023_SEC_303] [2020_INSC_453_PARA_32]"),
+        ("[IPC_1860_SEC_302_REPEALED]", "[IPC_1860_SEC_302_REPEALED]"),
+        ("An order [sic] of 1973 [see above].", "An order [sic] of 1973 [see above]."),
+    ],
+)
+def test_loose_citations_become_plain_ones(written: str, tidied: str) -> None:
+    assert tidy_citations(written) == tidied

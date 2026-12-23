@@ -104,7 +104,9 @@ def test_lookup_pairs_each_section_with_its_own_act() -> None:
     toolset = LegalResearchToolset(retriever=_StubRetriever())  # type: ignore[arg-type]
 
     def targets(citation: str) -> set[str | None]:
-        return {m["current_chunk_id"] for m in toolset.lookup_statutory_mapping(citation)["matches"]}
+        return {
+            m["current_chunk_id"] for m in toolset.lookup_statutory_mapping(citation)["matches"]
+        }
 
     assert targets("Section 302 of the Indian Penal Code, 1860") == {"BNS_2023_SEC_103_SUB_1"}
     assert targets("IPC 302 and 307") == {"BNS_2023_SEC_103_SUB_1", "BNS_2023_SEC_109_SUB_1"}
@@ -137,10 +139,52 @@ def test_lookup_recognises_well_known_sections_without_an_act() -> None:
     toolset = LegalResearchToolset(retriever=_StubRetriever())  # type: ignore[arg-type]
 
     def targets(citation: str) -> list[str | None]:
-        return [m["current_chunk_id"] for m in toolset.lookup_statutory_mapping(citation)["matches"]]
+        return [
+            m["current_chunk_id"] for m in toolset.lookup_statutory_mapping(citation)["matches"]
+        ]
 
     assert targets("What is 420?") == ["BNS_2023_SEC_318_SUB_4"]
     assert targets("What is section 12?") == []
+
+
+def test_a_split_provision_keeps_its_second_half() -> None:
+    ids = ["BNSS_2023_SEC_35_SUB_1", "BNSS_2023_SEC_35_SUB_1_PROVISO_1"]
+    ids += [f"BNSS_2023_SEC_35_SUB_{n}" for n in range(2, 8)]
+    section = [
+        LegalChunk(
+            chunk_id=cid,
+            text="When police may arrest.",
+            metadata=ChunkMetadata(
+                doc_type=DocumentType.STATUTE,
+                status=LegalStatus.ACTIVE,
+                act_or_citation="BNSS_2023",
+                section_or_para="35",
+                year=2023,
+            ),
+        )
+        for cid in ids
+    ]
+
+    class Retriever(_StubRetriever):
+        def get_section_chunks(self, section_id: str) -> list[LegalChunk]:
+            return section
+
+        def get_chunk(self, chunk_id: str) -> LegalChunk | None:
+            return next((c for c in section if c.chunk_id == chunk_id), None)
+
+        def best_matches(
+            self, query: str, chunks: list[LegalChunk], limit: int
+        ) -> list[LegalChunk]:
+            return chunks[-limit:]  # Ranks the second half last.
+
+    toolset = LegalResearchToolset(retriever=Retriever())  # type: ignore[arg-type]
+    assert toolset._with_rest_of_section("arrest?", section[:1])[1].chunk_id == ids[1]
+    for question in ("What is Section 35(1) BNSS?", "What is Section 35 BNSS?"):
+        _, token = toolset.start_request_state(False, None)
+        try:
+            assert toolset.pin_named_provisions(question)[:2] == ids[:2]
+        finally:
+            toolset.reset_request_state(token)
 
 
 def test_search_brings_the_punishment_with_the_definition() -> None:

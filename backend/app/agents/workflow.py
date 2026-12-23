@@ -23,7 +23,12 @@ from app.agents.resilience import (
     run_with_timeout_and_retry,
 )
 from app.agents.tools import MAX_COMPANION_CHUNKS, LegalResearchToolset
-from app.agents.verifier import ABSTENTION_RESPONSE, CitationVerifier, VerificationOutcome
+from app.agents.verifier import (
+    ABSTENTION_RESPONSE,
+    CitationVerifier,
+    VerificationOutcome,
+    tidy_citations,
+)
 from app.core.security import wrap_retrieved_evidence
 from app.core.telemetry import configure_telemetry, legal_span, set_span_attributes
 from app.ingestion.schemas import LegalChunk
@@ -786,6 +791,7 @@ class NyayaResearchWorkflow:
                             raise
                         provider_used = self._provider_label(fallback)
                         draft_text = await draft_with(fallback)
+                    draft_text = tidy_citations(draft_text)
                 except (TimeoutError, httpx.TimeoutException):
                     return held_back(
                         SYNTHESIS_TIMEOUT_RESPONSE,

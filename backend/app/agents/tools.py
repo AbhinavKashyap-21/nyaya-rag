@@ -117,6 +117,11 @@ class RetrievalSessionState:
             self.chunks_by_id[chunk.chunk_id] = chunk
 
 
+def _continuations(chunk: LegalChunk, section: list[LegalChunk]) -> list[LegalChunk]:
+    """The rest of a provision too long for one passage. Half of it alone misstates the law."""
+    return [c for c in section if c.chunk_id.startswith(f"{chunk.chunk_id}_PROVISO_")]
+
+
 class LegalResearchToolset:
     """Provides ADK-compatible tool callables bound to a retriever and crosswalk."""
 
@@ -280,6 +285,10 @@ class LegalResearchToolset:
             others = [
                 c for c in self.retriever.get_section_chunks(section) if c.chunk_id not in seen
             ]
+            rest = _continuations(chunk, others)
+            result += rest
+            room -= len(rest)
+            others = [c for c in others if c not in rest]
             if ASKS_PUNISHMENT_RE.search(question) is not None:
                 others = [c for c in others if PUNISHED_RE.search(c.text) is not None] or others
             # Leave a place for the second section, which is sometimes the right one.
@@ -304,10 +313,14 @@ class LegalResearchToolset:
             )
             section = self.retriever.get_section_chunks(f"{base}{suffix}")
             if exact is not None:
-                chunks.append(exact)
+                chunks += [exact, *_continuations(exact, section)]
             else:
                 # The first subsection usually defines the offence, so it always comes along.
-                chunks += section[:1] + self.retriever.best_matches(question, section[1:], 2)
+                first = section[:1]
+                if first:
+                    first += _continuations(first[0], section)
+                others = [c for c in section if c not in first]
+                chunks += first + self.retriever.best_matches(question, others, 2)
         self.current_state.record_chunks(chunks)
         return [chunk.chunk_id for chunk in chunks]
 
