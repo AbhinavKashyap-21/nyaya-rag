@@ -49,29 +49,31 @@ def chunk_body(text: str) -> str:
 class SectionIndex:
     def __init__(
         self,
-        chunks: list[tuple[str, str, str]],
+        chunks: Iterable[tuple[str, str, str]],
         embed: Embed,
         cache_path: Path | None = None,
     ) -> None:
         """``chunks`` holds (chunk_id, title, text)."""
         self._lock = threading.Lock()
-        self._ids = [chunk_id for chunk_id, _, _ in chunks]
-        self._openings: dict[str, str] = {}
-        for chunk_id in sorted(self._ids, key=lambda cid: (len(cid), cid)):
-            self._openings.setdefault(section_of(chunk_id), chunk_id)
-        self._db = sqlite3.connect(":memory:", check_same_thread=False)
+        self._ids: list[str] = []
+        titles: list[str] = []
+        # An empty name is a temporary file that SQLite deletes on close; it keeps memory low.
+        self._db = sqlite3.connect("", check_same_thread=False)
         self._db.execute(
             "CREATE VIRTUAL TABLE sections USING fts5("
             "chunk_id UNINDEXED, title, body, tokenize='porter unicode61')"
         )
-        self._db.executemany(
-            "INSERT INTO sections VALUES (?, ?, ?)",
-            [
-                (cid, f"{title} {cid.replace('_', ' ')}", chunk_body(text))
-                for cid, title, text in chunks
-            ],
-        )
-        titles = [title for _, title, _ in chunks]
+        for cid, title, text in chunks:
+            self._ids.append(cid)
+            titles.append(title)
+            self._db.execute(
+                "INSERT INTO sections VALUES (?, ?, ?)",
+                (cid, f"{title} {cid.replace('_', ' ')}", chunk_body(text)),
+            )
+        self._db.commit()
+        self._openings: dict[str, str] = {}
+        for chunk_id in sorted(self._ids, key=lambda cid: (len(cid), cid)):
+            self._openings.setdefault(section_of(chunk_id), chunk_id)
         self._titles = self._load_title_vectors(titles, embed, cache_path)
 
     @staticmethod

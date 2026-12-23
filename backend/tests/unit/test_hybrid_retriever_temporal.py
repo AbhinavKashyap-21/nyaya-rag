@@ -34,7 +34,7 @@ class _FakeDenseEncoder:
 def temp_retriever(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> HybridLegalRetriever:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _FakeDenseEncoder(),
+        lambda model_name, **_: _FakeDenseEncoder(),
     )
     retriever = HybridLegalRetriever(
         collection_name="test_temporal_corpus",

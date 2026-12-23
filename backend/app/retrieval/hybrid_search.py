@@ -7,11 +7,12 @@ import sys
 import threading
 import time
 from collections import OrderedDict
+from collections.abc import Iterator
 from contextvars import ContextVar
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import chromadb
 import huggingface_hub.file_download as hf_file_download
@@ -46,6 +47,7 @@ _FUSION_K = 5
 # court's own reasoning, so it ranks below paragraphs that are.
 _QUOTED_PARA_RE = re.compile(r"_PARA_\d+_V\d+")
 _QUOTED_WEIGHT = 0.6
+_PAGE_SIZE = 500
 
 
 @lru_cache(maxsize=1)
@@ -157,7 +159,8 @@ class HybridLegalRetriever:
             name=self.collection_name,
             metadata={"hnsw:space": "cosine"},
         )
-        self._dense_encoder = TextEmbedding(model_name=dense_model)
+        # The arena never gives memory back, which matters on a host with 512 MB.
+        self._dense_encoder = TextEmbedding(model_name=dense_model, enable_cpu_mem_arena=False)
         # Retain sparse_model parameter for API compatibility; lexical search runs via SQLite FTS5
         self._sparse_model_name = sparse_model
         self._reranker = reranker
@@ -274,6 +277,26 @@ class HybridLegalRetriever:
         self._stats_cache = None
         self._section_index = None
 
+    def _stored_passages(
+        self, where: dict[str, Any] | None, include: list[str]
+    ) -> Iterator[tuple[str, dict[str, Any], str]]:
+        """(chunk_id, metadata, text) for each match, read in pages to keep memory low."""
+        offset = 0
+        while True:
+            page: dict[str, Any] = dict(
+                self._collection.get(
+                    where=where, include=cast(Any, include), limit=_PAGE_SIZE, offset=offset
+                )
+            )
+            ids = page["ids"]
+            metas = page.get("metadatas") or [None] * len(ids)
+            texts = page.get("documents") or [None] * len(ids)
+            for cid, meta, text in zip(ids, metas, texts, strict=True):
+                yield cid, dict(meta or {}), text or ""
+            if len(ids) < _PAGE_SIZE:
+                return
+            offset += _PAGE_SIZE
+
     def get_corpus_stats(self) -> dict[str, Any]:
         """Returns cached counts by doc_type and legal status for the active corpus."""
         if self._stats_cache is not None:
@@ -287,15 +310,9 @@ class HybridLegalRetriever:
             if self._active_corpus_version is not None
             else None
         )
-        kwargs: dict[str, Any] = {"include": ["metadatas"]}
-        if where_filter is not None:
-            kwargs["where"] = where_filter
-
-        fetched = self._collection.get(**kwargs)
-        metas = fetched.get("metadatas") or []
-        for meta in metas:
-            if meta is None:
-                continue
+        total = 0
+        for _, meta, _ in self._stored_passages(where_filter, ["metadatas"]):
+            total += 1
             doc_type = str(meta.get("doc_type") or "unknown").lower()
             by_doc_type[doc_type] = by_doc_type.get(doc_type, 0) + 1
 
@@ -303,7 +320,7 @@ class HybridLegalRetriever:
             by_status[status_val] = by_status.get(status_val, 0) + 1
 
         stats = {
-            "total_chunks": len(metas),
+            "total_chunks": total,
             "by_doc_type": by_doc_type,
             "by_status": by_status,
             "active_corpus_version": self._active_corpus_version,
@@ -516,25 +533,17 @@ class HybridLegalRetriever:
         """Builds the title and stemmed-word index on first use."""
         with self._section_index_lock:
             if self._section_index is None:
-                kwargs: dict[str, Any] = {"include": ["documents", "metadatas"]}
+                where: dict[str, Any] | None = None
                 if self._active_corpus_version is not None:
-                    kwargs["where"] = {"corpus_version": {"$eq": self._active_corpus_version}}
-                stored = self._collection.get(**kwargs)
+                    where = {"corpus_version": {"$eq": self._active_corpus_version}}
                 self._section_index = SectionIndex(
-                    [
-                        (
-                            cid,
-                            # Every paragraph of a judgment shares its case name.
-                            str((meta or {}).get("parent_heading") or "") if "_SEC_" in cid else "",
-                            text or "",
+                    (
+                        # Every paragraph of a judgment shares its case name.
+                        (cid, str(meta.get("parent_heading") or "") if "_SEC_" in cid else "", text)
+                        for cid, meta, text in self._stored_passages(
+                            where, ["documents", "metadatas"]
                         )
-                        for cid, text, meta in zip(
-                            stored.get("ids") or [],
-                            stored.get("documents") or [],
-                            stored.get("metadatas") or [],
-                            strict=True,
-                        )
-                    ],
+                    ),
                     embed=self._dense_encoder.embed,
                     cache_path=self._persist_dir / f"{self.collection_name}_titles.npz",
                 )

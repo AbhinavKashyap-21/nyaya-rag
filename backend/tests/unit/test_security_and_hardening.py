@@ -60,7 +60,7 @@ def test_api_hardening_rate_limit_admin_key_and_error_shapes(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDense(),
+        lambda model_name, **_: _StubDense(),
     )
 
     retriever = HybridLegalRetriever(
@@ -135,7 +135,7 @@ async def test_eval_metrics_persistence_and_history_endpoint(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDense(),
+        lambda model_name, **_: _StubDense(),
     )
 
     sample_cases = [
@@ -270,7 +270,7 @@ def test_request_body_size_limit_returns_413(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDense(),
+        lambda model_name, **_: _StubDense(),
     )
     retriever = HybridLegalRetriever(
         collection_name="body_limit_test",

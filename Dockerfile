@@ -31,7 +31,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     NYAYA_DB_PATH="/app/data/nyaya_rag.db" \
     NYAYA_CHROMA_DIR="/app/data/chroma" \
     NYAYA_EVAL_DATASET="/app/evals/golden_set.json" \
-    FASTEMBED_CACHE_PATH="/app/data/fastembed_cache"
+    FASTEMBED_CACHE_PATH="/app/data/fastembed_cache" \
+    MALLOC_ARENA_MAX=2
 
 RUN useradd -m -u 1000 nyaya
 

@@ -48,7 +48,7 @@ def test_fts5_lexical_search_persists_across_restarts(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     persist_dir = tmp_path / "chroma_store"
@@ -159,7 +159,7 @@ def test_corpus_version_filtering_and_blue_green_swap(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     persist_dir = tmp_path / "versioned_store"
@@ -227,7 +227,7 @@ def test_health_and_chunk_detail_endpoints(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     retriever = HybridLegalRetriever(
@@ -294,7 +294,7 @@ def test_lru_chunk_cache_eviction_and_rehydration(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     retriever = HybridLegalRetriever(
@@ -472,7 +472,7 @@ def test_judgment_parser_header_meta_short_line_merge_and_alias_retrieval(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     judgment_text = (
@@ -639,7 +639,7 @@ def test_corpus_stats_endpoint_by_doc_type_and_status(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     retriever = HybridLegalRetriever(
@@ -722,7 +722,7 @@ def test_include_repealed_filtering_and_crosswalk_metadata(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     retriever = HybridLegalRetriever(
@@ -793,7 +793,7 @@ def test_ingest_corpus_flags_low_text_pdfs_and_reports_coverage(
 ) -> None:
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     statutes_dir = tmp_path / "statutes"
@@ -1053,7 +1053,7 @@ async def test_synthesis_timeout_preserves_retrieved_authorities(
 
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
     retriever = HybridLegalRetriever(
         collection_name="timeout_test",
@@ -1109,7 +1109,7 @@ async def test_rate_limited_preserves_retrieved_authorities(
 
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
     retriever = HybridLegalRetriever(
         collection_name="rate_limit_test",
@@ -1370,7 +1370,7 @@ async def test_ollama_fallback_on_gemini_429_and_fail_closed_verification(
 
     monkeypatch.setattr(
         "app.retrieval.hybrid_search.TextEmbedding",
-        lambda model_name: _StubDenseEncoder(),
+        lambda model_name, **_: _StubDenseEncoder(),
     )
 
     # Verify Settings accepts explicit LLM_PROVIDER=ollama without requiring GOOGLE_API_KEY.
