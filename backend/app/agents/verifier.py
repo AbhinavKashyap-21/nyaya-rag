@@ -137,7 +137,7 @@ class CitationVerifier:
         ollama_timeout_seconds: float = 25.0,
         nvidia_api_key: str | None = None,
         nvidia_base_url: str = "https://integrate.api.nvidia.com/v1",
-        nvidia_model: str = "qwen/qwen4-35b-a3b",
+        nvidia_model: str = "nvidia/nemotron-3-ultra-550b-a55b",
         nvidia_timeout_seconds: float = 30.0,
     ) -> None:
         self.min_chunks_required = min_chunks_required

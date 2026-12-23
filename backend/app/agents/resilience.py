@@ -141,7 +141,7 @@ async def call_nvidia_chat(
         "temperature": 0.0,
         "max_tokens": max_tokens,
     }
-    if "qwen" in model.lower():
+    if any(name in model.lower() for name in ("qwen", "nemotron")):
         payload["chat_template_kwargs"] = {"enable_thinking": False}
     async with httpx.AsyncClient(timeout=timeout_seconds) as client:
         resp = await client.post(url, headers=headers, json=payload)

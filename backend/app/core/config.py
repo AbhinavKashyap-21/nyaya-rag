@@ -36,7 +36,7 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("NYAYA_NVIDIA_BASE_URL", "NVIDIA_BASE_URL"),
     )
     nvidia_model: str = Field(
-        default="qwen/qwen4-35b-a3b",
+        default="nvidia/nemotron-3-ultra-550b-a55b",
         validation_alias=AliasChoices("NYAYA_NVIDIA_MODEL", "NVIDIA_MODEL"),
     )
     nvidia_timeout_seconds: float = Field(
