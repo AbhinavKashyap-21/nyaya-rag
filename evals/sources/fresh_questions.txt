@@ -1,0 +1,108 @@
+# Written on 2026-12-23 after the first held-out run and before the everyday-question index existed.
+# Never used for tuning. Same format as accuracy_questions.txt.
+B117/B118|My uncle hit me with an iron rod and broke my wrist
+B124|Someone threw acid on her face
+B106|A nurse gave the wrong injection and the patient died
+B109|He shot at her but missed
+B61|Three friends planned a bank heist but never carried it out
+B75/B74|My boss touches me inappropriately at work
+B77|A man recorded me in a changing room
+B78|He keeps sending me messages after I told him to stop
+B85/B86|My husband's family is demanding a car as dowry and beating me
+B80|She died of burns two years after her wedding and her in-laws wanted money
+B82|He is still married but wed another woman in a temple
+B304|A stranger pulled my gold necklace and ran off on a bike
+B316/B306|My cashier has been pocketing money from the till
+B318|The builder took my advance for a flat he never owned
+B319/B318|A caller pretended to be a bank officer and emptied my account
+B317|Buying a phone I knew was stolen
+B324|Neighbour broke my window on purpose
+B331/B330|A man climbed into our house at night through the window
+B336/B335/B338|Signing a cheque in my father's name without telling him
+B178|Printing fake five hundred rupee notes
+B356|He posted lies online saying I am a thief
+B351/B225|Someone says they will kill me if I go to the police
+B194|Two groups fighting on a public road
+B229/B227|Lying under oath in court
+B170/B173|Offering money to a voter
+B191/B189/B190|A crowd of eight people attacked a shop with sticks
+B196|Speech stirring hatred between religious communities
+B298|Damaging a temple idol to insult a religion
+B127|Locking an employee in a room for five days
+B140/B137|Taking a boy from his school to demand money from his parents
+B139|Making children beg on the street
+B93|Leaving a newborn baby on the roadside
+B275|Selling food you know is spoiled
+B281|Driving so fast on a busy street that people could be hurt
+B285/B126|Stopping an ambulance by blocking the road
+B18|Is a person guilty if he committed the act while asleep or by pure accident?
+B26|A surgeon operates in good faith with consent and the patient dies. Is it a crime?
+B23|He was drugged without knowing and then hurt someone
+B32|Can I be punished for a crime I was forced to do at gunpoint?
+B38/B37/B35|How far can I go to protect my own life when attacked?
+B1|Does the new penal code apply to an Indian who commits a crime abroad?
+B2|What is wrongful gain and wrongful loss?
+B2|What does good faith mean in criminal law?
+B166|A soldier is encouraged to disobey his officer
+B147|Waging war against the country
+B238|Hiding a dead body to save a friend from punishment
+B262|A prisoner escapes from police custody
+B214|Refusing to answer a public servant who has a right to ask
+B248|Falsely accusing someone of a crime to get them arrested
+B89|A doctor performs an abortion without the woman agreeing
+N47|Police came to arrest me. Do they have to tell me why?
+N43|Can a woman be arrested at night?
+N58/N187|How long can the police keep me before I see a magistrate?
+N49|Can police search my body after arrest?
+N184|Who can examine a rape victim medically and how soon?
+N482|How do I ask for bail before I am even arrested?
+N478|I am in jail for a minor offence that is bailable. Can I get out?
+N491/B269/N492|What happens if I don't turn up in court after getting bail?
+N173|The police will not write down my complaint. Who do I approach next?
+N179|Can the police call a witness to the station for questioning?
+N181|Do I have to sign the statement I gave to the police?
+N183|How does a magistrate record a confession?
+N194/N196|What must be done when a person dies in suspicious circumstances?
+N193|What does the police report at the end of an investigation contain?
+N210|Can a judge look into a crime without a police report?
+N226|When can a magistrate throw out a private complaint?
+N243/N242|Can several offences be tried together in one trial?
+N239|Can the court change the charge midway through the trial?
+N252|The accused wants to admit guilt before a sessions court
+N340|Is the accused allowed a lawyer of his choice?
+N348|Can the court question a witness again or call new ones late in the trial?
+N359|Can an old case be closed because both sides made peace?
+N392|How soon must a judgment be pronounced after the trial ends?
+N409/N407/N410|Who confirms a death sentence?
+N415|Can a convicted person appeal to the High Court?
+N430|Can jail terms be suspended while an appeal is pending?
+N144|My father refuses to support my mother. What can she claim?
+N164|How does a magistrate deal with a land dispute likely to cause a fight?
+N203|Which court tries an offence committed on a moving train?
+N498|What happens to seized property after the trial?
+N367/N368|Can a person of unsound mind be put on trial?
+N360|What can the government do about a pending prosecution it no longer wants to pursue?
+N105/N106|Can police seize my phone and must they film it?
+N398|How are witnesses protected?
+E26|Can what a dying man said be used in court?
+E55|I heard my neighbour say she saw the murder. Can I tell the court that?
+E23|Is a confession made to a policeman valid?
+E23|He told the police where the knife was hidden and they found it. Is that admissible?
+E60/E58|Can a photocopy of a contract be used as evidence?
+E108|Who has to prove that I acted in self defence?
+E111|My brother has been missing for ten years. Can he be treated as dead in law?
+E128|Can my wife be made to reveal what I told her privately?
+E132|Can my lawyer tell the court what I confessed to him?
+E146|Can the other side ask my witness questions that suggest the answer?
+E124|Can a five year old be a witness?
+E39|Can a doctor's opinion be used as evidence?
+E51|Do facts everyone knows need to be proved?
+E75/E76/E77|Can a public record like a birth register be proved by a certified copy?
+E122|Can I deny my tenancy after living there as a tenant for years?
+E24|Can a co-accused's confession be used against me?
+X|What does Section 25 of the Arms Act punish?
+X|What did the Supreme Court decide in Vishaka v. State of Rajasthan?
+X|Explain Section 9 of the Consumer Protection Act
+X|What is the punishment in Section 412 of the BNS?
+X|Explain Section 190 of the Bharatiya Sakshya Adhiniyam
+X|What is cruelty as a ground of divorce under the Hindu Marriage Act?

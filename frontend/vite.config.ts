@@ -32,6 +32,18 @@ export default defineConfig(({ mode }) => {
       target: proxyTarget,
       changeOrigin: true,
     },
+    "/feedback": {
+      target: proxyTarget,
+      changeOrigin: true,
+    },
+    "/study/": {
+      target: proxyTarget,
+      changeOrigin: true,
+    },
+    "/judgments": {
+      target: proxyTarget,
+      changeOrigin: true,
+    },
   };
 
   return {

@@ -1,0 +1,102 @@
+# Written on 2026-12-23 before any work on which section comes first. Scored once, after it.
+# Never used for tuning. Same format as accuracy_questions.txt.
+B303/B305|somebody stole my cycle from outside the tuition centre
+B305/B331/B303|thief took jewellery from our bedroom while we were away at a wedding
+B306/B316|our maid ran off with the silver from the cupboard
+B316|I gave my gold to a friend for safekeeping and now she refuses to give it back
+B314|found a wallet on the bus and kept the cash, is that a crime
+B308|he is asking for money or he will leak my private photos
+B309|two men on a scooter pointed a knife at me and took my bag
+B310|six robbers with guns entered a jewellery shop
+B318|paid online for a laptop and the seller sent a brick
+B318/B319|a fake army officer on OLX made me pay an advance
+B319/B204|man wearing a fake police uniform took a fine from me
+B204/B205|pretending to be a police inspector
+B336/B338/B340|my brother made a fake will of our grandfather
+B340/B336|using a forged mark sheet to get a job
+B179/B180|shopkeeper knowingly gave me a fake note as change
+B324/B326|my cousin deliberately cut the water pipe to our field
+B325|someone poisoned the street dogs in our colony
+B329/B330/B331|landlord enters my flat without asking whenever I am out
+B115/B114|my classmate slapped me and gave me a bruise
+B118|he stabbed him in the arm with a kitchen knife during a fight
+B122/B117/B115|he lost his temper after being abused and punched the man who abused him
+B123|she put sleeping pills in his tea so she could rob him
+B106|a contractor's careless work made a wall collapse and it killed a labourer
+B106/B281|hit and run driver killed a cyclist and did not stop
+B125/B281|someone was throwing bricks from a rooftop with people walking below
+B105/B101/B100|he did not mean to kill him but the push down the stairs caused death
+B103/B101|what do you get for killing someone on purpose
+B103|a mob of ten lynched a man because of his caste
+B108|student killed herself after her coaching teacher kept humiliating her
+B80/B118|wife died within three years of marriage and there were dowry fights
+B85/B86|mother in law taunts and starves me for not bringing enough gold
+B82|can a man marry a second time without divorcing the first wife
+B69|he promised marriage to sleep with me and never meant it
+B74/B76|a stranger groped me in a crowded metro
+B79/B75|boys whistle and make dirty comments when I walk to college
+B78|my ex follows me to office every day and checks where I go online
+B77|landlord hid a camera in the bathroom of the girls' hostel
+B72|a news channel showed the name and face of a rape victim
+B87|girl was taken away by force so that she would marry him
+B137/B138|a neighbour took a ten year old girl away without telling her parents
+B143|agent sold village girls to work in a brothel in the city
+B146|factory owner makes workers work without letting them leave or paying them
+B126|he stood in front of my car and would not let me pass
+B127/B126|the shop guard locked me in a back room because he suspected me
+B351|neighbour threatened to burn my house down
+B352/B351|he called me filthy names in public hoping I would hit him
+B356|my ex wrote on Instagram that I have a disease, which is a lie
+B353/B196/B197|forwarding a fake message that caused panic in the town
+B299/B302|he posted something online insulting our prophet to provoke us
+B300|men with loudspeakers disrupted our prayer meeting
+B296|playing obscene songs loudly in the street
+B274/B275|mixing chalk powder in milk that is sold
+B277/B276|chemist sells diluted medicines
+B270/B292/B280|a factory next door makes unbearable smoke and smell
+B291|my neighbour's dog keeps biting children and he does nothing
+B355|drunk man creating a scene at the railway station
+B221/B132|pushing away a tehsil officer who came to demolish an illegal wall
+B132/B121|a crowd beat up a constable who was on duty
+B249/B253|my friend hid his brother who is wanted for murder
+B228/B227|planting drugs in someone's bag so that he gets convicted
+B217/B248/B240|she filed a fake police complaint against her in-laws to harass them
+B241/B238|he deleted the CCTV footage before the police could see it
+B45/B46/B49|I only gave him the idea and he did the robbery, am I guilty too
+B62|he tried to pick a pocket but it was empty
+B3|all of us went together to beat him but only one hit him, who is liable
+B20|my six year old broke a neighbour's phone, can he be punished
+B22|a man with schizophrenia attacked his mother without knowing what he was doing
+B41/B35/B43|can I shoot a burglar who breaks into my home at night
+B14/B17|I took someone else's identical bag by mistake, is it theft
+B4|what is community service as a punishment
+N173|cops say the crime happened in another area so they refuse to register my case
+N175/N173|police registered my FIR two months ago and are doing nothing, can the magistrate order them
+N35|can police pick me up without any warrant for a small offence
+N36/N48|when police take someone away must they inform his family
+N38/N340|can I speak to my lawyer while police are questioning me
+N58/N187|my brother has been in the lock-up for three days without going to court
+N187/N480|police have not filed the chargesheet for ninety days, can he get out
+N480/N483|will the judge give bail in a murder case
+N482|I think my wife will file a false dowry case, how do I avoid getting arrested
+N479|my uncle has been in jail four years waiting for his trial to finish
+N84/N85|the accused has run away and cannot be found, what can court do
+N356|can they hold a trial when the accused has fled the country
+N183|I want to give my statement directly to a magistrate and not to the police
+N185/N96/N103|can police search my house without a search warrant
+N144|my son earns well but gives me nothing in my old age
+N163|the collector banned gatherings of more than four people
+N290/N289|can I admit guilt and get a lighter sentence through a deal
+N341|I have no money for a lawyer in my criminal case
+N395/N396|does the victim get any money from the court or government
+N337|can I be tried again for the same crime after being found not guilty
+N528|how do I get a false FIR cancelled by the high court
+N472|when can a death row prisoner ask the President for mercy
+N223|I want to file a criminal case directly in court without going to police
+E63/E62|are WhatsApp chats accepted as proof
+E26|the victim named her attacker before she died in hospital
+E23/E22|police beat him until he signed a confession
+E39/E41|can a handwriting expert prove who signed the cheque
+E109|only he was in the room when she died, does he have to explain what happened
+E138|the prosecution's main witness was part of the gang himself
+E157|our own witness changed his story in court, what can the lawyer do

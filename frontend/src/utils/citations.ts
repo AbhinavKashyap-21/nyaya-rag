@@ -2,6 +2,15 @@ const ACT_DISPLAY_MAP: Readonly<Record<string, string>> = {
   CRPC: "CrPC",
 };
 
+/** Judgments from before neutral citations. Matches OLDER_JUDGMENTS on the server. */
+const OLDER_CITATIONS: Readonly<Record<string, string>> = {
+  "1996_SCR_284": "(1997) 1 SCC 416",
+  "1973_SCR_1": "(1973) 4 SCC 225",
+};
+
+/** `2020_INSC_453` -> `2020 INSC 453`; an older case gets the citation it is known by. */
+export const citationOf = (key: string): string => OLDER_CITATIONS[key] ?? key.replace(/_/g, " ");
+
 /**
  * Formats a raw Nyaya-RAG chunk ID (with or without outer brackets) into a clean,
  * readable Indian legal citation for inline pills and Authority card headers.
@@ -17,14 +26,15 @@ export function formatShortCitation(rawId: string): string {
 
   // 1. Neutral-citation judgment pattern: 2020_INSC_453_PARA_73 or 2020_INSC_453_HEADER_META
   const judgmentMatch =
-    /^(\d{4})_([A-Z]+)_(\d+)(?:_(HEADER_META|PARA_([A-Z0-9]+)))?(?:_V\d+)?$/.exec(clean);
+    /^(\d{4})_([A-Z]+)_(\d+)(?:_(HEADER_META|(?:PARA|PAGE)_([A-Z0-9]+)))?(?:_V\d+)?$/.exec(clean);
   if (judgmentMatch !== null) {
     const year = judgmentMatch[1] ?? "";
     const court = judgmentMatch[2] ?? "INSC";
     const num = judgmentMatch[3] ?? "";
     const paraNum = judgmentMatch[5];
-    const base = `${year} ${court} ${num}`.trim();
-    return paraNum !== undefined ? `${base}, ¶ ${paraNum}` : base;
+    const base = citationOf(`${year}_${court}_${num}`);
+    if (paraNum === undefined) return base;
+    return judgmentMatch[4]?.startsWith("PAGE") ? `${base}, PDF p. ${paraNum}` : `${base}, ¶ ${paraNum}`;
   }
 
   // 2. Statute section/subsection pattern:

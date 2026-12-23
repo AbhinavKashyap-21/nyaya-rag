@@ -4,20 +4,69 @@ import logging
 import re
 import sqlite3
 import sys
+import threading
 import time
 from collections import OrderedDict
 from contextvars import ContextVar
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import chromadb
 import huggingface_hub.file_download as hf_file_download
+import numpy as np
 from chromadb.api.types import Metadata
 from fastembed import TextEmbedding
 
+from app.ingestion.crosswalk import load_crosswalk_rows, section_base_id
+from app.ingestion.older_judgments import ONLY_WHEN_NAMED, display_citation, key_from_citation
 from app.ingestion.schemas import ChunkMetadata, DocumentType, LegalChunk, LegalStatus
+from app.retrieval.everyday_questions import EverydayQuestions
+from app.retrieval.legal_terms import expand_query
 from app.retrieval.reranker import LegalCrossEncoderReranker, ScoredChunk
+from app.retrieval.section_index import SectionIndex, fuse_by_section, section_of
+
+# How much each search counts. Fitted on the older questions in evals/accuracy_set.json, never on
+# the "final" ones, and cross-checked on questions left out of each fit.
+_WEIGHTS = {"dense": 1.2, "titles": 0.5, "words": 1.0, "exact": 0.6}
+_LAY_TERM_WEIGHTS = {"dense": 0.6, "titles": 0.9, "words": 1.0}
+_EVERYDAY_WEIGHTS = {"meaning": 0.75, "words": 0.3}
+# A rank says one section beat another, not by how much. These add how close each match was.
+_CLOSENESS_WEIGHTS = {"dense": 0.73, "titles": 0.17, "everyday": 0.72}
+# Procedure sections mention every kind of offence, so they surface for questions about crimes.
+_PROCEDURE_PREFIX = "BNSS_"
+_PROCEDURE_PENALTY = 0.076
+_EVERYDAY_DEPTH = 30
+_FUSION_DEPTH = 100
+_RERANK_DEPTH = 12
+_RERANK_WEIGHT = 0.4
+_FUSION_K = 5
+# A repeated paragraph number marks a passage quoted from an earlier judgment. It isn't this
+# court's own reasoning, so it ranks below paragraphs that are.
+_QUOTED_PARA_RE = re.compile(r"_PARA_\d+_V\d+")
+_QUOTED_WEIGHT = 0.6
+
+
+@lru_cache(maxsize=1)
+def _old_sections() -> dict[str, list[str]]:
+    """The repealed sections each current section replaced."""
+    found: dict[str, list[str]] = {}
+    for row in load_crosswalk_rows():
+        if row.current_id is not None:
+            old = found.setdefault(section_base_id(row.current_id), [])
+            if section_base_id(row.legacy_id) not in old:
+                old.append(section_base_id(row.legacy_id))
+    return found
+
+
+def with_old_sections(sections: list[str]) -> list[str]:
+    """Follows each section with the ones it replaced.
+
+    Everyday questions are written for the law in force. The same questions fit the old law, so a
+    search of repealed Acts can use them too; the usual filters drop whichever isn't wanted.
+    """
+    return [s for section in sections for s in (section, *_old_sections().get(section, []))]
 
 
 @dataclass(slots=True)
@@ -27,6 +76,9 @@ class SearchFilters:
     min_year: int | None = None
     max_year: int | None = None
     corpus_version: str | None = None
+    citations: tuple[str, ...] = ()
+    # Judgments to leave out unless ``citations`` asks for them.
+    leave_out: tuple[str, ...] = ()
 
 
 _FTS_TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_():]+")
@@ -111,6 +163,9 @@ class HybridLegalRetriever:
         self._reranker = reranker
         self._chunk_store: OrderedDict[str, LegalChunk] = OrderedDict()
         self._stats_cache: dict[str, Any] | None = None
+        self._section_index: SectionIndex | None = None
+        self._section_index_lock = threading.Lock()
+        self._everyday = EverydayQuestions.load()
         self._last_rerank_ms: ContextVar[float] = ContextVar(
             f"nyaya_rerank_ms_{id(self)}",
             default=0.0,
@@ -217,6 +272,7 @@ class HybridLegalRetriever:
             self._set_corpus_state("active_collection_name", collection_name)
             self._chunk_store.clear()
         self._stats_cache = None
+        self._section_index = None
 
     def get_corpus_stats(self) -> dict[str, Any]:
         """Returns cached counts by doc_type and legal status for the active corpus."""
@@ -256,12 +312,97 @@ class HybridLegalRetriever:
         return stats
 
     def get_chunk(self, chunk_id: str) -> LegalChunk | None:
-        """Fetches a single chunk by ID, hydrating from ChromaDB if not cached."""
+        """Fetches a chunk by ID, hydrating from ChromaDB if not cached.
+
+        A section split into subsections has no chunk of its own, so its ID resolves to
+        subsection (1): ``IPC_1860_SEC_376_REPEALED`` to ``IPC_1860_SEC_376_SUB_1_REPEALED``.
+        """
         normalized = chunk_id.strip().upper()
         if not normalized:
             return None
-        hydrated = self._hydrate_chunks([normalized])
-        return hydrated.get(normalized)
+        candidates = [normalized]
+        section = re.fullmatch(r"([A-Z]+_\d{4}_SEC_\d+[A-Z]*)(_REPEALED)?", normalized)
+        if section is not None:
+            candidates.append(f"{section.group(1)}_SUB_1{section.group(2) or ''}")
+        hydrated = self._hydrate_chunks(candidates)
+        return next((hydrated[cid] for cid in candidates if cid in hydrated), None)
+
+    def get_section_chunks(self, section_id: str) -> list[LegalChunk]:
+        """Fetches every chunk of a section or subsection in reading order, long provisos included.
+
+        State amendments are left out.
+        """
+        section = re.fullmatch(
+            r"([A-Z]+_\d{4}_SEC_\d+[A-Z]*(?:_SUB_[A-Z0-9]+)?)(_REPEALED)?",
+            section_id.strip().upper(),
+        )
+        if section is None:
+            return []
+        base, suffix = section.group(1), section.group(2) or ""
+        sql = (
+            "SELECT chunk_id FROM fts_chunks WHERE (chunk_id = ? OR chunk_id GLOB ?) "
+            "AND chunk_id NOT GLOB '*_STATE_AMENDMENTS_*'"
+        )
+        params = [f"{base}{suffix}", f"{base}_*{suffix}"]
+        if self._active_corpus_version is not None:
+            sql += " AND corpus_version = ?"
+            params.append(self._active_corpus_version)
+        with self._connect_fts() as conn:
+            ids = [str(row[0]) for row in conn.execute(f"{sql} ORDER BY rowid", params)]
+        return list(self._hydrate_chunks(ids).values()) if ids else []
+
+    def active_statute_chunks(self) -> list[tuple[str, str, str]]:
+        """(chunk_id, title, text) for every passage of law in force, in reading order."""
+        where = self._build_where_filter(SearchFilters(doc_type=DocumentType.STATUTE))
+        stored = self._collection.get(where=where, include=["documents", "metadatas"])
+        rows = zip(stored["ids"], stored["metadatas"] or [], stored["documents"] or [], strict=True)
+        return [
+            (cid, str((meta or {}).get("parent_heading") or ""), text) for cid, meta, text in rows
+        ]
+
+    def best_matches(self, query: str, chunks: list[LegalChunk], limit: int) -> list[LegalChunk]:
+        """The chunks closest to the query, in reading order. For picking among subsections."""
+        if len(chunks) <= limit:
+            return chunks
+        stored = self._collection.get(ids=[c.chunk_id for c in chunks], include=["embeddings"])
+        vectors = np.asarray(stored["embeddings"], dtype=np.float32)
+        scores = dict(zip(stored["ids"], vectors @ self._embed_query(query), strict=True))
+        best = sorted(chunks, key=lambda c: scores.get(c.chunk_id, 0.0), reverse=True)[:limit]
+        return [c for c in chunks if c in best]
+
+    def list_judgments(self) -> list[dict[str, Any]]:
+        """Lists the indexed judgments with their paragraph counts."""
+        where = self._build_where_filter(SearchFilters(doc_type=DocumentType.JUDGMENT))
+        metas = self._collection.get(where=where, include=["metadatas"]).get("metadatas") or []
+        cases: dict[str, dict[str, Any]] = {}
+        for meta in metas:
+            key = str(meta["act_or_citation"])
+            case = cases.setdefault(
+                key,
+                {
+                    "key": key,
+                    "citation": display_citation(key),
+                    "title": str(meta.get("parent_heading") or ""),
+                    "year": int(str(meta["year"])),
+                    "paragraphs": 0,
+                },
+            )
+            case["paragraphs"] += 1
+        return sorted(cases.values(), key=lambda c: (-int(c["year"]), str(c["citation"])))
+
+    def get_judgment_chunks(self, citation: str) -> list[LegalChunk]:
+        """Fetches a judgment's paragraphs in reading order, given ``2020 INSC 453`` or similar."""
+        key = key_from_citation(citation)
+        if re.fullmatch(r"\d{4}_[A-Z]+_\d+", key) is None:
+            return []
+        sql = "SELECT chunk_id FROM fts_chunks WHERE chunk_id GLOB ?"
+        params = [f"{key}_*"]
+        if self._active_corpus_version is not None:
+            sql += " AND corpus_version = ?"
+            params.append(self._active_corpus_version)
+        with self._connect_fts() as conn:
+            ids = [str(row[0]) for row in conn.execute(f"{sql} ORDER BY rowid", params)]
+        return list(self._hydrate_chunks(ids).values()) if ids else []
 
     def index_chunks(
         self,
@@ -294,9 +435,7 @@ class HybridLegalRetriever:
             batch = unique_chunks[start : start + batch_size]
             ids = [c.chunk_id for c in batch]
             texts = [c.text for c in batch]
-            metadatas: list[Metadata] = [
-                dict(c.metadata.to_chroma_metadata()) for c in batch
-            ]
+            metadatas: list[Metadata] = [dict(c.metadata.to_chroma_metadata()) for c in batch]
 
             dense_vecs = [vec.tolist() for vec in self._dense_encoder.embed(texts)]
             target_collection.upsert(
@@ -328,6 +467,7 @@ class HybridLegalRetriever:
                     self._cache_put(chunk)
 
         self._stats_cache = None
+        self._section_index = None
 
         if activate and corpus_version is not None:
             self.publish_corpus_version(
@@ -336,7 +476,11 @@ class HybridLegalRetriever:
             )
 
     def _effective_corpus_version(self, filters: SearchFilters) -> str | None:
-        return filters.corpus_version if filters.corpus_version is not None else self._active_corpus_version
+        return (
+            filters.corpus_version
+            if filters.corpus_version is not None
+            else self._active_corpus_version
+        )
 
     def _build_where_filter(self, filters: SearchFilters) -> dict[str, Any] | None:
         clauses: list[dict[str, Any]] = []
@@ -346,6 +490,11 @@ class HybridLegalRetriever:
 
         if filters.doc_type is not None:
             clauses.append({"doc_type": {"$eq": filters.doc_type.value}})
+
+        if filters.citations:
+            clauses.append({"act_or_citation": {"$in": list(filters.citations)}})
+        elif filters.leave_out:
+            clauses.append({"act_or_citation": {"$nin": list(filters.leave_out)}})
 
         if filters.min_year is not None:
             clauses.append({"year": {"$gte": filters.min_year}})
@@ -363,14 +512,44 @@ class HybridLegalRetriever:
             return clauses[0]
         return {"$and": clauses}
 
+    def _get_section_index(self) -> SectionIndex:
+        """Builds the title and stemmed-word index on first use."""
+        with self._section_index_lock:
+            if self._section_index is None:
+                kwargs: dict[str, Any] = {"include": ["documents", "metadatas"]}
+                if self._active_corpus_version is not None:
+                    kwargs["where"] = {"corpus_version": {"$eq": self._active_corpus_version}}
+                stored = self._collection.get(**kwargs)
+                self._section_index = SectionIndex(
+                    [
+                        (
+                            cid,
+                            # Every paragraph of a judgment shares its case name.
+                            str((meta or {}).get("parent_heading") or "") if "_SEC_" in cid else "",
+                            text or "",
+                        )
+                        for cid, text, meta in zip(
+                            stored.get("ids") or [],
+                            stored.get("documents") or [],
+                            stored.get("metadatas") or [],
+                            strict=True,
+                        )
+                    ],
+                    embed=self._dense_encoder.embed,
+                    cache_path=self._persist_dir / f"{self.collection_name}_titles.npz",
+                )
+            return self._section_index
+
+    def _embed_query(self, query: str) -> np.ndarray:
+        return np.asarray(next(iter(self._dense_encoder.embed([query]))), dtype=np.float32)
+
     def _dense_search(
-        self, query: str, where_filter: dict[str, Any] | None, top_n: int
+        self, query_vec: np.ndarray, where_filter: dict[str, Any] | None, top_n: int
     ) -> list[str]:
-        query_vec = next(iter(self._dense_encoder.embed([query]))).tolist()
         kwargs: dict[str, Any] = {
-            "query_embeddings": [query_vec],
+            "query_embeddings": [query_vec.tolist()],
             "n_results": top_n,
-            "include": ["documents", "metadatas"],
+            "include": [],
         }
         if where_filter is not None:
             kwargs["where"] = where_filter
@@ -378,6 +557,50 @@ class HybridLegalRetriever:
         result = self._collection.query(**kwargs)
         raw_ids = result.get("ids") or [[]]
         return list(raw_ids[0])
+
+    def _everyday_closeness(self, vector: np.ndarray) -> dict[str, float]:
+        if self._everyday is None:
+            return {}
+        scores = self._everyday.closeness(vector)
+        for section, score in list(scores.items()):
+            for old in with_old_sections([section])[1:]:
+                scores[old] = max(scores.get(old, -1.0), score)
+        return scores
+
+    def _closeness(
+        self, vector: np.ndarray, sections: list[str], where_filter: dict[str, Any] | None
+    ) -> dict[str, float]:
+        """How close the question is to each section, compared with the closest one (so 0 or less).
+
+        A section one signal knows nothing about, such as a judgment paragraph with no everyday
+        questions, gets that signal's average and is neither helped nor hurt by it.
+        """
+        found = self._collection.query(
+            query_embeddings=[vector.tolist()],
+            n_results=_FUSION_DEPTH,
+            include=["distances"],
+            where=where_filter,
+        )
+        dense: dict[str, float] = {}
+        distances = (found.get("distances") or [[]])[0]
+        for chunk_id, distance in zip((found.get("ids") or [[]])[0], distances, strict=True):
+            dense.setdefault(section_of(chunk_id), 1.0 - float(distance))
+        # Anything the vector search left out is at most as close as the last one it returned.
+        floor = min(dense.values(), default=0.0)
+        signals = {
+            "dense": {section: dense.get(section, floor) for section in sections},
+            "titles": self._get_section_index().title_closeness(vector),
+            "everyday": self._everyday_closeness(vector),
+        }
+        total = dict.fromkeys(sections, 0.0)
+        for name, scores in signals.items():
+            known = [scores[section] for section in sections if section in scores]
+            if not known:
+                continue
+            best, average = max(known), sum(known) / len(known)
+            for section in sections:
+                total[section] += _CLOSENESS_WEIGHTS[name] * (scores.get(section, average) - best)
+        return total
 
     def _sparse_search(
         self,
@@ -431,9 +654,7 @@ class HybridLegalRetriever:
             fetched_docs = fetched.get("documents") or []
             fetched_metas = fetched.get("metadatas") or []
 
-            for cid, doc_text, meta in zip(
-                fetched_ids, fetched_docs, fetched_metas, strict=True
-            ):
+            for cid, doc_text, meta in zip(fetched_ids, fetched_docs, fetched_metas, strict=True):
                 if doc_text is None or meta is None:
                     continue
                 superseded_raw = str(meta.get("superseded_by", ""))
@@ -450,9 +671,7 @@ class HybridLegalRetriever:
                     supersedes=[x for x in supersedes_raw.split(",") if x],
                     corpus_version=str(meta.get("corpus_version") or "v1"),
                     ingested_at=str(meta.get("ingested_at") or ""),
-                    search_aliases=[
-                        x for x in str(meta.get("search_aliases", "")).split("|") if x
-                    ],
+                    search_aliases=[x for x in str(meta.get("search_aliases", "")).split("|") if x],
                     source_extraction_method=str(
                         meta.get("source_extraction_method") or "text_layer"
                     ),
@@ -474,62 +693,91 @@ class HybridLegalRetriever:
         candidate_k: int = 20,
         top_k: int = 5,
     ) -> list[ScoredChunk]:
-        active_filters = filters or SearchFilters()
+        active_filters = replace(filters or SearchFilters(), leave_out=ONLY_WHEN_NAMED)
         where_filter = self._build_where_filter(active_filters)
         effective_version = self._effective_corpus_version(active_filters)
-
-        dense_ids = self._dense_search(query, where_filter, top_n=candidate_k)
 
         allowed_ids: set[str] | None = None
         if where_filter is not None:
             matched = self._collection.get(where=where_filter, include=[])
             allowed_ids = set(matched.get("ids") or [])
 
-        sparse_ids = self._sparse_search(
-            query,
-            allowed_ids=allowed_ids,
-            top_n=candidate_k,
-            corpus_version=effective_version,
-        )
-
-        rrf_scores: dict[str, float] = {}
-        for rank, cid in enumerate(dense_ids, start=1):
-            rrf_scores[cid] = rrf_scores.get(cid, 0.0) + 1.0 / (self.rrf_k + rank)
-
-        for rank, cid in enumerate(sparse_ids, start=1):
-            rrf_scores[cid] = rrf_scores.get(cid, 0.0) + 1.0 / (self.rrf_k + rank)
-
-        ranked_ids = sorted(rrf_scores.keys(), key=lambda cid: rrf_scores[cid], reverse=True)[
-            :candidate_k
+        depth = max(candidate_k, _FUSION_DEPTH)
+        index = self._get_section_index()
+        rankings: list[tuple[list[str], float]] = [
+            (
+                self._sparse_search(query, allowed_ids, depth, corpus_version=effective_version),
+                _WEIGHTS["exact"],
+            )
         ]
-        hydrated = self._hydrate_chunks(ranked_ids)
-
+        for text, weights in ((query, _WEIGHTS), (expand_query(query), _LAY_TERM_WEIGHTS)):
+            if not text:
+                continue
+            vector = self._embed_query(text)
+            rankings += [
+                (self._dense_search(vector, where_filter, depth), weights["dense"]),
+                (index.search_titles(vector, allowed_ids, depth), weights["titles"]),
+                (index.search_words(text, allowed_ids, depth), weights["words"]),
+            ]
+        everyday: list[tuple[list[str], float]] = []
+        if self._everyday is not None:
+            vector = self._embed_query(query)
+            everyday = [
+                (index.first_passages(with_old_sections(sections), allowed_ids), weight)
+                for sections, weight in (
+                    (
+                        self._everyday.search_meaning(vector, _EVERYDAY_DEPTH),
+                        _EVERYDAY_WEIGHTS["meaning"],
+                    ),
+                    (
+                        self._everyday.search_words(query, _EVERYDAY_DEPTH),
+                        _EVERYDAY_WEIGHTS["words"],
+                    ),
+                )
+            ]
+        # The First Schedule's tables mention every offence, so they match everything.
+        fused = [
+            (cid, score * (_QUOTED_WEIGHT if _QUOTED_PARA_RE.search(cid) else 1.0))
+            for cid, score in fuse_by_section(rankings, k=_FUSION_K, section_only=tuple(everyday))
+            if "SCHEDULE" not in cid and "HEADER" not in cid
+        ]
+        fused = sorted(fused, key=lambda item: item[1], reverse=True)[: max(candidate_k, top_k)]
+        closeness = self._closeness(
+            self._embed_query(query), [section_of(cid) for cid, _ in fused], where_filter
+        )
+        fused = [
+            (
+                cid,
+                score
+                + closeness[section_of(cid)]
+                - (_PROCEDURE_PENALTY if cid.startswith(_PROCEDURE_PREFIX) else 0.0),
+            )
+            for cid, score in fused
+        ]
+        fused.sort(key=lambda item: item[1], reverse=True)
+        hydrated = self._hydrate_chunks([cid for cid, _ in fused])
         candidates = [
-            ScoredChunk(chunk=hydrated[cid], rrf_score=rrf_scores[cid])
-            for cid in ranked_ids
+            ScoredChunk(chunk=hydrated[cid], rrf_score=score)
+            for cid, score in fused
             if cid in hydrated
         ]
 
-        if self._reranker is not None:
-            rerank_start = time.perf_counter()
-            reranked = self._reranker.rerank(
-                query=query,
-                candidates=candidates,
-                top_k=max(top_k, 8),
-            )
-            sec_match = re.search(r"\b(?:section|sec\.?)\s+(\d+[A-Z]?)\b(?!\s*\()", query, re.I)
-            if sec_match is not None:
-                target_sec = sec_match.group(1).upper()
-                for item in reranked:
-                    if (
-                        item.chunk.metadata.section_or_para.upper()
-                        in {target_sec, f"{target_sec}(1)"}
-                        and item.rerank_score is not None
-                    ):
-                        item.rerank_score += 0.8
-                reranked.sort(key=lambda item: item.rerank_score or 0.0, reverse=True)
-            self._last_rerank_ms.set((time.perf_counter() - rerank_start) * 1000.0)
-            return reranked[:top_k]
-
         self._last_rerank_ms.set(0.0)
+        if self._reranker is not None and candidates:
+            start = time.perf_counter()
+            candidates = self._blend_rerank(query, candidates)
+            self._last_rerank_ms.set((time.perf_counter() - start) * 1000.0)
         return candidates[:top_k]
+
+    def _blend_rerank(self, query: str, candidates: list[ScoredChunk]) -> list[ScoredChunk]:
+        """Lets the cross-encoder adjust the fused order. On its own it does worse than fusion."""
+        assert self._reranker is not None
+        head, tail = candidates[:_RERANK_DEPTH], candidates[_RERANK_DEPTH:]
+        fused_rank = {item.chunk.chunk_id: rank for rank, item in enumerate(head, start=1)}
+        reranked = self._reranker.rerank(query=query, candidates=head, top_k=len(head))
+        blended = {
+            item.chunk.chunk_id: 1.0 / (_FUSION_K + fused_rank[item.chunk.chunk_id])
+            + _RERANK_WEIGHT / (_FUSION_K + rank)
+            for rank, item in enumerate(reranked, start=1)
+        }
+        return sorted(reranked, key=lambda i: blended[i.chunk.chunk_id], reverse=True) + tail

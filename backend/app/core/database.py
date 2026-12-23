@@ -78,7 +78,12 @@ def make_cache_key(
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-_TRANSIENT_REASON_PREFIXES = ("SYNTHESIS_TIMEOUT", "RATE_LIMITED", "EMPTY_DRAFT")
+_TRANSIENT_REASON_PREFIXES = (
+    "SYNTHESIS_TIMEOUT",
+    "RATE_LIMITED",
+    "EMPTY_DRAFT",
+    "MODEL_UNAVAILABLE",
+)
 _ABSTENTION_CACHE_TTL_SECONDS = 300
 
 

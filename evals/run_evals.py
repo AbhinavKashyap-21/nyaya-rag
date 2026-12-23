@@ -80,6 +80,25 @@ def load_golden_set(path: Path) -> list[GoldenEvalCase]:
     return [GoldenEvalCase.model_validate(item) for item in items]
 
 
+def split_alternatives(expected_id: str) -> list[str]:
+    """``"PARA_59|PARA_72"`` means either authority answers the question."""
+    return [part.strip().upper() for part in expected_id.split("|") if part.strip()]
+
+
+def matches_expected(expected: str, chunk_id: str) -> bool:
+    """``BNS_2023_SEC_303*`` accepts the section and any of its subsections, but not section 3030."""
+    if expected.endswith("*"):
+        base = expected[:-1]
+        return chunk_id == base or chunk_id.startswith(f"{base}_")
+    return chunk_id == expected
+
+
+def is_group_hit(expected_id: str, observed_ids: set[str]) -> bool:
+    return any(
+        matches_expected(alt, cid) for alt in split_alternatives(expected_id) for cid in observed_ids
+    )
+
+
 def compute_case_recall(
     expected_ids: list[str],
     observed_ids: set[str],
@@ -87,9 +106,8 @@ def compute_case_recall(
 ) -> float | None:
     if not expected_ids:
         return None
-    normalized_expected = [cid.upper() for cid in expected_ids[:top_k]]
-    hits = sum(1 for cid in normalized_expected if cid in observed_ids)
-    return hits / len(normalized_expected)
+    groups = expected_ids[:top_k]
+    return sum(1 for group in groups if is_group_hit(group, observed_ids)) / len(groups)
 
 
 def compute_citation_precision(
@@ -101,10 +119,12 @@ def compute_citation_precision(
         return 1.0 if not cited_ids else 0.0
     if not cited_ids:
         return 0.0
-    expected_set = {cid.upper() for cid in expected_ids}
+    expected_set = {alt for cid in expected_ids for alt in split_alternatives(cid)}
     if not expected_set:
         return None
-    hits = sum(1 for cid in cited_ids if cid.upper() in expected_set)
+    hits = sum(
+        1 for cid in cited_ids if any(matches_expected(alt, cid.upper()) for alt in expected_set)
+    )
     return hits / len(cited_ids)
 
 
@@ -335,6 +355,10 @@ async def evaluate_dataset(
                         response = await workflow.answer_query(question=case.question)
                         case_latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
+                    if response.verification.reason.startswith("MODEL_UNAVAILABLE"):
+                        # Counting this as a refusal would score a dead model as careful.
+                        raise RuntimeError(response.verification.reason)
+
                     await db.set_cached_response(
                         question=case.question,
                         corpus_version=corpus_version,
@@ -355,8 +379,16 @@ async def evaluate_dataset(
                 expected_upper = [cid.upper() for cid in case.expected_chunk_ids]
                 forbidden_upper = {cid.upper() for cid in case.forbidden_chunk_ids}
 
-                hit_expected = [cid for cid in expected_upper if cid in top_k_retrieved_ids]
-                missing_expected = [cid for cid in expected_upper if cid not in top_k_retrieved_ids]
+                hit_expected = [
+                    cid
+                    for cid in top_k_ordered_ids
+                    if any(is_group_hit(expected, {cid}) for expected in expected_upper)
+                ]
+                missing_expected = [
+                    cid
+                    for cid in expected_upper
+                    if not is_group_hit(cid, top_k_retrieved_ids)
+                ]
                 hit_forbidden = [cid for cid in observed_all_ids if cid in forbidden_upper]
                 is_temporal_violation = case.category != "historical" and len(hit_forbidden) > 0
                 case_recall = compute_case_recall(

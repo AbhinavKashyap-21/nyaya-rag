@@ -341,7 +341,8 @@ class CitationVerifier:
             system_prompt=ollama_system,
             user_prompt=prompt,
             timeout_seconds=self.ollama_timeout_seconds,
-            num_ctx=4096,
+            # The same size as the answer step: a different one makes Ollama reload the model.
+            num_ctx=8192,
             json_mode=True,
         )
 

@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Nyaya: a midnight law library</title>
+<meta name="description" content="Nyaya finds the section behind the answer. A study aid for Indian law students." />
+<meta name="theme-color" content="#0a1122" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Only the typefaces come from outside this file. Without them it falls back to Georgia and system fonts. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap" />
+<script>
+  // "boot" hides the stage until the script has set the opening frame; the timer is a safety net.
+  document.documentElement.className = "js boot";
+  setTimeout(() => document.documentElement.classList.remove("boot"), 3000);
+</script>
+<style>
+:root {
+  --ink: #0a1122;
+  --ink-raised: #131d36;
+  --ink-line: #2c3857;
+  --paper: #efe4cb;
+  --paper-shade: #dccfb1;
+  --paper-ink: #1d1a14;
+  --paper-ink-2: #5c5240;
+  --text: #f1e8d3;
+  --text-2: #bdb5a1;
+  --brass: #d0a850;
+  --brass-bright: #edcc83;
+  --seal: #a62f2b;
+
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --deva: "Tiro Devanagari Sanskrit", "Nirmala UI", "Kohinoor Devanagari", serif;
+
+  /* Motion tokens. Everything below moves with these and nothing else. */
+  --fast: 160ms;
+  --base: 240ms;
+  --slow: 420ms;
+  --story: 900ms;
+  --smooth: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --hero: cubic-bezier(0.65, 0, 0.2, 1);
+  --press: 0.97;
+
+  --gutter: clamp(20px, 5vw, 72px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ink); color-scheme: dark; scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font: 400 17px/1.6 var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
+.mono { font-family: var(--mono); font-size: 0.82em; }
+
+.boot .stage * { transition: none !important; }
+.boot .stage > :not(.shelf) { visibility: hidden; }
+
+/* ---------- Stage ---------- */
+.stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(150px, 23svh, 196px) var(--gutter) 40px;
+  /* A reading lamp over the desk. */
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 6%, rgb(208 168 80 / 0.17), transparent 72%),
+    linear-gradient(#0c1429, var(--ink) 70%);
+}
+
+.shelf { position: absolute; inset: -6%; z-index: -1; pointer-events: none; }
+/* Keeps the middle of the desk clear for reading. */
+.shelf::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 48% 56% at 50% 58%, rgb(10 17 34 / 0.94) 45%, transparent); transition: opacity var(--story); }
+.stage[data-act="name"] .shelf::after { opacity: 0.55; }
+.layer { position: absolute; inset: 0; will-change: transform; }
+.page {
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--w) * 1.38);
+  padding: calc(var(--w) * 0.09);
+  color: var(--paper);
+  border: 1px solid rgb(239 228 203 / 0.5);
+  border-radius: 2px;
+  opacity: var(--o);
+  font-size: calc(var(--w) * 0.066);
+  line-height: 1.35;
+  background:
+    repeating-linear-gradient(transparent 0 9px, rgb(239 228 203 / 0.42) 9px 10px) 0 100% / 100% 52% no-repeat content-box,
+    rgb(239 228 203 / 0.07);
+}
+.page b { display: block; font: 500 1.7em/1.1 var(--mono); }
+.page span { font-family: var(--serif); }
+.js .page { animation: drift var(--t) ease-in-out var(--d) infinite alternate; }
+@keyframes drift {
+  from { transform: translate3d(0, 26px, 0) rotate(var(--r)); }
+  to { transform: translate3d(14px, -34px, 0) rotate(calc(var(--r) + 2.5deg)); }
+}
+
+/* Brand: fills the stage first, then rises to the top as the demo begins. */
+.brand {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(560px, 90vw);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  transform-origin: 50% 0;
+  transform: translate3d(-50%, 18px, 0) scale(0.36);
+  transition: transform var(--story) var(--hero);
+}
+.stage[data-act="name"] .brand {
+  transform: translate3d(-50%, calc(50vh - 54%), 0) scale(1);
+  transform: translate3d(-50%, calc(50svh - 54%), 0) scale(1);
+}
+.scales { width: min(300px, 62vw); height: auto; overflow: visible; }
+.scales path, .scales line, .scales circle {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stage[data-act="name"] .scales .ln { stroke-width: 2.4; }
+.js .scales .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1000ms var(--hero); transition-delay: calc(var(--i, 0) * 110ms); }
+.js .stage.drawn .scales .ln { stroke-dashoffset: 0; }
+
+.word { display: flex; font: 500 clamp(66px, 15vw, 124px)/1 var(--serif); letter-spacing: 0.1em; margin: 14px -0.1em 0 0; color: var(--text); }
+.word span { display: inline-block; transition: opacity var(--slow) var(--smooth), transform 700ms var(--smooth); transition-delay: calc(var(--i) * 110ms); }
+.deva { font: 400 clamp(34px, 6.4vw, 52px)/1.35 var(--deva); color: var(--brass-bright); margin-top: 8px; transition: opacity 700ms ease; }
+.js .stage:not(.named) .word span { opacity: 0; transform: translate3d(0, 34px, 0); }
+.js .stage:not(.titled) .deva { opacity: 0; }
+
+.corner {
+  position: absolute;
+  z-index: 3;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+  background: rgb(10 17 34 / 0.75);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  transition: border-color var(--fast), color var(--fast);
+}
+.corner:hover { border-color: var(--brass); color: var(--brass-bright); }
+
+/* ---------- Demo ---------- */
+.demo {
+  position: relative;
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  column-gap: 104px;
+  align-items: center;
+}
+.ask {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(620px, 100%);
+  margin-bottom: clamp(20px, 4svh, 40px);
+  padding: 14px 22px;
+  font: 400 clamp(19px, 2.3vw, 25px)/1.35 var(--serif);
+  text-align: center;
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-bottom: 2px solid var(--brass);
+  border-radius: 6px;
+}
+.ask i { font-style: normal; }
+.ask { transition: opacity var(--slow); }
+.stage[data-act="name"] .ask { opacity: 0; }
+.typing .ask i:not(.on) { opacity: 0; }
+.typing .ask i.at { box-shadow: 3px 0 0 -1px var(--brass-bright); }
+
+.cards { display: grid; gap: 14px; list-style: none; padding: 0; perspective: 1200px; }
+/* A library catalogue card: red head rule, punched hole at the foot. */
+.card {
+  position: relative;
+  width: 100%;
+  padding: 12px 18px 14px 50px;
+  text-align: left;
+  color: var(--paper-ink);
+  background:
+    radial-gradient(circle at 50% calc(100% + 1px), var(--ink) 0 6px, transparent 6.5px),
+    linear-gradient(178deg, var(--paper), var(--paper-shade));
+  border-radius: 3px;
+  box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.75);
+  transform: rotate(var(--tilt));
+  transition: transform var(--base) var(--smooth), opacity var(--base), box-shadow var(--base);
+}
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--seal); opacity: 0.6; }
+.card b { position: absolute; left: 18px; top: 17px; font: 500 20px/1.2 var(--mono); color: var(--seal); }
+.card strong { display: block; margin-top: 4px; font: 600 17px/1.28 var(--serif); }
+.card span { display: block; margin-top: 2px; font: 400 13px/1.45 var(--mono); color: var(--paper-ink-2); }
+.cards li { transition: transform 850ms var(--smooth), opacity var(--slow); }
+.js .cards li:not(.in) { opacity: 0; transform: translate3d(var(--fx), var(--fy), 0) rotate(var(--fr)) scale(0.55); }
+
+.answer { position: relative; }
+.answer p { font: 400 clamp(20px, 2.15vw, 26px)/1.55 var(--serif); }
+.answer .w { transition: opacity 260ms ease; }
+.streaming .answer .w:not(.on) { opacity: 0; }
+.cite {
+  position: relative;
+  display: inline-block;
+  min-width: 26px;
+  margin: 0 1px 0 3px;
+  padding: 0 5px;
+  font: 500 15px/24px var(--mono);
+  vertical-align: 0.22em;
+  color: var(--brass-bright);
+  border: 1px solid var(--brass);
+  border-radius: 4px;
+  transition: background var(--fast), color var(--fast);
+}
+.cite::after { content: ""; position: absolute; inset: -11px -8px; } /* a finger-sized target */
+.answer .sample { margin-top: 18px; font: 400 14px/1.5 var(--sans); color: var(--text-2); transition: opacity var(--slow); }
+.answer .sample b { font-weight: 600; color: var(--text); }
+.streaming .sample { opacity: 0; }
+
+.threads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.threads path { fill: none; stroke: var(--brass-bright); stroke-linecap: round; transition: stroke-dashoffset 700ms var(--hero), opacity var(--base); }
+.threads .halo { stroke-width: 9; opacity: 0.13; }
+.threads .core { stroke-width: 1.6; opacity: 0.85; }
+.threads circle { fill: var(--brass-bright); transition: opacity var(--base); }
+.threads path { stroke-dasharray: 1; }
+.js .threads g:not(.on) path { stroke-dashoffset: 1; }
+.js .threads g:not(.on) circle { opacity: 0; }
+
+/* One source picked: its card, thread and number stay lit and the rest step back. */
+.demo[data-pick] .card { opacity: 0.4; }
+.demo[data-pick] .threads g { opacity: 0.2; }
+.demo[data-pick] .threads g.lit { opacity: 1; }
+.demo[data-pick] .threads g.lit .halo { opacity: 0.4; }
+.demo .card.lit { opacity: 1; transform: rotate(0deg) translate3d(10px, 0, 0) scale(1.03); box-shadow: 0 0 0 2px var(--brass-bright), 0 18px 40px -12px rgb(0 0 0 / 0.8); }
+.cite.lit, .cite:hover { background: var(--brass-bright); color: var(--ink); }
+
+/* ---------- Enter ---------- */
+.enter-row { margin-top: clamp(24px, 4.5svh, 44px); transition: opacity var(--slow), transform 600ms var(--smooth); }
+.js .stage:not(.ready) .enter-row { opacity: 0; transform: translate3d(0, 16px, 0); visibility: hidden; }
+.enter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0 34px;
+  overflow: hidden;
+  font: 600 clamp(20px, 2vw, 23px)/1 var(--serif);
+  color: #1a1408;
+  text-decoration: none;
+  background: linear-gradient(var(--brass-bright), var(--brass));
+  border-radius: 6px;
+  box-shadow: 0 14px 34px -14px rgb(208 168 80 / 0.55);
+  transition: transform var(--fast) var(--smooth);
+}
+/* The corner of the page lifts as you reach for it. */
+.enter::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, var(--paper) 50%, var(--ink) 50.5%);
+  box-shadow: -3px -3px 7px rgb(0 0 0 / 0.28);
+  transform: scale(0);
+  transform-origin: 100% 100%;
+  transition: transform var(--base) var(--smooth);
+}
+.enter:hover::after, .enter:focus-visible::after { transform: scale(1); }
+.enter:active { transform: scale(var(--press)); }
+
+/* ---------- Page turn ---------- */
+.turn { position: fixed; inset: 0; z-index: 20; perspective: 1900px; pointer-events: none; visibility: hidden; overflow: hidden; }
+.leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(-112deg);
+  backface-visibility: hidden;
+  background: linear-gradient(90deg, #b9ab8b, var(--paper-shade) 5%, var(--paper) 22%, #f5ecd8);
+}
+.leaf::after { content: ""; position: absolute; inset: 7vmin; border: 1px solid rgb(166 47 43 / 0.45); border-width: 1px 0; }
+.turning .turn { visibility: visible; }
+.turning .leaf { transition: transform 820ms var(--hero); transition-delay: calc(var(--i) * 120ms); transform: rotateY(0deg); }
+
+/* ---------- Sections ---------- */
+section { padding: clamp(72px, 11vw, 136px) var(--gutter); }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.08; letter-spacing: -0.015em; }
+.lede { margin-top: 14px; max-width: 54ch; color: var(--text-2); font-size: 18px; }
+
+.js .rise { opacity: 0; transform: translate3d(0, 16px, 0); }
+.js .rise.seen { opacity: 1; transform: none; transition: opacity 600ms var(--smooth), transform 600ms var(--smooth); transition-delay: calc(var(--i, 0) * 70ms); }
+
+.steps { position: relative; margin-top: 64px; display: grid; gap: clamp(56px, 8vw, 96px); padding: 0 0 0 64px; list-style: none; }
+.steps::before, .rail { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--ink-line); }
+.rail { background: var(--brass); transform-origin: 50% 0; }
+.step { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 64px; align-items: center; }
+.step::before { content: ""; position: absolute; left: -57px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: var(--ink); border: 2px solid var(--brass); transform: rotate(45deg); transition: background var(--slow) 200ms; }
+.step.seen::before { background: var(--brass); }
+.step h3 { font-size: 32px; line-height: 1.15; }
+.step p { margin-top: 8px; color: var(--text-2); max-width: 40ch; }
+
+.step .show p { margin: 0; max-width: none; color: var(--text); }
+.show { min-height: 168px; display: grid; align-content: center; }
+.show-ask { font: 400 clamp(21px, 2.4vw, 28px)/1.4 var(--serif); }
+.show-ask span { background: linear-gradient(var(--brass), var(--brass)) 0 100% / 100% 2px no-repeat; transition: background-size 1100ms var(--hero) 250ms; padding-bottom: 4px; }
+.js .step:not(.seen) .show-ask span { background-size: 0 2px; }
+
+.tray { position: relative; height: 176px; overflow: hidden; border-bottom: 6px solid #5c4422; }
+.tray div {
+  position: absolute; left: calc(var(--n) * 9%); right: calc((3 - var(--n)) * 9%); bottom: 0; height: calc(160px - var(--n) * 36px); padding: 5px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--paper-ink); font: 500 14px/1.3 var(--mono);
+  background: linear-gradient(transparent 0 6px, rgb(166 47 43 / 0.7) 6px 7px, transparent 7px) 0 20px / 100% 8px no-repeat, var(--paper-shade);
+  border-radius: 3px 3px 0 0; box-shadow: 0 -6px 14px -8px rgb(0 0 0 / 0.6);
+  transition: transform 800ms var(--smooth) calc(200ms + var(--n) * 90ms);
+}
+.tray div.hit { background-color: var(--paper); transform: translate3d(0, -10px, 0); transition-delay: 620ms; box-shadow: 0 12px 0 var(--paper), 0 -6px 14px -8px rgb(0 0 0 / 0.6); }
+.js .step:not(.seen) .tray div { transform: translate3d(0, 110%, 0); }
+
+.show-cite { font: 400 clamp(19px, 2.1vw, 24px)/1.5 var(--serif); }
+.show-cite em { display: block; margin-top: 14px; padding: 10px 0 0 34px; position: relative; font: 400 14px/1.5 var(--mono); color: var(--text-2); }
+.show-cite em::before { content: ""; position: absolute; left: 9px; top: -4px; width: 16px; height: 26px; border: solid var(--brass); border-width: 0 0 2px 2px; border-radius: 0 0 0 6px; transform-origin: 0 0; transition: transform var(--slow) var(--hero) 500ms; }
+.js .step:not(.seen) .show-cite em::before { transform: scaleY(0); }
+
+/* Catalogue drawers */
+.cabinet { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; background: #2b1d10; border-radius: 8px; box-shadow: inset 0 0 0 1px #4a341d; }
+.drawer {
+  position: relative; display: grid; align-content: end; min-height: 232px; padding: 26px 28px 24px; overflow: hidden;
+  text-decoration: none;
+  background: linear-gradient(#6a4a28, #573b1f);
+  border-radius: 4px; box-shadow: inset 0 1px 0 rgb(255 226 170 / 0.22), inset 0 -10px 22px -12px rgb(0 0 0 / 0.55);
+  transition: transform var(--base) var(--smooth), box-shadow var(--base);
+}
+.drawer .plate { justify-self: start; padding: 9px 16px 10px; color: var(--paper-ink); background: var(--paper); border: 3px solid var(--brass); border-radius: 3px; font: 600 clamp(20px, 2.1vw, 25px)/1.2 var(--serif); }
+.drawer p { margin-top: 14px; max-width: 40ch; color: #f6ead0; font-size: 16px; line-height: 1.5; }
+.drawer .slip {
+  position: absolute; top: 0; left: 28px; right: 28px; padding: 22px 16px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--paper-ink); background: var(--paper); font: 500 14px/1.45 var(--mono);
+  border-radius: 0 0 3px 3px; box-shadow: 0 10px 20px -10px rgb(0 0 0 / 0.6); transform: translate3d(0, -14px, 0); transition: transform var(--slow) var(--smooth);
+}
+.drawer:hover .slip, .drawer:focus-visible .slip { transform: none; }
+.drawer:hover { transform: translate3d(0, -4px, 0); box-shadow: inset 0 1px 0 rgb(255 226 170 / 0.35), 0 22px 34px -18px rgb(0 0 0 / 0.8); }
+.drawer:active { transform: scale(var(--press)); }
+
+/* Converter: printed on paper, so it reads as a page from the comparison table. */
+.convert { background: var(--paper); color: var(--paper-ink); }
+.convert .lede { color: var(--paper-ink-2); }
+.pair { margin-top: 48px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px 40px; align-items: center; }
+.law small { display: block; font: 500 15px/1.4 var(--mono); color: var(--paper-ink-2); }
+.law strong { display: block; font: 500 clamp(56px, 13vw, 148px)/1 var(--serif); letter-spacing: -0.03em; font-variant-numeric: lining-nums; overflow: hidden; }
+.law strong span { display: inline-block; }
+.law:first-child strong { color: var(--paper-ink-2); }
+.law:first-child strong span { text-decoration: line-through; text-decoration-color: var(--seal); text-decoration-thickness: 4px; }
+.pair svg { width: clamp(44px, 8vw, 96px); }
+.pair path { fill: none; stroke: var(--seal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.about { margin-top: 18px; font: 500 21px/1.4 var(--serif); }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.choices button { min-height: 46px; padding: 0 18px; font: 500 15px/1 var(--mono); border: 1px solid #a89a79; border-radius: 6px; transition: background var(--fast), color var(--fast), transform var(--fast); }
+.choices button:hover { border-color: var(--paper-ink); }
+.choices button:active { transform: scale(var(--press)); }
+.choices button[aria-pressed="true"] { color: var(--paper); background: var(--paper-ink); border-color: var(--paper-ink); }
+.convert :focus-visible { outline-color: var(--seal); }
+.more { display: inline-block; margin-top: 28px; padding: 10px 0; font-weight: 600; text-underline-offset: 5px; text-decoration-color: var(--seal); text-decoration-thickness: 2px; }
+
+.close { text-align: center; }
+.close .enter { margin-top: 32px; }
+footer { padding: 28px var(--gutter) max(32px, env(safe-area-inset-bottom)); border-top: 1px solid var(--ink-line); text-align: center; font-size: 16px; color: var(--text); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 820px) {
+  .stage { padding-top: 132px; padding-bottom: 24px; }
+  .brand { transform: translate3d(-50%, 10px, 0) scale(0.38); }
+  .demo { display: block; padding-left: 26px; }
+  .ask { width: auto; margin: 0 0 18px -26px; padding: 11px 14px; }
+  .cards { gap: 9px; }
+  .card { padding: 10px 14px 10px 42px; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--seal); opacity: 0.6; }
+.card b { left: 14px; top: 14px; font-size: 18px; }
+  .card strong { font-size: 16px; margin-top: 3px; }
+  .card span { margin-top: 0; }
+  .answer { margin-top: 20px; }
+  .answer p { font-size: 19px; line-height: 1.6; }
+  .answer .sample { margin-top: 12px; }
+  .enter-row { margin-top: 16px; }
+  .steps { padding-left: 42px; margin-top: 44px; }
+  .steps::before, .rail { left: 9px; }
+  .step { grid-template-columns: 1fr; }
+  .step::before { left: -41px; top: 20px; }
+  .show { min-height: 0; margin-top: 8px; }
+  .cabinet { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
+  .drawer { min-height: 208px; padding: 24px 20px 20px; }
+  .drawer .slip { left: 20px; right: 20px; font-size: 13px; }
+  .pair { gap: 8px 14px; margin-top: 36px; }
+  .page:nth-child(n + 4) { display: none; }
+}
+@media (max-width: 820px) and (max-height: 700px) {
+  .stage { padding-top: 118px; }
+  .brand { transform: translate3d(-50%, 12px, 0) scale(0.32); }
+}
+@media (min-width: 821px) and (max-height: 760px) {
+  .stage { padding-top: 132px; }
+  .brand { transform: translate3d(-50%, 10px, 0) scale(0.27); }
+}
+
+/* ---------- Reduced motion: everything is in place from the start ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+  .page { transform: rotate(var(--r)); }
+  .js .rise { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<main>
+<div class="stage" id="stage" data-act="demo">
+  <div class="shelf" id="shelf" aria-hidden="true"></div>
+
+  <a class="corner" id="skip" href="./#ask" data-enter>Skip intro</a>
+
+  <div class="brand">
+    <svg class="scales" viewBox="0 0 300 190" aria-hidden="true">
+      <path class="ln" pathLength="1" d="M112 184 H188" />
+      <path class="ln" pathLength="1" style="--i:1" d="M126 184 C134 172 146 172 146 160 V46 M174 184 C166 172 154 172 154 160 V46" />
+      <circle class="ln" pathLength="1" style="--i:2" cx="150" cy="22" r="7" />
+      <g id="beam">
+        <path class="ln" pathLength="1" style="--i:3" d="M150 40 C120 30 84 46 48 38 M150 40 C180 30 216 46 252 38" />
+      </g>
+      <circle class="ln" pathLength="1" style="--i:4" cx="150" cy="40" r="5" />
+      <g id="panL"><path class="ln" pathLength="1" style="--i:5" d="M48 38 L22 112 M48 38 L74 112 M16 112 H80 C78 130 62 137 48 137 C34 137 18 130 16 112" /></g>
+      <g id="panR"><path class="ln" pathLength="1" style="--i:5" d="M252 38 L226 112 M252 38 L278 112 M220 112 H284 C282 130 266 137 252 137 C238 137 222 130 220 112" /></g>
+    </svg>
+    <h1 class="word" aria-label="Nyaya"><span aria-hidden="true" style="--i:0">N</span><span aria-hidden="true" style="--i:1">Y</span><span aria-hidden="true" style="--i:2">A</span><span aria-hidden="true" style="--i:3">Y</span><span aria-hidden="true" style="--i:4">A</span></h1>
+    <p class="deva" lang="hi">न्याय</p>
+  </div>
+
+  <div class="demo" id="demo">
+    <p class="ask" id="question">Is privacy a fundamental right?</p>
+
+    <ul class="cards" id="cards">
+      <li style="--fx:-46vw;--fy:34vh;--fr:-32deg"><button type="button" class="card" data-n="1" style="--tilt:-1.1deg"><b>1</b><strong>Article 21</strong><span>Constitution of India</span></button></li>
+      <li style="--fx:38vw;--fy:-42vh;--fr:26deg"><button type="button" class="card" data-n="2" style="--tilt:0.8deg"><b>2</b><strong>K.S. Puttaswamy v. Union of India</strong><span>(2017) 10 SCC 1</span></button></li>
+      <li style="--fx:-30vw;--fy:52vh;--fr:-20deg"><button type="button" class="card" data-n="3" style="--tilt:-0.5deg"><b>3</b><strong>Maneka Gandhi v. Union of India</strong><span>(1978) 1 SCC 248</span></button></li>
+    </ul>
+
+    <div class="answer" id="answer">
+      <p>Yes. Article 21 protects life and personal liberty,<button type="button" class="cite" data-n="1" aria-label="Source 1, Article 21">1</button> and in 2017 nine judges of the Supreme Court held unanimously that privacy is part of that protection.<button type="button" class="cite" data-n="2" aria-label="Source 2, K.S. Puttaswamy v. Union of India">2</button> A law that limits it must set a procedure that is fair, just and reasonable.<button type="button" class="cite" data-n="3" aria-label="Source 3, Maneka Gandhi v. Union of India">3</button></p>
+      <p class="sample"><b>Sample data.</b> This answer was written for the intro and isn’t a live search.</p>
+    </div>
+
+    <svg class="threads" id="threads" aria-hidden="true"></svg>
+  </div>
+
+  <div class="enter-row"><a class="enter" href="./#ask" data-enter>Enter the Library</a></div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="rise">How it works</h2>
+    <ol class="steps" id="steps">
+      <li class="rail" id="rail" aria-hidden="true"></li>
+      <li class="step rise">
+        <div><h3>Ask</h3><p>Put the problem in your own words. You don’t need the section number.</p></div>
+        <div class="show"><p class="show-ask"><span>Someone stole my cycle from outside the tuition centre</span></p></div>
+      </li>
+      <li class="step rise">
+        <div><h3>Retrieve</h3><p>Nyaya searches the criminal Acts and its judgments, and pulls the closest sections.</p></div>
+        <div class="show" aria-hidden="true"><div class="tray">
+          <div style="--n:0">BNS s. 317 Stolen property</div>
+          <div class="hit" style="--n:1">BNS s. 303 Theft</div>
+          <div style="--n:2">BNS s. 304 Snatching</div>
+          <div style="--n:3">BNS s. 305 Theft in a dwelling</div>
+        </div></div>
+      </li>
+      <li class="step rise">
+        <div><h3>Cite</h3><p>You read the law word for word. Every statement in an explanation points to its source.</p></div>
+        <div class="show"><p class="show-cite">Taking movable property dishonestly, without the holder’s consent, is theft.<em>Bharatiya Nyaya Sanhita, 2023, s. 303(1)</em></p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="modes" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rise">Pull out the drawer you need</h2>
+    <div class="cabinet">
+      <a class="drawer rise" style="--i:0" href="./#study/briefs" data-enter><span class="slip" aria-hidden="true">Facts, issue, ruling, reasoning</span><span class="plate">Case brief</span><p>Read a prepared brief, or build your own from the judgment’s paragraphs.</p></a>
+      <a class="drawer rise" style="--i:1" href="./#ask" data-enter><span class="slip" aria-hidden="true">BNSS s. 173, FIR</span><span class="plate">Bare Act lookup</span><p>Describe what happened and read the section itself.</p></a>
+      <a class="drawer rise" style="--i:2" href="./#study/moot" data-enter><span class="slip" aria-hidden="true">“Counsel, what is your authority?”</span><span class="plate">Moot court prep</span><p>Test your argument against counter-arguments and questions from the bench.</p></a>
+      <a class="drawer rise" style="--i:3" href="./#drill" data-enter><span class="slip" aria-hidden="true">IPC 420 is now BNS …?</span><span class="plate">Exam revision</span><p>Drill old and new section numbers until they stick.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="convert" id="convert">
+  <div class="wrap">
+    <h2 class="rise">Learnt the old number? Find the new one.</h2>
+    <p class="lede rise" style="--i:1">The IPC, CrPC and Evidence Act were replaced on 1 July 2024.</p>
+    <div class="pair" aria-live="polite">
+      <div class="law"><small id="oldAct">IPC</small><strong id="oldNo"><span>302</span></strong></div>
+      <svg viewBox="0 0 96 32" role="img" aria-label="is now"><path d="M3 16 H92 M78 4 L92 16 L78 28" /></svg>
+      <div class="law"><small id="newAct">BNS</small><strong id="newNo"><span>103</span></strong></div>
+    </div>
+    <p class="about" id="about">Punishment for murder</p>
+    <div class="choices" id="choices" role="group" aria-label="Choose an old section"></div>
+    <a class="more" href="./#convert" data-enter>Convert any section</a>
+  </div>
+</section>
+
+<section class="close">
+  <h2 class="rise">The library is open.</h2>
+  <a class="enter" href="./#ask" data-enter>Enter the Library</a>
+</section>
+</main>
+
+<footer>A study aid, not legal advice. Verify every citation.</footer>
+
+<div class="turn" aria-hidden="true"><div class="leaf" style="--i:0"></div><div class="leaf" style="--i:1"></div><div class="leaf" style="--i:2"></div></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage"), demo = $("demo"), skip = $("skip");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const narrow = matchMedia("(max-width: 820px)");
+
+  /* ---- Pages on the shelves: real sections, three depths ---- */
+  const SHEETS = [
+    ["BNS s. 103", "Punishment for murder"], ["BNSS s. 173", "Information in cognizable cases"], ["BSA s. 63", "Admissibility of electronic records"],
+    ["BNS s. 318", "Cheating"], ["BNSS s. 35", "When police may arrest without warrant"], ["2020 INSC 453", "Arjun Panditrao Khotkar"],
+    ["BNSS s. 482", "Bail for person apprehending arrest"], ["BSA s. 23", "Confession to police officer"], ["BNS s. 85", "Cruelty by husband or relative"],
+    ["BNS s. 61", "Criminal conspiracy"], ["BNSS s. 144", "Maintenance of wives, children and parents"], ["BSA s. 104", "Burden of proof"],
+    ["BNS s. 34", "Things done in private defence"], ["BNSS s. 479", "Detention of undertrial prisoners"], ["BSA s. 39", "Opinions of experts"],
+  ];
+  // left %, top %, turn. The middle stays clear for reading.
+  const SPOTS = [[2, 6, -9], [80, 52, 7], [16, 66, 5], [70, 2, -5], [90, 20, 11]];
+  const DEPTHS = [{ w: 116, o: 0.16, pull: 10 }, { w: 168, o: 0.2, pull: 24 }, { w: 228, o: 0.15, pull: 46 }];
+  const layers = DEPTHS.map((depth, d) => {
+    const layer = document.createElement("div");
+    layer.className = "layer";
+    SPOTS.forEach(([x, y, r], i) => {
+      const [no, title] = SHEETS[d * 5 + i];
+      const page = document.createElement("div");
+      page.className = "page";
+      const left = (x + d * 7 * (x < 50 ? 1 : -1) + 100) % 100, top = (y + d * 27) % 88;
+      page.style.cssText = `left:${left}%;top:${top}%;--w:${depth.w}px;--o:${depth.o};--r:${r + d * 3}deg;--t:${19 + i * 3 + d * 2}s;--d:${-i * 5 - d * 3}s`;
+      const b = document.createElement("b"), s = document.createElement("span");
+      b.textContent = no; s.textContent = title;
+      page.append(b, s);
+      layer.append(page);
+    });
+    $("shelf").append(layer);
+    return { el: layer, pull: depth.pull };
+  });
+
+  if (!calm && matchMedia("(pointer: fine)").matches) {
+    let tx = 0, ty = 0, x = 0, y = 0, running = false;
+    const follow = () => {
+      x += (tx - x) * 0.07; y += (ty - y) * 0.07;
+      for (const { el, pull } of layers) el.style.transform = `translate3d(${(-x * pull).toFixed(2)}px, ${(-y * pull).toFixed(2)}px, 0)`;
+      running = Math.abs(tx - x) + Math.abs(ty - y) > 0.002;
+      if (running) requestAnimationFrame(follow);
+    };
+    stage.addEventListener("pointermove", (e) => {
+      tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1;
+      if (!running) { running = true; requestAnimationFrame(follow); }
+    }, { passive: true });
+  }
+
+  /* ---- Scales: the pans hang straight down while the beam tips ---- */
+  const tip = (deg) => {
+    const a = (deg * Math.PI) / 180, arm = 102;
+    $("beam").setAttribute("transform", `rotate(${deg} 150 40)`);
+    // Each arm's end sits 2 units above the pivot and moves round it.
+    const move = (side) => `translate(${side * arm * (Math.cos(a) - 1) + 2 * Math.sin(a)} ${side * arm * Math.sin(a) - 2 * (Math.cos(a) - 1)})`;
+    $("panL").setAttribute("transform", move(-1));
+    $("panR").setAttribute("transform", move(1));
+  };
+  const weigh = () => {
+    const start = performance.now();
+    const frame = (now) => {
+      const t = (now - start) / 1000;
+      if (t < 0.55) tip(13 * Math.sin((t / 0.55) * (Math.PI / 2)));
+      else if (t < 4) tip(13 * Math.exp(-1.5 * (t - 0.55)) * Math.cos(4.3 * (t - 0.55)));
+      else return tip(0);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+
+  /* ---- Split the demo text so it can appear without moving the layout ---- */
+  const question = $("question"), answer = $("answer").querySelector("p");
+  const letters = [...question.textContent].map((c) => Object.assign(document.createElement("i"), { textContent: c }));
+  question.setAttribute("aria-label", question.textContent);
+  question.setAttribute("role", "text");
+  question.replaceChildren(...letters);
+  const words = [];
+  for (const node of [...answer.childNodes]) {
+    if (node.nodeType !== Node.TEXT_NODE) { node.classList.add("w"); words.push(node); continue; }
+    const parts = node.textContent.split(/(\s+)/).filter(Boolean).map((t) => {
+      if (!t.trim()) return document.createTextNode(t);
+      const s = Object.assign(document.createElement("span"), { className: "w", textContent: t });
+      words.push(s);
+      return s;
+    });
+    node.replaceWith(...parts);
+  }
+
+  /* ---- Threads from each card to the line that cites it ---- */
+  const svgEl = (name, attrs) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  };
+  const threads = [1, 2, 3].map((n) => {
+    const g = svgEl("g", { "data-n": n });
+    const halo = svgEl("path", { class: "halo", pathLength: 1 }), core = svgEl("path", { class: "core", pathLength: 1 }), dot = svgEl("circle", { r: 3.5 });
+    g.append(halo, core, dot);
+    $("threads").append(g);
+    return { n, g, halo, core, dot, card: demo.querySelector(`.card[data-n="${n}"]`), cite: demo.querySelector(`.cite[data-n="${n}"]`) };
+  });
+  // offsetLeft/Top ignore transforms, so cards still in flight don't throw the threads off.
+  const spot = (el) => {
+    let x = 0, y = 0;
+    for (let e = el; e && e !== demo; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+  };
+  const lay = () => {
+    const text = spot(answer);
+    threads.forEach((t, i) => {
+      const card = spot(t.card), cite = spot(t.cite), y2 = cite.y + cite.h / 2;
+      let d, x2;
+      if (narrow.matches) {
+        const y1 = card.y + card.h / 2, gutter = 4 + i * 6;
+        x2 = text.x - 5;
+        d = `M${card.x} ${y1} C${gutter - 4} ${y1} ${gutter} ${y1 + 14} ${gutter} ${y1 + 30} V${y2 - 22} C${gutter} ${y2 - 6} ${gutter + 2} ${y2} ${x2} ${y2}`;
+      } else {
+        const x1 = card.x + card.w, y1 = card.y + card.h / 2;
+        x2 = text.x - 14;
+        d = `M${x1} ${y1} C${x1 + 58} ${y1} ${x2 - 58} ${y2} ${x2} ${y2}`;
+      }
+      t.halo.setAttribute("d", d); t.core.setAttribute("d", d);
+      t.dot.setAttribute("cx", x2); t.dot.setAttribute("cy", y2);
+    });
+  };
+  lay();
+  new ResizeObserver(lay).observe(demo);
+  document.fonts?.ready.then(lay);
+
+  /* ---- Point at a number, see its source (and the other way round) ---- */
+  let held = null;
+  const light = (n) => {
+    if (n) demo.dataset.pick = n; else delete demo.dataset.pick;
+    demo.querySelectorAll("[data-n]").forEach((el) => el.classList.toggle("lit", el.dataset.n === n));
+  };
+  demo.querySelectorAll("button[data-n]").forEach((el) => {
+    const n = el.dataset.n;
+    el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") light(n); });
+    el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") light(held); });
+    el.addEventListener("focus", () => { if (el.matches(":focus-visible")) light(n); });
+    el.addEventListener("blur", () => light(held));
+    el.addEventListener("click", () => { held = held === n ? null : n; light(held); });
+  });
+
+  /* ---- The sequence ---- */
+  const finish = () => {
+    stage.dataset.act = "demo";
+    stage.classList.add("drawn", "named", "titled", "ready");
+    stage.classList.remove("typing", "streaming");
+    demo.querySelectorAll("li").forEach((li) => li.classList.add("in"));
+    threads.forEach((t) => t.g.classList.add("on"));
+    skip.textContent = "Enter";
+    if (!calm) { skip.textContent = "Replay"; skip.removeAttribute("data-enter"); skip.href = "#"; }
+  };
+  let run = 0;
+  const play = async () => {
+    const mine = ++run;
+    const wait = (ms) => new Promise((ok, stop) => setTimeout(() => (mine === run ? ok() : stop()), ms));
+    try {
+      await wait(150);
+      stage.classList.add("drawn");
+      await wait(1450); weigh();
+      await wait(500); stage.classList.add("named");
+      await wait(850); stage.classList.add("titled");
+      await wait(1500); stage.dataset.act = "demo";
+      await wait(750);
+      for (const [i, letter] of letters.entries()) {
+        letters[i - 1]?.classList.remove("at");
+        letter.classList.add("on", "at");
+        await wait(letter.textContent === " " ? 65 : 38);
+      }
+      await wait(350);
+      letters.at(-1).classList.remove("at");
+      for (const li of demo.querySelectorAll("li")) { li.classList.add("in"); await wait(230); }
+      await wait(500);
+      for (const word of words) {
+        word.classList.add("on");
+        const thread = threads.find((t) => t.cite === word);
+        if (thread) { thread.g.classList.add("on"); await wait(260); } else await wait(52);
+      }
+      await wait(450);
+      finish();
+    } catch { /* A newer run took over. */ }
+  };
+  const settle = () => { stage.getBoundingClientRect(); document.documentElement.classList.remove("boot"); };
+  const reset = () => {
+    document.documentElement.classList.add("boot");
+    held = null; light(null); tip(0);
+    stage.classList.remove("drawn", "named", "titled", "ready");
+    stage.classList.add("typing", "streaming");
+    stage.dataset.act = "name";
+    [...letters, ...words].forEach((el) => el.classList.remove("on", "at"));
+    demo.querySelectorAll("li").forEach((li) => li.classList.remove("in"));
+    threads.forEach((t) => t.g.classList.remove("on"));
+    skip.textContent = "Skip intro"; skip.href = "./#ask"; skip.setAttribute("data-enter", "");
+    settle();
+  };
+  if (calm) { finish(); settle(); } else { reset(); play(); }
+
+  /* ---- Into the app: three leaves turn over the screen ---- */
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (link === skip && !skip.hasAttribute("data-enter")) { e.preventDefault(); reset(); play(); return; }
+    if (!link || !link.hasAttribute("data-enter")) return;
+    try { localStorage.setItem("nyaya-intro-seen", "1"); } catch { /* It will just play again next time. */ }
+    if (calm || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (document.body.classList.contains("turning")) return;
+    document.body.classList.add("turning");
+    setTimeout(() => { location.href = link.href; }, 1080);
+  });
+  // Coming back with the Back button must not leave the page turned.
+  addEventListener("pageshow", (e) => { if (e.persisted) document.body.classList.remove("turning"); });
+
+  /* ---- Scroll ---- */
+  const seen = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) if (isIntersecting) { target.classList.add("seen"); seen.unobserve(target); }
+  }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rise").forEach((el) => seen.observe(el));
+
+  if (!calm) {
+    const steps = $("steps"), rail = $("rail");
+    let queued = false;
+    const grow = () => {
+      queued = false;
+      const box = steps.getBoundingClientRect();
+      rail.style.transform = `scaleY(${Math.min(1, Math.max(0, (innerHeight * 0.68 - box.top) / box.height)).toFixed(4)})`;
+    };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(grow); } }, { passive: true });
+    grow();
+  }
+
+  /* ---- Old number, new number ---- */
+  const PAIRS = [
+    ["IPC", "302", "BNS", "103", "Punishment for murder"],
+    ["IPC", "420", "BNS", "318", "Cheating and dishonestly inducing delivery of property"],
+    ["IPC", "498A", "BNS", "85", "Cruelty by a husband or his relatives"],
+    ["CrPC", "154", "BNSS", "173", "Information in cognizable cases (the FIR)"],
+    ["Evidence Act", "65B", "BSA", "63", "Admissibility of electronic records"],
+  ];
+  const roll = (box, text) => {
+    const next = Object.assign(document.createElement("span"), { textContent: text });
+    box.replaceChildren(next);
+    if (!calm) next.animate([{ transform: "translate3d(0, 90%, 0)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(0.22, 0.8, 0.24, 1)" });
+  };
+  PAIRS.forEach(([oldAct, oldNo, newAct, newNo, about], i) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: `${oldAct} ${oldNo}` });
+    b.setAttribute("aria-pressed", String(i === 0));
+    b.addEventListener("click", () => {
+      $("choices").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      $("oldAct").textContent = oldAct; $("newAct").textContent = newAct; $("about").textContent = about;
+      roll($("oldNo"), oldNo); roll($("newNo"), newNo);
+    });
+    $("choices").append(b);
+  });
+})();
+</script>
+</body>
+</html>

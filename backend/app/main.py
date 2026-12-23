@@ -17,6 +17,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.agents.quoted_law import LawSection, quote_the_law
 from app.agents.workflow import NyayaResearchWorkflow, ResponseMode
 from app.core.config import get_settings
 from app.core.database import NyayaDatabase
@@ -28,10 +29,13 @@ from app.core.security import (
     verify_admin_api_key,
 )
 from app.core.telemetry import configure_telemetry, legal_span
+from app.feedback import router as feedback_router
+from app.ingestion.crosswalk import load_crosswalk_rows
 from app.ingestion.schemas import CorpusStatsResponse, LegalStatus
-from app.ingestion.statute_parser import CORE_CRIMINAL_CROSSWALK, _format_crosswalk_ref
+from app.ingestion.statute_parser import _format_crosswalk_ref
 from app.retrieval.hybrid_search import HybridLegalRetriever
 from app.retrieval.reranker import LegalCrossEncoderReranker
+from app.study import router as study_router
 
 
 @dataclass
@@ -76,12 +80,22 @@ class CrosswalkEntry(BaseModel):
     legacy_ref: str
     active_chunk_id: str
     active_ref: str
+    title: str = ""
     sample_question: str
+
+
+class DroppedProvision(BaseModel):
+    """A repealed provision the 2023 codes did not carry forward."""
+
+    legacy_chunk_id: str
+    legacy_ref: str
+    title: str
 
 
 class CrosswalkListResponse(BaseModel):
     count: int
     entries: list[CrosswalkEntry]
+    dropped: list[DroppedProvision] = Field(default_factory=list)
 
 
 class CrosswalkBadge(BaseModel):
@@ -101,6 +115,8 @@ class QueryResponse(BaseModel):
     repealed_excluded: bool = True
     crosswalks: list[CrosswalkBadge] = Field(default_factory=list)
     llm_provider_used: str = "gemini"
+    # The sections found, word for word. Empty when an AI answer passed its checks.
+    law: list[LawSection] = Field(default_factory=list)
 
 
 class EvalRunRequest(BaseModel):
@@ -267,6 +283,10 @@ app.add_middleware(
 )
 
 
+app.include_router(feedback_router)
+app.include_router(study_router)
+
+
 def _get_request_id(request: Request) -> str:
     req_id = getattr(request.state, "request_id", None)
     if isinstance(req_id, str) and req_id:
@@ -424,48 +444,49 @@ async def list_crosswalk_mappings(
     q: str | None = Query(default=None, max_length=120),
 ) -> CrosswalkListResponse:
     """Returns deduplicated legacy (IPC/CrPC/IEA) to current (BNS/BNSS/BSA) crosswalks."""
-    seen_pairs: set[tuple[str, str]] = set()
-    entries: list[CrosswalkEntry] = []
     needle = q.strip().lower() if q else ""
+    entries: list[CrosswalkEntry] = []
+    dropped: list[DroppedProvision] = []
 
-    for src_id, targets in CORE_CRIMINAL_CROSSWALK.items():
-        if "_REPEALED" not in src_id:
+    for row in load_crosswalk_rows():
+        legacy_ref = _format_crosswalk_ref(row.legacy_id)
+        active_ref = _format_crosswalk_ref(row.current_id) if row.current_id is not None else ""
+        haystack = f"{legacy_ref} {active_ref} {row.legacy_id} {row.current_id} {row.title}".lower()
+        if needle and needle not in haystack:
             continue
-        legacy_ref = _format_crosswalk_ref(src_id)
-        for target_id in targets:
-            if "_REPEALED" in target_id or target_id.startswith(("IPC_", "CRPC_", "IEA_")):
-                continue
-            pair = (src_id, target_id)
-            if pair in seen_pairs:
-                continue
-            seen_pairs.add(pair)
-            active_ref = _format_crosswalk_ref(target_id)
-            if needle and (
-                needle not in legacy_ref.lower()
-                and needle not in active_ref.lower()
-                and needle not in src_id.lower()
-                and needle not in target_id.lower()
-            ):
-                continue
-            entries.append(
-                CrosswalkEntry(
-                    legacy_chunk_id=src_id,
-                    legacy_ref=legacy_ref,
-                    active_chunk_id=target_id,
-                    active_ref=active_ref,
-                    sample_question=(
-                        f"What replaced {legacy_ref} under current law ({active_ref}), "
-                        "and what are the key statutory requirements?"
-                    ),
+        if row.current_id is None:
+            dropped.append(
+                DroppedProvision(
+                    legacy_chunk_id=row.legacy_id, legacy_ref=legacy_ref, title=row.title
                 )
             )
-    return CrosswalkListResponse(count=len(entries), entries=entries)
+            continue
+        entries.append(
+            CrosswalkEntry(
+                legacy_chunk_id=row.legacy_id,
+                legacy_ref=legacy_ref,
+                active_chunk_id=row.current_id,
+                active_ref=active_ref,
+                title=row.title,
+                sample_question=(
+                    f"What replaced {legacy_ref} under current law ({active_ref}), "
+                    "and what are the key statutory requirements?"
+                ),
+            )
+        )
+    return CrosswalkListResponse(count=len(entries), entries=entries, dropped=dropped)
 
 
 @app.get("/chunks/{chunk_id}", response_model=ChunkDetailResponse)
-async def get_chunk_detail(chunk_id: str, request: Request) -> ChunkDetailResponse:
+async def get_chunk_detail(
+    chunk_id: str,
+    request: Request,
+    whole_section: bool = False,
+) -> ChunkDetailResponse:
+    """Returns one chunk, or with ``whole_section`` the full text of a section ID."""
     services = _get_services(request)
-    chunk = services.retriever.get_chunk(chunk_id)
+    parts = services.retriever.get_section_chunks(chunk_id) if whole_section else []
+    chunk = parts[0] if parts else services.retriever.get_chunk(chunk_id)
     if chunk is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -473,8 +494,10 @@ async def get_chunk_detail(chunk_id: str, request: Request) -> ChunkDetailRespon
         )
 
     meta = chunk.metadata
+    # Every chunk repeats a "[Act | Section | Status]" header; keep only the first.
+    text = " ".join([chunk.text, *(part.text.partition("] ")[2] for part in parts[1:])])
     return ChunkDetailResponse(
-        chunk_id=chunk.chunk_id,
+        chunk_id=chunk_id.strip().upper() if parts else chunk.chunk_id,
         doc_type=meta.doc_type.value,
         status=meta.status.value,
         act_or_citation=meta.act_or_citation,
@@ -484,7 +507,7 @@ async def get_chunk_detail(chunk_id: str, request: Request) -> ChunkDetailRespon
         court=meta.court,
         superseded_by=meta.superseded_by,
         supersedes=meta.supersedes,
-        text=chunk.text,
+        text=text,
     )
 
 
@@ -530,7 +553,7 @@ async def query_legal_agent(payload: QueryRequest, request: Request) -> QueryRes
                     detail=f"Workflow execution failed: {exc}",
                 ) from exc
             if not result.verification.reason.startswith(
-                ("SYNTHESIS_TIMEOUT", "EMPTY_DRAFT", "RATE_LIMITED")
+                ("SYNTHESIS_TIMEOUT", "EMPTY_DRAFT", "RATE_LIMITED", "MODEL_UNAVAILABLE")
             ):
                 await services.db.set_cached_response(
                     question=payload.question,
@@ -582,6 +605,12 @@ async def query_legal_agent(payload: QueryRequest, request: Request) -> QueryRes
         repealed_excluded=repealed_excluded,
         crosswalks=crosswalks,
         llm_provider_used=result.llm_provider_used,
+        law=quote_the_law(
+            payload.question,
+            list(result.retrieved_chunks.values())[: services.workflow.synthesis_limit],
+        )
+        if result.abstained or payload.response_mode == "law"
+        else [],
     )
 
 

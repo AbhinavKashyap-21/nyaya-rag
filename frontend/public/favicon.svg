@@ -1,20 +1,7 @@
-<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="nyayaGoldFav" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FDE68A" />
-      <stop offset="55%" stop-color="#E2C044" />
-      <stop offset="100%" stop-color="#B68B1C" />
-    </linearGradient>
-    <linearGradient id="nyayaBgFav" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F1622" />
-      <stop offset="100%" stop-color="#0B1019" />
-    </linearGradient>
-  </defs>
-  <rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="url(#nyayaBgFav)" stroke="#2C374B" stroke-width="1.5" />
-  <line x1="13" y1="15" x2="35" y2="15" stroke="url(#nyayaGoldFav)" stroke-width="2.4" stroke-linecap="round" />
-  <line x1="24" y1="15" x2="24" y2="34" stroke="#F3F6FA" stroke-width="2.2" stroke-linecap="round" />
-  <path d="M15 15L11.5 23.5H18.5L15 15Z" stroke="url(#nyayaGoldFav)" stroke-width="1.9" stroke-linejoin="round" />
-  <path d="M33 15L29.5 23.5H36.5L33 15Z" stroke="url(#nyayaGoldFav)" stroke-width="1.9" stroke-linejoin="round" />
-  <line x1="12" y1="35" x2="36" y2="35" stroke="#F3F6FA" stroke-width="2.4" stroke-linecap="round" />
-  <circle cx="38.5" cy="9.5" r="3.5" fill="#E2C044" stroke="#0B1019" stroke-width="1.5" />
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="9" fill="#b3102f" />
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 14h24M24 10v27M16 37h16" />
+    <path d="M13.500 14 9 26h9zM34.500 14 30 26h9z" fill="#fff" fill-opacity=".25" />
+  </g>
 </svg>

@@ -23,6 +23,7 @@ frontend/.vite/
 
 # Runtime Databases, Vector Stores, Backups & Raw PDFs
 data/chroma/
+data/chroma_*/
 data/fastembed_cache/
 data/*.db
 data/*.db-wal
@@ -34,3 +35,9 @@ backups/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local tool settings, caches and stray images
+.claude/
+backend/data/
+*.tsbuildinfo
+data/pdfs/**/*.png

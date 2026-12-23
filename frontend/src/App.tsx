@@ -1,27 +1,49 @@
-import { BookText } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowLeftRight,
+  BookMarked,
+  FlaskConical,
+  GraduationCap,
+  History,
+  MessageSquarePlus,
+  Moon,
+  Sun,
+  Swords,
+} from "lucide-react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 
 import { AnswerPanel } from "./components/AnswerPanel";
-import { ChunkInspector } from "./components/ChunkInspector";
-import { CrosswalkModal } from "./components/CrosswalkModal";
+import { CommandPalette, type PaletteAction } from "./components/CommandPalette";
+import { Composer, RESPONSE_MODES } from "./components/Composer";
 import { ErrorBanner } from "./components/ErrorBanner";
 import { EvalModal } from "./components/EvalModal";
 import { Footer } from "./components/Footer";
-import { HistorySidebar } from "./components/HistorySidebar";
+import { Guilloche } from "./components/Guilloche";
+import { Header } from "./components/Header";
+import { HistoryList } from "./components/HistoryList";
+import { CURRENT_YEAR, FIRST_YEAR, SWITCH_YEAR } from "./components/LawTimeline";
 import { LoadingPipeline } from "./components/LoadingPipeline";
-import { OpeningSplash } from "./components/OpeningSplash";
-import { QueryWorkbench } from "./components/QueryWorkbench";
 import { ServiceDownScreen } from "./components/ServiceDownScreen";
-import { TopBar } from "./components/TopBar";
+import { Sheet } from "./components/Sheet";
+import { SourceCard } from "./components/SourceCard";
+import { SourceList } from "./components/SourceList";
+import { Ticket } from "./components/Ticket";
+import { type View, ViewNav, viewFromHash } from "./components/ViewNav";
+import { useMediaQuery } from "./hooks/useMediaQuery";
+import { useStoredState } from "./hooks/useStoredState";
 import {
   NyayaApiError,
   fetchChunkDetail,
   fetchCorpusStats,
   fetchHealth,
-  getApiBaseLabel,
   submitQuery,
 } from "./lib/api";
-import { DEFAULT_USER_ID, QUESTION_MIN_LENGTH } from "./lib/constants";
+import { type CasebookItem, isCasebook, toCasebookItem } from "./lib/casebook";
+import { DEFAULT_USER_ID, QUESTION_MIN_LENGTH, SAMPLE_PROMPTS } from "./lib/constants";
+import {
+  MAPPINGS,
+  type SectionMapping,
+  transitionQuestion,
+} from "./lib/crosswalk";
 import type {
   ApiErrorInfo,
   ChunkDetailResponse,
@@ -31,10 +53,24 @@ import type {
   ResponseMode,
   ThemeMode,
 } from "./types/api";
+import { CasebookView } from "./views/CasebookView";
+import { ConvertView } from "./views/ConvertView";
+import { DrillView } from "./views/DrillView";
+
+const StudyView = lazy(() => import("./views/study/StudyView").then((m) => ({ default: m.StudyView })));
 
 const HISTORY_STORAGE_KEY = "nyaya-session-history-v1";
 const THEME_STORAGE_KEY = "nyaya-theme";
+const CASEBOOK_STORAGE_KEY = "nyaya-casebook-v1";
 const MAX_HISTORY_ITEMS = 18;
+const MAX_PREFETCHED_SOURCES = 8;
+
+interface QuerySettings {
+  mode: ResponseMode;
+  year: number;
+  includeRepealed: boolean;
+  bypassCache?: boolean;
+}
 
 function loadInitialTheme(): ThemeMode {
   try {
@@ -43,7 +79,7 @@ function loadInitialTheme(): ThemeMode {
   } catch {
     // ignore storage errors
   }
-  return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function loadSessionHistory(): HistoryEntry[] {
@@ -57,58 +93,76 @@ function loadSessionHistory(): HistoryEntry[] {
   }
 }
 
-function loadUrlParams(): { q: string; chunk: string | null } {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const q = (params.get("q") ?? "").trim().replace(/^["']+|["']+$/g, "").trim();
-    const rawChunk = params.get("chunk")?.trim().toUpperCase() ?? "";
-    return { q, chunk: rawChunk.length > 0 ? rawChunk : null };
-  } catch {
-    return { q: "", chunk: null };
-  }
+function loadUrlParams() {
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get("q") ?? "").trim().replace(/^["']+|["']+$/g, "").trim();
+  const chunk = params.get("chunk")?.trim().toUpperCase() || null;
+  const mode = RESPONSE_MODES.find((m) => m.id === params.get("mode"))?.id ?? "law";
+  const rawYear = Number(params.get("year"));
+  const year =
+    Number.isInteger(rawYear) && rawYear >= FIRST_YEAR && rawYear <= CURRENT_YEAR
+      ? rawYear
+      : CURRENT_YEAR;
+  const repealed = params.has("repealed") ? params.get("repealed") === "1" : year < SWITCH_YEAR;
+  return { q, chunk, mode, year, repealed };
 }
 
 export function App() {
   const [urlInitial] = useState(loadUrlParams);
   const [theme, setTheme] = useState<ThemeMode>(loadInitialTheme);
-  const [question, setQuestion] = useState(() => urlInitial.q);
+  const [view, setView] = useState<View>(() => viewFromHash(window.location.hash));
+  const [studyTab, setStudyTab] = useState(() => window.location.hash.split("/")[1] ?? "");
+  const [question, setQuestion] = useState(urlInitial.q);
   const [userId, setUserId] = useState(DEFAULT_USER_ID);
-  const [includeRepealed, setIncludeRepealed] = useState(false);
-  const [asOfYear, setAsOfYear] = useState<number | undefined>(2026);
-  const [responseMode, setResponseMode] = useState<ResponseMode>("research");
-  const [crosswalkModalOpen, setCrosswalkModalOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [includeRepealed, setIncludeRepealed] = useState(urlInitial.repealed);
+  const [asOfYear, setAsOfYear] = useState(urlInitial.year);
+  const [responseMode, setResponseMode] = useState<ResponseMode>(urlInitial.mode);
+
+  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
   const [error, setError] = useState<ApiErrorInfo | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>(loadSessionHistory);
-  const [activeEntry, setActiveEntry] = useState<HistoryEntry | null>(() => {
-    const initial = loadSessionHistory();
-    if (urlInitial.q.length > 0) {
-      return initial.find((item) => item.question === urlInitial.q) ?? null;
-    }
-    return initial[0] ?? null;
-  });
-
-  const [selectedChunkId, setSelectedChunkId] = useState<string | null>(() => urlInitial.chunk);
-  const [focusNonce, setFocusNonce] = useState(() => (urlInitial.chunk !== null ? 1 : 0));
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(() =>
-    urlInitial.chunk !== null ? new Set([urlInitial.chunk]) : new Set(),
+  const [activeEntry, setActiveEntry] = useState<HistoryEntry | null>(() =>
+    urlInitial.q.length > 0
+      ? (history.find(
+          (item) =>
+            item.question === urlInitial.q &&
+            (item.mode ?? "research") === urlInitial.mode &&
+            (item.asOfYear ?? CURRENT_YEAR) === urlInitial.year &&
+            (item.includeRepealed ?? false) === urlInitial.repealed,
+        ) ?? null)
+      : null,
   );
 
+  const [selectedChunkId, setSelectedChunkId] = useState<string | null>(urlInitial.chunk);
+  const [focusNonce, setFocusNonce] = useState(urlInitial.chunk !== null ? 1 : 0);
+  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(
+    () => new Set(urlInitial.chunk !== null ? [urlInitial.chunk] : []),
+  );
   const [chunkCache, setChunkCache] = useState<Record<string, ChunkDetailResponse>>({});
-  const [loadingChunkIds, setLoadingChunkIds] = useState<Set<string>>(() => new Set());
   const [chunkErrors, setChunkErrors] = useState<Record<string, string>>({});
+  const chunkRequests = useRef(new Map<string, Promise<ChunkDetailResponse | null>>());
+  const sectionRequests = useRef(new Map<string, Promise<ChunkDetailResponse | null>>());
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [corpusStats, setCorpusStats] = useState<CorpusStatsResponse | null>(null);
   const [healthStatus, setHealthStatus] = useState<"checking" | "online" | "offline">("checking");
   const [healthError, setHealthError] = useState<ApiErrorInfo | null>(null);
   const [viewOfflineHistory, setViewOfflineHistory] = useState(false);
+
+  const [mappingKey, setMappingKey] = useState("IPC 420");
+  const [casebook, setCasebook] = useStoredState<CasebookItem[]>(CASEBOOK_STORAGE_KEY, [], isCasebook);
+
   const [evalModalOpen, setEvalModalOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const isNarrow = useMediaQuery("(max-width: 899px)");
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const activeAbortRef = useRef<AbortController | null>(null);
-  const lastSubmittedRef = useRef<{ question: string; userId: string } | null>(null);
+  const lastSubmittedRef = useRef<{ question: string; settings: QuerySettings } | null>(null);
   const didBootQueryRef = useRef(false);
+
+  const isLoading = pendingQuestion !== null;
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -127,6 +181,20 @@ export function App() {
     }
   }, [history]);
 
+  useEffect(() => {
+    const onHashChange = () => {
+      setView(viewFromHash(window.location.hash));
+      setStudyTab(window.location.hash.split("/")[1] ?? "");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const goTo = useCallback((next: View) => {
+    window.location.hash = next;
+  }, []);
+
   const checkHealth = useCallback(async () => {
     setHealthStatus("checking");
     try {
@@ -136,7 +204,7 @@ export function App() {
         setCorpusStats(data.corpus_stats);
       } else {
         void fetchCorpusStats()
-          .then((stats) => setCorpusStats(stats))
+          .then(setCorpusStats)
           .catch(() => undefined);
       }
       setHealthError(null);
@@ -164,459 +232,558 @@ export function App() {
     void checkHealth();
   }, [checkHealth]);
 
-  const loadChunkDetail = useCallback(
-    async (rawId: string) => {
-      const normalized = rawId.trim().toUpperCase();
-      if (!normalized || chunkCache[normalized] !== undefined || loadingChunkIds.has(normalized)) {
-        return;
-      }
+  const loadChunk = useCallback((rawId: string): Promise<ChunkDetailResponse | null> => {
+    const id = rawId.trim().toUpperCase();
+    const existing = chunkRequests.current.get(id);
+    if (existing !== undefined) return existing;
 
-      setLoadingChunkIds((prev) => {
-        const next = new Set(prev);
-        next.add(normalized);
-        return next;
+    setChunkErrors((prev) => {
+      if (prev[id] === undefined) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+    const request = fetchChunkDetail(id)
+      .then((detail) => {
+        setChunkCache((prev) => ({ ...prev, [id]: detail }));
+        return detail;
+      })
+      .catch((err: unknown) => {
+        chunkRequests.current.delete(id);
+        const notFound = err instanceof NyayaApiError && err.info.statusCode === 404;
+        setChunkErrors((prev) => ({
+          ...prev,
+          [id]: notFound
+            ? "This section’s text isn’t in the library."
+            : "The text couldn’t be loaded. Close and open this source to try again.",
+        }));
+        return null;
       });
-      setChunkErrors((prev) => {
-        if (prev[normalized] === undefined) return prev;
-        const next = { ...prev };
-        delete next[normalized];
-        return next;
-      });
+    chunkRequests.current.set(id, request);
+    return request;
+  }, []);
 
-      try {
-        const detail = await fetchChunkDetail(normalized);
-        setChunkCache((prev) => ({ ...prev, [normalized]: detail }));
-      } catch (err) {
-        const msg =
-          err instanceof NyayaApiError
-            ? err.info.message
-            : err instanceof Error
-              ? err.message
-              : "Failed to load verbatim chunk.";
-        setChunkErrors((prev) => ({ ...prev, [normalized]: msg }));
-      } finally {
-        setLoadingChunkIds((prev) => {
-          const next = new Set(prev);
-          next.delete(normalized);
-          return next;
-        });
-      }
-    },
-    [chunkCache, loadingChunkIds],
-  );
+  const loadSection = useCallback((id: string): Promise<ChunkDetailResponse | null> => {
+    const existing = sectionRequests.current.get(id);
+    if (existing !== undefined) return existing;
+    const request = fetchChunkDetail(id, { wholeSection: true }).catch(() => {
+      sectionRequests.current.delete(id);
+      return null;
+    });
+    sectionRequests.current.set(id, request);
+    return request;
+  }, []);
 
-  // Global keyboard shortcuts: `/` to focus composer, `Escape` to clear selected citation
+  useEffect(() => {
+    for (const id of activeEntry?.response.cited_chunk_ids.slice(0, MAX_PREFETCHED_SOURCES) ?? []) {
+      void loadChunk(id);
+    }
+  }, [activeEntry, loadChunk]);
+
+  const focusComposer = useCallback(() => {
+    goTo("ask");
+    window.setTimeout(() => {
+      window.scrollTo({ top: 0 });
+      textareaRef.current?.focus();
+    }, 60);
+  }, [goTo]);
+
+  // `/` focuses the question box, Ctrl/Cmd+K opens search, Escape clears the selected source
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (evalModalOpen) return;
-
-      if (e.key === "Escape" && selectedChunkId !== null) {
+      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        if (!evalModalOpen) setPaletteOpen((prev) => !prev);
+        return;
+      }
+      if (evalModalOpen || document.querySelector("dialog[open]") !== null) return;
+      if (e.key === "Escape") {
         setSelectedChunkId(null);
         return;
       }
-
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target;
       const isEditing =
         target instanceof HTMLInputElement ||
         target instanceof HTMLTextAreaElement ||
         (target instanceof HTMLElement && target.isContentEditable);
-
       if (!isEditing) {
         e.preventDefault();
-        textareaRef.current?.focus();
+        focusComposer();
       }
     };
-
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedChunkId, evalModalOpen]);
+  }, [evalModalOpen, focusComposer]);
 
-  // Sync active query (?q=) and selected citation (?chunk=) with URL params
+  // Keep the address bar shareable: question, format, year and open source
   useEffect(() => {
-    try {
-      const url = new URL(window.location.href);
-      const activeQ = activeEntry?.question ?? "";
-      if (activeQ.length > 0) {
-        url.searchParams.set("q", activeQ);
-      } else {
-        url.searchParams.delete("q");
-      }
-
-      if (selectedChunkId !== null && selectedChunkId.length > 0) {
-        url.searchParams.set("chunk", selectedChunkId);
-      } else {
-        url.searchParams.delete("chunk");
-      }
-
-      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
-      window.history.replaceState(null, "", nextUrl);
-    } catch {
-      // ignore history API errors
-    }
-  }, [activeEntry, selectedChunkId]);
+    if (activeEntry === null && pendingQuestion !== null) return;
+    const url = new URL(window.location.href);
+    const setOrDelete = (key: string, value: string | null) => {
+      if (value !== null) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    };
+    const mode = activeEntry?.mode ?? "law";
+    const year = activeEntry?.asOfYear ?? CURRENT_YEAR;
+    const repealed = activeEntry?.includeRepealed ?? false;
+    setOrDelete("q", activeEntry?.question ?? null);
+    setOrDelete("mode", mode !== "law" ? mode : null);
+    setOrDelete("year", year !== CURRENT_YEAR ? String(year) : null);
+    setOrDelete("repealed", repealed !== year < SWITCH_YEAR ? (repealed ? "1" : "0") : null);
+    setOrDelete("chunk", selectedChunkId);
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }, [activeEntry, pendingQuestion, selectedChunkId]);
 
   const executeQuery = useCallback(
-    async (
-      rawQuestion: string,
-      rawUserId: string,
-      withRepealed = false,
-      requestedAsOfYear = asOfYear,
-      requestedMode = responseMode,
-      bypassCache = false,
-    ) => {
-      const trimmedQuestion = rawQuestion.trim();
-      const normalizedUserId = rawUserId.trim() || DEFAULT_USER_ID;
-
-      if (trimmedQuestion.length < QUESTION_MIN_LENGTH) {
-        setError({
-          category: "validation",
-          title: "Question too short",
-          message: `Please enter at least ${QUESTION_MIN_LENGTH} characters before submitting.`,
-          statusCode: null,
-          detail: null,
-        });
-        return;
-      }
+    async (rawQuestion: string, settings: QuerySettings) => {
+      const trimmed = rawQuestion.trim();
+      if (trimmed.length < QUESTION_MIN_LENGTH) return;
 
       activeAbortRef.current?.abort();
       const controller = new AbortController();
       activeAbortRef.current = controller;
-      lastSubmittedRef.current = { question: trimmedQuestion, userId: normalizedUserId };
+      lastSubmittedRef.current = { question: trimmed, settings };
 
-      setIsLoading(true);
+      goTo("ask");
+      setQuestion(trimmed);
+      setPendingQuestion(trimmed);
       setError(null);
+      setSelectedChunkId(null);
+      window.scrollTo({ top: 0 });
 
+      const normalizedUserId = userId.trim() || DEFAULT_USER_ID;
       const startedAt = performance.now();
 
       try {
         const response = await submitQuery(
           {
-            question: trimmedQuestion,
+            question: trimmed,
             user_id: normalizedUserId,
-            bypass_cache: bypassCache,
-            include_repealed: withRepealed,
-            response_mode: requestedMode,
-            ...(requestedAsOfYear !== undefined ? { as_of_year: requestedAsOfYear } : {}),
+            bypass_cache: settings.bypassCache ?? false,
+            include_repealed: settings.includeRepealed,
+            response_mode: settings.mode,
+            as_of_year: settings.year,
           },
           controller.signal,
         );
-        const latencyMs = Math.max(0, performance.now() - startedAt);
         const entry: HistoryEntry = {
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-          question: trimmedQuestion,
+          question: trimmed,
           userId: normalizedUserId,
           timestamp: new Date().toISOString(),
           response,
-          latencyMs,
+          latencyMs: Math.max(0, performance.now() - startedAt),
+          mode: settings.mode,
+          asOfYear: settings.year,
+          includeRepealed: settings.includeRepealed,
         };
-
-        setSelectedChunkId(null);
-        setExpandedIds(new Set());
+        const firstSource = response.cited_chunk_ids[0]?.trim().toUpperCase();
+        // The law is already on the page in full, so its source cards start folded.
+        setExpandedIds(new Set(firstSource !== undefined && !response.law?.length ? [firstSource] : []));
         setActiveEntry(entry);
         setHistory((prev) => [entry, ...prev].slice(0, MAX_HISTORY_ITEMS));
         void checkHealth();
       } catch (err) {
-        if (controller.signal.aborted) {
-          return;
-        }
-        if (err instanceof NyayaApiError) {
-          setError(err.info);
-        } else {
-          setError({
-            category: "network",
-            title: "Query failed",
-            message: err instanceof Error ? err.message : "An unexpected error occurred.",
-            statusCode: null,
-            detail: null,
-          });
-        }
+        if (controller.signal.aborted) return;
+        setError(
+          err instanceof NyayaApiError
+            ? err.info
+            : {
+                category: "network",
+                title: "Query failed",
+                message: err instanceof Error ? err.message : "An unexpected error occurred.",
+                statusCode: null,
+                detail: null,
+              },
+        );
       } finally {
         if (activeAbortRef.current === controller) {
           activeAbortRef.current = null;
-          setIsLoading(false);
+          setPendingQuestion(null);
         }
       }
     },
-    [asOfYear, checkHealth, responseMode],
+    [checkHealth, goTo, userId],
   );
 
-  const handleSubmit = () => {
-    const isSamePrompt =
-      activeEntry !== null && activeEntry.question.trim() === question.trim();
-    void executeQuery(
-      question,
-      userId,
-      includeRepealed,
-      asOfYear,
-      responseMode,
-      isSamePrompt,
-    );
+  const currentSettings: QuerySettings = {
+    mode: responseMode,
+    year: asOfYear,
+    includeRepealed,
   };
+  const ask = (text: string) => void executeQuery(text, currentSettings);
 
   useEffect(() => {
     if (didBootQueryRef.current) return;
     didBootQueryRef.current = true;
-
-    if (urlInitial.chunk !== null) {
-      void loadChunkDetail(urlInitial.chunk);
-    }
+    if (urlInitial.chunk !== null) void loadChunk(urlInitial.chunk);
     if (urlInitial.q.length >= QUESTION_MIN_LENGTH && activeEntry === null) {
-      void executeQuery(urlInitial.q, DEFAULT_USER_ID, includeRepealed);
+      const chunk = urlInitial.chunk;
+      void executeQuery(urlInitial.q, {
+        mode: urlInitial.mode,
+        year: urlInitial.year,
+        includeRepealed: urlInitial.repealed,
+      }).then(() => {
+        if (chunk !== null) {
+          setSelectedChunkId(chunk);
+          setExpandedIds((prev) => new Set([...prev, chunk]));
+          setFocusNonce((n) => n + 1);
+        }
+      });
     }
-  }, [urlInitial, activeEntry, loadChunkDetail, executeQuery, includeRepealed]);
+  }, [urlInitial, activeEntry, loadChunk, executeQuery]);
 
-  const handleSelectSample = (sampleQuestion: string) => {
-    setQuestion(sampleQuestion);
-    textareaRef.current?.focus();
-    void executeQuery(sampleQuestion, userId, includeRepealed);
+  const handleYearChange = (year: number) => {
+    // Crossing July 2024 flips which codes governed, so the repealed filter follows.
+    if (year < SWITCH_YEAR !== asOfYear < SWITCH_YEAR) setIncludeRepealed(year < SWITCH_YEAR);
+    setAsOfYear(year);
   };
 
-  const handleCancel = () => {
+  const handleSubmit = () => {
+    const isRepeat =
+      activeEntry !== null &&
+      activeEntry.question === question.trim() &&
+      activeEntry.mode === responseMode &&
+      activeEntry.asOfYear === asOfYear &&
+      activeEntry.includeRepealed === includeRepealed;
+    void executeQuery(question, { ...currentSettings, bypassCache: isRepeat });
+  };
+
+  const settingsOf = (entry: HistoryEntry): QuerySettings => ({
+    mode: entry.mode ?? "research",
+    year: entry.asOfYear ?? CURRENT_YEAR,
+    includeRepealed: entry.includeRepealed ?? false,
+  });
+
+  const applySettings = (settings: QuerySettings) => {
+    setResponseMode(settings.mode);
+    setAsOfYear(settings.year);
+    setIncludeRepealed(settings.includeRepealed);
+  };
+
+  const openEntry = (entry: HistoryEntry) => {
     activeAbortRef.current?.abort();
     activeAbortRef.current = null;
-    setIsLoading(false);
-  };
-
-  const handleRetry = () => {
-    const last = lastSubmittedRef.current;
-    if (last !== null) {
-      void executeQuery(last.question, last.userId, includeRepealed, asOfYear, responseMode, true);
-    } else if (question.trim().length >= QUESTION_MIN_LENGTH) {
-      void executeQuery(question, userId, includeRepealed, asOfYear, responseMode, true);
-    }
-  };
-
-  const handleSelectHistory = (entry: HistoryEntry) => {
+    setPendingQuestion(null);
     setActiveEntry(entry);
     setQuestion(entry.question);
     setUserId(entry.userId);
+    applySettings(settingsOf(entry));
     setError(null);
     setSelectedChunkId(null);
-    setExpandedIds(new Set());
+    const first = entry.response.cited_chunk_ids[0]?.trim().toUpperCase();
+    setExpandedIds(new Set(first !== undefined && !entry.response.law?.length ? [first] : []));
+    setHistoryOpen(false);
+    goTo("ask");
   };
 
-  const handleClearHistory = () => {
-    setHistory([]);
-    try {
-      sessionStorage.removeItem(HISTORY_STORAGE_KEY);
-    } catch {
-      // ignore storage errors
-    }
+  const startOver = () => {
+    activeAbortRef.current?.abort();
+    activeAbortRef.current = null;
+    setPendingQuestion(null);
+    setActiveEntry(null);
+    setSelectedChunkId(null);
+    setError(null);
+    setQuestion("");
+    focusComposer();
   };
 
-  const handleSelectChunk = (chunkId: string) => {
-    const normalized = chunkId.trim().toUpperCase();
-    setSelectedChunkId(normalized);
+  const selectChunk = (rawId: string) => {
+    const id = rawId.trim().toUpperCase();
+    setSelectedChunkId(id);
     setFocusNonce((n) => n + 1);
-    setExpandedIds((prev) => {
-      const next = new Set(prev);
-      next.add(normalized);
-      return next;
-    });
-    void loadChunkDetail(normalized);
+    setExpandedIds((prev) => new Set([...prev, id]));
+    void loadChunk(id);
   };
 
-  const handleToggleExpand = (chunkId: string) => {
-    const normalized = chunkId.trim().toUpperCase();
-    const willExpand = !expandedIds.has(normalized);
+  const toggleExpand = (id: string) => {
+    if (!expandedIds.has(id)) void loadChunk(id);
     setExpandedIds((prev) => {
       const next = new Set(prev);
-      if (next.has(normalized)) {
-        next.delete(normalized);
-      } else {
-        next.add(normalized);
-      }
+      if (!next.delete(id)) next.add(id);
       return next;
     });
-    if (willExpand) {
-      void loadChunkDetail(normalized);
-    }
   };
 
-  // Sync active query (?q=) and selected citation (?chunk=) with URL params
-  useEffect(() => {
-    try {
-      const url = new URL(window.location.href);
-      const activeQ = activeEntry?.question ?? "";
-      if (activeQ.length > 0) {
-        url.searchParams.set("q", activeQ);
-      } else {
-        url.searchParams.delete("q");
-      }
-
-      if (selectedChunkId !== null && selectedChunkId.length > 0) {
-        url.searchParams.set("chunk", selectedChunkId);
-      } else {
-        url.searchParams.delete("chunk");
-      }
-
-      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
-      window.history.replaceState(null, "", nextUrl);
-    } catch {
-      // ignore history API errors
+  const toggleSave = async (id: string) => {
+    if (casebook.some((item) => item.chunkId === id)) {
+      setCasebook((prev) => prev.filter((item) => item.chunkId !== id));
+      return;
     }
-  }, [activeEntry, selectedChunkId]);
+    const detail = await loadChunk(id);
+    setCasebook((prev) =>
+      prev.some((item) => item.chunkId === id)
+        ? prev
+        : [...prev, toCasebookItem(id, detail ?? undefined)],
+    );
+  };
 
-  useEffect(() => {
-    if (didBootQueryRef.current) return;
-    didBootQueryRef.current = true;
+  const openMapping = (mapping: SectionMapping) => {
+    setMappingKey(mapping.key);
+    goTo("convert");
+  };
 
-    if (urlInitial.chunk !== null) {
-      void loadChunkDetail(urlInitial.chunk);
-    }
-    if (
-      urlInitial.q.length >= QUESTION_MIN_LENGTH &&
-      activeEntry === null
-    ) {
-      void executeQuery(urlInitial.q, DEFAULT_USER_ID);
-    }
-  }, [urlInitial, activeEntry, loadChunkDetail, executeQuery]);
+  const renderSource = (id: string, unverified: boolean, inSheet = false) => (
+    <SourceCard
+      key={id}
+      chunkId={id}
+      detail={chunkCache[id]}
+      loading={chunkCache[id] === undefined && chunkErrors[id] === undefined}
+      error={chunkErrors[id]}
+      expanded={inSheet || expandedIds.has(id)}
+      selected={!isNarrow && selectedChunkId === id}
+      focusNonce={focusNonce}
+      unverified={unverified}
+      saved={casebook.some((item) => item.chunkId === id)}
+      onToggleExpand={inSheet ? () => undefined : () => toggleExpand(id)}
+      onToggleSave={() => void toggleSave(id)}
+      onSelectChunk={selectChunk}
+    />
+  );
+
+  const openStudy = (tab: string) => {
+    window.location.hash = `study/${tab}`;
+  };
+
+  const paletteActions: PaletteAction[] = [
+    { id: "new", label: "New question", icon: MessageSquarePlus, run: startOver },
+    { id: "convert", label: "Convert a section", icon: ArrowLeftRight, run: () => goTo("convert") },
+    { id: "ingredients", label: "Ingredients of an offence", icon: GraduationCap, run: () => goTo("study") },
+    { id: "problems", label: "Practise a problem question", icon: GraduationCap, run: () => openStudy("problems") },
+    { id: "briefs", label: "Case briefs", icon: GraduationCap, run: () => openStudy("briefs") },
+    { id: "moot", label: "Argue against the moot opponent", icon: GraduationCap, run: () => openStudy("moot") },
+    { id: "drill", label: "Practise the new numbers", icon: Swords, run: () => goTo("drill") },
+    { id: "casebook", label: "Open casebook", icon: BookMarked, run: () => goTo("casebook") },
+    { id: "history", label: "Show history", icon: History, run: () => setHistoryOpen(true) },
+    { id: "evals", label: "Accuracy benchmark", icon: FlaskConical, run: () => setEvalModalOpen(true) },
+    {
+      id: "theme",
+      label: theme === "light" ? "Use dark theme" : "Use light theme",
+      icon: theme === "light" ? Moon : Sun,
+      run: () => setTheme(theme === "light" ? "dark" : "light"),
+    },
+  ];
+
+  const isIdle = activeEntry === null && !isLoading && error === null;
+  const isDown =
+    (healthStatus === "offline" || (healthStatus === "checking" && healthError !== null)) &&
+    !viewOfflineHistory;
+  const nav = { view, savedCount: casebook.length };
 
   return (
-    <div className="app-shell">
-      <OpeningSplash backendReady={healthStatus !== "checking"} />
-      <TopBar
+    <div className="app">
+      <Header
+        nav={nav}
+        corpus={{ health, corpusStats, healthStatus, onRefresh: () => void checkHealth() }}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
-        health={health}
-        corpusStats={corpusStats}
-        healthStatus={healthStatus}
-        onRefreshHealth={() => void checkHealth()}
-        onOpenCrosswalk={() => setCrosswalkModalOpen(true)}
-        onOpenEvals={() => setEvalModalOpen(true)}
-        apiBaseLabel={getApiBaseLabel()}
+        onToggleTheme={() => setTheme(theme === "light" ? "dark" : "light")}
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenHistory={() => setHistoryOpen(true)}
       />
 
-      {(healthStatus === "offline" || (healthStatus === "checking" && healthError !== null)) &&
-      !viewOfflineHistory ? (
+      {view === "ask" && isDown && (
         <ServiceDownScreen
           error={healthError}
           isChecking={healthStatus === "checking"}
           cachedHistoryCount={history.length}
           onRetry={() => void checkHealth()}
-          onViewCachedHistory={() => setViewOfflineHistory(true)}
+          onViewCachedHistory={() => {
+            setViewOfflineHistory(true);
+            setHistoryOpen(true);
+          }}
         />
-      ) : (
-        <main className="workspace-grid">
-        <HistorySidebar
-          entries={history}
-          activeEntryId={activeEntry?.id ?? null}
-          onSelectEntry={handleSelectHistory}
-          onClearHistory={handleClearHistory}
-        />
-
-        <div className="center-column">
-          <div className="editorial-intro">
-            <h2 className="editorial-heading">Indian Statutory &amp; Precedent Research</h2>
-            <p className="editorial-lead">
-              Every legal claim is anchored to deterministic chunk identifiers across BNS, BNSS,
-              BSA, and Supreme Court judgments—with strict entailment checks and abstention when
-              evidence is absent.
-            </p>
-          </div>
-
-          <QueryWorkbench
-            question={question}
-            userId={userId}
-            includeRepealed={includeRepealed}
-            asOfYear={asOfYear}
-            responseMode={responseMode}
-            isLoading={isLoading}
-            hasActiveResult={activeEntry !== null || isLoading || error !== null}
-            textareaRef={textareaRef}
-            onQuestionChange={setQuestion}
-            onUserIdChange={setUserId}
-            onIncludeRepealedChange={setIncludeRepealed}
-            onAsOfYearChange={setAsOfYear}
-            onResponseModeChange={setResponseMode}
-            onSubmit={handleSubmit}
-            onSelectSample={handleSelectSample}
-          />
-
-          {isLoading && <LoadingPipeline onCancel={handleCancel} />}
-
-          {error !== null && !isLoading && (
-            <ErrorBanner
-              error={error}
-              onRetry={handleRetry}
-              onDismiss={() => setError(null)}
-            />
-          )}
-
-          {activeEntry !== null && !isLoading && (
-            <AnswerPanel
-              question={activeEntry.question}
-              response={activeEntry.response}
-              latencyMs={activeEntry.latencyMs}
-              selectedChunkId={selectedChunkId}
-              chunkCache={chunkCache}
-              onSelectChunk={handleSelectChunk}
-              onSubmitFollowUp={(followUpQuestion) => {
-                setQuestion(followUpQuestion);
-                void executeQuery(followUpQuestion, userId, includeRepealed);
-              }}
-              onNewQuery={() => {
-                setQuestion("");
-                textareaRef.current?.focus();
-                textareaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-              }}
-              onRetryFresh={() => {
-                void executeQuery(
-                  activeEntry.question,
-                  activeEntry.userId,
-                  includeRepealed,
-                  asOfYear,
-                  responseMode,
-                  true,
-                );
-              }}
-            />
-          )}
-
-          {activeEntry === null && !isLoading && error === null && (
-            <section className="empty-workbench" aria-label="Getting started">
-              <div className="empty-icon-ring" aria-hidden="true">
-                <BookText size={19} />
-              </div>
-              <h3 className="empty-title">Ready for citation-grounded research</h3>
-              <p className="empty-copy">
-                Select one of the sample evaluations above or enter a question in the workbench to
-                run hybrid retrieval, statutory crosswalk lookup, and strict entailment
-                verification.
-              </p>
-            </section>
-          )}
-        </div>
-
-        <ChunkInspector
-          response={activeEntry?.response ?? null}
-          selectedChunkId={selectedChunkId}
-          focusNonce={focusNonce}
-          expandedIds={expandedIds}
-          chunkCache={chunkCache}
-          loadingChunkIds={loadingChunkIds}
-          chunkErrors={chunkErrors}
-          onToggleExpand={handleToggleExpand}
-          onSelectChunk={handleSelectChunk}
-        />
-      </main>
       )}
 
-      <CrosswalkModal
-        isOpen={crosswalkModalOpen}
-        onClose={() => setCrosswalkModalOpen(false)}
-        onSelectMapping={(sampleQuestion) => {
-          setQuestion(sampleQuestion);
-          setIncludeRepealed(true);
-          void executeQuery(sampleQuestion, userId, true, asOfYear, responseMode);
-        }}
-      />
+      {view === "ask" && !isDown && (
+        <main>
+          <section className={`hero ${isIdle ? "" : "hero--compact"}`}>
+            {isIdle && <Guilloche className="hero-rosette" />}
+            <div className="hero-inner">
+              <div className="hero-ask">
+                {isIdle && (
+                  <>
+                    <h1>
+                      <span>Ask Indian criminal law.</span> <span>Read the actual section.</span>
+                    </h1>
+                    <p>
+                      You get the law itself, word for word. Ask for an explanation and it is checked
+                      against the sections it cites, and held back if they don’t support it.
+                    </p>
+                  </>
+                )}
+                <Composer
+                  question={question}
+                  userId={userId}
+                  includeRepealed={includeRepealed}
+                  asOfYear={asOfYear}
+                  responseMode={responseMode}
+                  isLoading={isLoading}
+                  textareaRef={textareaRef}
+                  onQuestionChange={setQuestion}
+                  onUserIdChange={setUserId}
+                  onIncludeRepealedChange={setIncludeRepealed}
+                  onAsOfYearChange={handleYearChange}
+                  onResponseModeChange={setResponseMode}
+                  onSubmit={handleSubmit}
+                />
+                {isIdle && (
+                  <div className="samples">
+                    {SAMPLE_PROMPTS.map((sample) => (
+                      <button key={sample.id} type="button" onClick={() => ask(sample.question)}>
+                        <b>{sample.label}</b>
+                        <span>{sample.question}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {isIdle && <Ticket mappings={MAPPINGS} onCompare={openMapping} />}
+            </div>
+          </section>
+
+          {!isIdle && (
+            <div className={`results ${activeEntry !== null && !isLoading ? "results--split" : ""}`}>
+              <div className="results-main">
+                {pendingQuestion !== null && (
+                  <LoadingPipeline
+                    question={pendingQuestion}
+                    searchOnly={responseMode === "law"}
+                    onCancel={() => {
+                      activeAbortRef.current?.abort();
+                      activeAbortRef.current = null;
+                      setPendingQuestion(null);
+                    }}
+                  />
+                )}
+                {error !== null && !isLoading && (
+                  <ErrorBanner
+                    error={error}
+                    onRetry={() => {
+                      const last = lastSubmittedRef.current;
+                      if (last !== null) {
+                        void executeQuery(last.question, { ...last.settings, bypassCache: true });
+                      }
+                    }}
+                    onDismiss={() => setError(null)}
+                  />
+                )}
+                {activeEntry !== null && !isLoading && (
+                  <AnswerPanel
+                    entry={activeEntry}
+                    selectedChunkId={selectedChunkId}
+                    chunkCache={chunkCache}
+                    onSelectChunk={selectChunk}
+                    onRetryFresh={() =>
+                      void executeQuery(activeEntry.question, {
+                        ...settingsOf(activeEntry),
+                        bypassCache: true,
+                      })
+                    }
+                    onRerunAs={(mode) => {
+                      const settings = { ...settingsOf(activeEntry), mode };
+                      applySettings(settings);
+                      void executeQuery(activeEntry.question, settings);
+                    }}
+                    onNewQuestion={startOver}
+                  />
+                )}
+              </div>
+              {activeEntry !== null && !isLoading && (
+                <SourceList
+                  response={activeEntry.response}
+                  selectedChunkId={isNarrow ? null : selectedChunkId}
+                  chunkCache={chunkCache}
+                  renderSource={renderSource}
+                />
+              )}
+            </div>
+          )}
+        </main>
+      )}
+
+      {view === "convert" && (
+        <ConvertView
+          mappings={MAPPINGS}
+          selectedKey={mappingKey}
+          onSelect={setMappingKey}
+          loadSection={loadSection}
+          onResearch={(mapping) => {
+            const settings: QuerySettings = {
+              mode: "law",
+              year: CURRENT_YEAR,
+              includeRepealed: true,
+            };
+            applySettings(settings);
+            void executeQuery(transitionQuestion(mapping), settings);
+          }}
+        />
+      )}
+
+      {view === "study" && (
+        <Suspense fallback={<main className="page" aria-busy="true" />}>
+          <StudyView tab={studyTab} loadChunk={loadChunk} loadSection={loadSection} />
+        </Suspense>
+      )}
+
+      {view === "drill" && <DrillView mappings={MAPPINGS} onCompare={openMapping} />}
+
+      {view === "casebook" && (
+        <CasebookView
+          items={casebook}
+          onNoteChange={(chunkId, note) =>
+            setCasebook((prev) =>
+              prev.map((item) => (item.chunkId === chunkId ? { ...item, note } : item)),
+            )
+          }
+          onRemove={(chunkId) =>
+            setCasebook((prev) => prev.filter((item) => item.chunkId !== chunkId))
+          }
+          onAskAbout={(item) => {
+            setQuestion(`Explain ${item.citation}`);
+            focusComposer();
+          }}
+        />
+      )}
+
+      <Footer onOpenEvals={() => setEvalModalOpen(true)} />
+      <ViewNav {...nav} className="tab-bar" />
+
+      <Sheet
+        open={isNarrow && view === "ask" && selectedChunkId !== null}
+        title="Source"
+        variant="drawer"
+        onClose={() => setSelectedChunkId(null)}
+      >
+        {selectedChunkId !== null && renderSource(selectedChunkId, false, true)}
+      </Sheet>
+
+      <Sheet open={historyOpen} title="History" variant="drawer" onClose={() => setHistoryOpen(false)}>
+        <HistoryList
+          entries={history}
+          activeEntryId={activeEntry?.id ?? null}
+          onSelectEntry={openEntry}
+          onClearHistory={() => setHistory([])}
+        />
+      </Sheet>
+
+      <Sheet open={paletteOpen} title="Search" variant="palette" onClose={() => setPaletteOpen(false)}>
+        <CommandPalette
+          actions={paletteActions}
+          mappings={MAPPINGS}
+          history={history}
+          casebook={casebook}
+          onAsk={ask}
+          onOpenMapping={openMapping}
+          onOpenEntry={openEntry}
+          onOpenCasebook={() => goTo("casebook")}
+          onClose={() => setPaletteOpen(false)}
+        />
+      </Sheet>
 
       <EvalModal isOpen={evalModalOpen} onClose={() => setEvalModalOpen(false)} />
-
-      <Footer />
     </div>
   );
 }
+
 export default App;

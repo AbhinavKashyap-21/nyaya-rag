@@ -1,0 +1,6618 @@
+[
+ {
+  "eval_id": "ACC_001",
+  "category": "single_statute",
+  "query": "What kinds of sentence can a criminal court impose, and is community service one of them?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_4*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_002",
+  "category": "single_statute",
+  "query": "Can a convict be kept in solitary confinement as part of the sentence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_11*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_003",
+  "category": "single_statute",
+  "query": "A policeman honestly misunderstands the facts and arrests the wrong man. Is he guilty of an offence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_14*|BNS_2023_SEC_17*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_004",
+  "category": "single_statute",
+  "query": "A hunter's axe head flies off while he is carefully chopping wood and kills a bystander. Is it a crime?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_18*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_005",
+  "category": "single_statute",
+  "query": "A ship captain steers into a small boat to avoid ramming a crowded one. Does necessity protect him?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_19*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_006",
+  "category": "single_statute",
+  "query": "My six year old took a toy from a shop. Can he be prosecuted?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_20*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_007",
+  "category": "single_statute",
+  "query": "Can a ten year old who understands what he is doing be convicted?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_21*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_008",
+  "category": "single_statute",
+  "query": "What is the insanity defence under the new penal code?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_22*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_009",
+  "category": "single_statute",
+  "query": "Someone spiked my drink and I hit a man without knowing what I was doing. Do I have a defence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_23*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_010",
+  "category": "single_statute",
+  "query": "If I got drunk on my own, will the court assume I had the same knowledge as a sober person?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_24*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_011",
+  "category": "single_statute",
+  "query": "Is consent valid if it was given out of fear or under a misconception of fact?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_28*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_012",
+  "category": "single_statute",
+  "query": "A gang threatened to kill me on the spot unless I opened the safe for them. Is duress a defence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_32*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_013",
+  "category": "single_statute",
+  "query": "Is it an offence to cause harm so trivial that no sensible person would complain?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_33*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_014",
+  "category": "single_statute",
+  "query": "Is an act done in self defence an offence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_34*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_015",
+  "category": "single_statute",
+  "query": "Can I use force to protect a stranger's body or my own belongings?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_35*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_016",
+  "category": "single_statute",
+  "query": "When does the law take away the right of self defence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_37*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_017",
+  "category": "single_statute",
+  "query": "In which situations can I kill an attacker in self defence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_38*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_018",
+  "category": "single_statute",
+  "query": "Can I cause the death of a burglar while protecting my house at night?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_41*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_019",
+  "category": "single_statute",
+  "query": "When does the right to defend my body begin and how long does it last?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_40*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_020",
+  "category": "single_statute",
+  "query": "What does it mean to instigate or aid someone to commit an offence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_45*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_021",
+  "category": "single_statute",
+  "query": "Who is an abettor?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_46*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_022",
+  "category": "single_statute",
+  "query": "What is the punishment for abetment when the offence is actually carried out and no separate punishment is given?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_49*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_023",
+  "category": "single_statute",
+  "query": "What happens if the instigator is standing at the scene when the crime is done?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_54*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_024",
+  "category": "single_statute",
+  "query": "Penalty for instigating the general public or more than ten people to commit an offence",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_57*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_025",
+  "category": "single_statute",
+  "query": "Hiding a plan to commit an offence punishable with death",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_58*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_026",
+  "category": "single_statute",
+  "query": "Two friends agree to rob a bank but never do it. Have they committed an offence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_61*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_027",
+  "category": "single_statute",
+  "query": "How is a failed attempt punished when the code has no specific provision for it?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_62*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_028",
+  "category": "single_statute",
+  "query": "When does sexual intercourse amount to rape?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_63*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_029",
+  "category": "single_statute",
+  "query": "Minimum sentence for rape by a police officer or public servant in custody",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_64*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_030",
+  "category": "single_statute",
+  "query": "Punishment for raping a girl under sixteen",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_65*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_031",
+  "category": "single_statute",
+  "query": "What if the rape victim dies or is left in a persistent vegetative state?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_66*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_032",
+  "category": "single_statute",
+  "query": "Husband has intercourse with his separated wife without her consent",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_67*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_033",
+  "category": "single_statute",
+  "query": "He promised to marry her with no intention of doing so and had sex with her. What offence is it?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_69*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_034",
+  "category": "single_statute",
+  "query": "Punishment when several men acting together rape a woman",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_70*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_035",
+  "category": "single_statute",
+  "query": "Can a newspaper print the name of a rape victim?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_72*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_036",
+  "category": "single_statute",
+  "query": "Penalty for using force on a woman intending to outrage her modesty",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_74*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_037",
+  "category": "single_statute",
+  "query": "My boss keeps demanding sexual favours and showing me pornography. What offence is it?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_75*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_038",
+  "category": "single_statute",
+  "query": "Punishment for forcibly stripping a woman",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_76*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_039",
+  "category": "single_statute",
+  "query": "He secretly filmed a woman changing clothes and shared the clip",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_77*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_040",
+  "category": "single_statute",
+  "query": "He follows her everywhere and keeps monitoring her messages after she said no",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_78*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_041",
+  "category": "single_statute",
+  "query": "Making lewd gestures and comments at a woman on the street",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_79*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_042",
+  "category": "single_statute",
+  "query": "A bride dies of burns within seven years of marriage after dowry harassment",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_80*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_043",
+  "category": "single_statute",
+  "query": "Is it a crime to marry again while my first wife is alive?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_82*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_044",
+  "category": "single_statute",
+  "query": "Punishment for a husband or in-laws who treat a wife with cruelty",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_85*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_045",
+  "category": "single_statute",
+  "query": "What counts as cruelty to a married woman?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_86*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_046",
+  "category": "single_statute",
+  "query": "Abducting a woman to force her into marriage",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_87*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_047",
+  "category": "single_statute",
+  "query": "Causing an abortion against the woman's will",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_89*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_048",
+  "category": "single_statute",
+  "query": "Parents leave their newborn on the roadside intending to abandon it",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_93*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_049",
+  "category": "single_statute",
+  "query": "Secretly burying a baby's body to hide the birth",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_94*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_050",
+  "category": "single_statute",
+  "query": "An adult uses a child to steal phones",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_95*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_051",
+  "category": "single_statute",
+  "query": "Penalty for selling a child for prostitution",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_98*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_052",
+  "category": "single_statute",
+  "query": "When does causing death amount to culpable homicide?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_100*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_053",
+  "category": "single_statute",
+  "query": "What turns culpable homicide into murder, and what are the exceptions such as grave and sudden provocation?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_101*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_054",
+  "category": "single_statute",
+  "query": "What is the sentence for lynching by a mob of five or more on grounds of caste or religion?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_103*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_055",
+  "category": "single_statute",
+  "query": "What if a prisoner already serving a life term commits murder?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_104*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_056",
+  "category": "single_statute",
+  "query": "Sentence for culpable homicide that does not amount to murder",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_105*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_057",
+  "category": "single_statute",
+  "query": "A doctor's negligence during surgery kills the patient. What is the punishment?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_106*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_058",
+  "category": "single_statute",
+  "query": "Hit and run driver flees without telling the police or a magistrate",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_106*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_059",
+  "category": "single_statute",
+  "query": "Helping a child or mentally ill person to kill himself",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_107*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_060",
+  "category": "single_statute",
+  "query": "She was driven to kill herself by constant taunts. What offence did they commit?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_108*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_061",
+  "category": "single_statute",
+  "query": "He fired a gun at me but missed. What can he be charged with?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_109*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_062",
+  "category": "single_statute",
+  "query": "Punishment for running a crime syndicate engaged in contract killing and extortion",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_111*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_063",
+  "category": "single_statute",
+  "query": "Gangs that do pickpocketing, ticket touting and selling exam papers",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_112*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_064",
+  "category": "single_statute",
+  "query": "What is a terrorist act under the Bharatiya Nyaya Sanhita?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_113*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_065",
+  "category": "single_statute",
+  "query": "What is the legal meaning of hurt?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_114*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_066",
+  "category": "single_statute",
+  "query": "I slapped someone and caused pain. What is the punishment?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_115*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_067",
+  "category": "single_statute",
+  "query": "Is breaking a tooth or bone treated as a serious injury in law?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_116*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_068",
+  "category": "single_statute",
+  "query": "Injuring someone with a knife or acid-like corrosive substance",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_118*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_069",
+  "category": "single_statute",
+  "query": "Police beat a suspect to extract a confession",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_120*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_070",
+  "category": "single_statute",
+  "query": "Drugging someone's tea in order to rob them",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_123*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_071",
+  "category": "single_statute",
+  "query": "What is the punishment for an acid attack?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_124*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_072",
+  "category": "single_statute",
+  "query": "Doing something so rash that it endangers other people's lives",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_125*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_073",
+  "category": "single_statute",
+  "query": "Blocking someone from walking on a path he has a right to use",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_126*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_074",
+  "category": "single_statute",
+  "query": "He locked me in a room for ten days. What offence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_127*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_075",
+  "category": "single_statute",
+  "query": "Raising a fist at someone so that he fears being hit",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_130*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_076",
+  "category": "single_statute",
+  "query": "Using force on a government officer to stop him doing his job",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_132*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_077",
+  "category": "single_statute",
+  "query": "Taking a minor away from her parents without their consent",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_137*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_078",
+  "category": "single_statute",
+  "query": "Forcing a person by deceit to go from one place to another",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_138*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_079",
+  "category": "single_statute",
+  "query": "Maiming a child to make him beg",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_139*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_080",
+  "category": "single_statute",
+  "query": "Kidnapping a businessman and demanding money for his release",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_140*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_081",
+  "category": "single_statute",
+  "query": "Recruiting and transporting people for exploitation by coercion or fraud",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_143*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_082",
+  "category": "single_statute",
+  "query": "Forcing someone to work against his will",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_146*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_083",
+  "category": "single_statute",
+  "query": "Waging war against the Government of India",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_147*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_084",
+  "category": "single_statute",
+  "query": "Which provision deals with secession, separatist activities and acts endangering India's sovereignty?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_152*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_085",
+  "category": "single_statute",
+  "query": "Giving money to voters to get their votes",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_170*|BNS_2023_SEC_173*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_086",
+  "category": "single_statute",
+  "query": "Voting in someone else's name",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_172*|BNS_2023_SEC_174*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_087",
+  "category": "single_statute",
+  "query": "Printing fake currency notes",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_178*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_088",
+  "category": "single_statute",
+  "query": "Knowingly passing off a fake five hundred rupee note in a shop",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_179*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_089",
+  "category": "single_statute",
+  "query": "How many people make an unlawful assembly?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_189*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_090",
+  "category": "single_statute",
+  "query": "If one member of the group kills someone, are all the others liable?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_190*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_091",
+  "category": "single_statute",
+  "query": "What is rioting and how is it punished when armed with a deadly weapon?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_191*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_092",
+  "category": "single_statute",
+  "query": "Two people brawling in a public place and disturbing the peace",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_194*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_093",
+  "category": "single_statute",
+  "query": "Speech that spreads hatred between religious communities",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_196*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_094",
+  "category": "single_statute",
+  "query": "A police officer refuses to register an FIR in a rape case. Is that an offence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_199*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_095",
+  "category": "single_statute",
+  "query": "Private hospital refuses free treatment to an acid attack victim",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_200*|BNSS_2023_SEC_397*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_096",
+  "category": "single_statute",
+  "query": "Pretending to be a police officer",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_204*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_097",
+  "category": "single_statute",
+  "query": "Failing to appear after being declared a proclaimed offender",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_209*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_098",
+  "category": "single_statute",
+  "query": "Giving false information to the police so that they harass an innocent person",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_217*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_099",
+  "category": "single_statute",
+  "query": "Obstructing a public servant on duty",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_221*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_100",
+  "category": "single_statute",
+  "query": "Violating a prohibitory order issued by a public servant",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_223*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_101",
+  "category": "single_statute",
+  "query": "Threatening suicide to stop an officer from doing his duty",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_226*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_102",
+  "category": "single_statute",
+  "query": "What amounts to giving false evidence?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_227*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_103",
+  "category": "single_statute",
+  "query": "Planting fake evidence to be used in court",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_228*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_104",
+  "category": "single_statute",
+  "query": "What is the punishment for perjury?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_229*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_105",
+  "category": "single_statute",
+  "query": "He threw the murder weapon into the river to protect the killer",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_238*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_106",
+  "category": "single_statute",
+  "query": "Filing a false criminal case to injure someone",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_248*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_107",
+  "category": "single_statute",
+  "query": "Sheltering a person I know has committed a crime",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_249*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_108",
+  "category": "single_statute",
+  "query": "Escaping from lawful custody or resisting one's own arrest",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_262*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_109",
+  "category": "single_statute",
+  "query": "Accused out on bail does not turn up in court",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_269*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_110",
+  "category": "single_statute",
+  "query": "What is a public nuisance?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_270*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_111",
+  "category": "single_statute",
+  "query": "Breaking isolation and carelessly spreading a dangerous infection",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_271*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_112",
+  "category": "single_statute",
+  "query": "Mixing chalk powder into milk for sale",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_274*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_113",
+  "category": "single_statute",
+  "query": "Making medicines less effective by adulteration",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_276*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_114",
+  "category": "single_statute",
+  "query": "Polluting a public well",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_279*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_115",
+  "category": "single_statute",
+  "query": "Driving recklessly on a public road",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_281*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_116",
+  "category": "single_statute",
+  "query": "Leaving construction material that blocks a public road",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_285*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_117",
+  "category": "single_statute",
+  "query": "Factory owner fails to guard dangerous machinery",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_289*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_118",
+  "category": "single_statute",
+  "query": "My neighbour's dog is dangerous and he takes no care of it",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_291*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_119",
+  "category": "single_statute",
+  "query": "Selling obscene books or online material",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_294*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_120",
+  "category": "single_statute",
+  "query": "Singing obscene songs in public to annoy others",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_296*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_121",
+  "category": "single_statute",
+  "query": "Damaging an idol to insult a religion",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_298*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_122",
+  "category": "single_statute",
+  "query": "Deliberately insulting religious beliefs with malicious intent",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_299*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_123",
+  "category": "single_statute",
+  "query": "He took my bicycle from the porch without asking and kept it",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_303*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_124",
+  "category": "single_statute",
+  "query": "A biker grabbed my gold chain and sped away",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_304*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_125",
+  "category": "single_statute",
+  "query": "Stealing from inside a house or from a train",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_305*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_126",
+  "category": "single_statute",
+  "query": "A shop employee steals goods from his employer",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_306*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_127",
+  "category": "single_statute",
+  "query": "Threatening to publish private photos unless paid",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_308*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_128",
+  "category": "single_statute",
+  "query": "When does theft or extortion become robbery?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_309*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_129",
+  "category": "single_statute",
+  "query": "Five men together rob a house at gunpoint",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_310*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_130",
+  "category": "single_statute",
+  "query": "I found a wallet, knew whose it was and spent the money",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_314*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_131",
+  "category": "single_statute",
+  "query": "An agent entrusted with money uses it for himself",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_316*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_132",
+  "category": "single_statute",
+  "query": "How is a banker or public servant who misappropriates entrusted property punished?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_316*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_133",
+  "category": "single_statute",
+  "query": "Buying a phone I know was stolen",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_317*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_134",
+  "category": "single_statute",
+  "query": "Taking money for a job that never existed",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_318*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_135",
+  "category": "single_statute",
+  "query": "Pretending to be somebody else to cheat a person",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_319*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_136",
+  "category": "single_statute",
+  "query": "Deliberately scratching my neighbour's car",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_324*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_137",
+  "category": "single_statute",
+  "query": "Poisoning a stray dog",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_325*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_138",
+  "category": "single_statute",
+  "query": "Setting fire to a house",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_326*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_139",
+  "category": "single_statute",
+  "query": "Entering another's land to intimidate him",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_329*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_140",
+  "category": "single_statute",
+  "query": "Breaking into a home at night",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_331*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_141",
+  "category": "single_statute",
+  "query": "Signing a cheque in another person's name",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_335*|BNS_2023_SEC_336*|BNS_2023_SEC_338*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_142",
+  "category": "single_statute",
+  "query": "Submitting a fake degree certificate as genuine",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_340*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_143",
+  "category": "single_statute",
+  "query": "An accountant alters the books to defraud the company",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_344*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_144",
+  "category": "single_statute",
+  "query": "Threatening to kill someone to frighten him",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_351*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_145",
+  "category": "single_statute",
+  "query": "Sending an anonymous threat",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_351*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_146",
+  "category": "single_statute",
+  "query": "Abusing a person to provoke him into a fight",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_352*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_147",
+  "category": "single_statute",
+  "query": "Circulating rumours that cause public alarm",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_353*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_148",
+  "category": "single_statute",
+  "query": "Being drunk and misbehaving in a public place",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_355*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_149",
+  "category": "single_statute",
+  "query": "Posting lies online that ruin a person's reputation",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_356*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_150",
+  "category": "single_statute",
+  "query": "Is a true statement made for the public good defamatory?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_356*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_151",
+  "category": "single_statute",
+  "query": "A hired carer abandons a helpless patient",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_357*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_152",
+  "category": "single_statute",
+  "query": "Which body supervises public prosecutors in a State?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_20*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_153",
+  "category": "single_statute",
+  "query": "How much imprisonment and fine can a first class magistrate impose?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_23*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_154",
+  "category": "single_statute",
+  "query": "What sentences can a Sessions Judge pass and which need High Court confirmation?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_22*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_155",
+  "category": "single_statute",
+  "query": "When must police issue a notice of appearance instead of arresting?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_35*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_156",
+  "category": "single_statute",
+  "query": "What must a police officer do while making an arrest, such as wearing a name badge and preparing a memo?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_36*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_157",
+  "category": "single_statute",
+  "query": "Where must the names of arrested persons be displayed in each district?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_37*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_158",
+  "category": "single_statute",
+  "query": "Can I meet my lawyer while the police question me?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_38*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_159",
+  "category": "single_statute",
+  "query": "Can an ordinary citizen arrest a thief?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_40*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_160",
+  "category": "single_statute",
+  "query": "Can the police handcuff an accused, and can a woman be arrested at night?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_43*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_161",
+  "category": "single_statute",
+  "query": "Does an arrested person have to be told why he was arrested and that he can get bail?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_47*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_162",
+  "category": "single_statute",
+  "query": "Do the police have to tell my family that I have been arrested?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_48*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_163",
+  "category": "single_statute",
+  "query": "Who may search an arrested woman?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_49*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_164",
+  "category": "single_statute",
+  "query": "Must an arrested person be medically examined?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_53*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_165",
+  "category": "single_statute",
+  "query": "Medical examination of a man accused of rape",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_52*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_166",
+  "category": "single_statute",
+  "query": "How soon must an arrested person be produced before a magistrate?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_57*|BNSS_2023_SEC_58*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_167",
+  "category": "single_statute",
+  "query": "Can the police hold me for more than a day without a magistrate's order?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_58*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_168",
+  "category": "single_statute",
+  "query": "Can a summons be sent electronically?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_63*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_169",
+  "category": "single_statute",
+  "query": "What if the person to be summoned is not at home?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_66*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_170",
+  "category": "single_statute",
+  "query": "What form must an arrest warrant take and how long does it stay in force?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_72*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_171",
+  "category": "single_statute",
+  "query": "When can a court declare someone a proclaimed offender?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_84*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_172",
+  "category": "single_statute",
+  "query": "Attaching the property of an absconding accused",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_85*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_173",
+  "category": "single_statute",
+  "query": "Court or police order to produce a document or phone",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_94*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_174",
+  "category": "single_statute",
+  "query": "When will a court issue a search warrant?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_96*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_175",
+  "category": "single_statute",
+  "query": "Is video recording compulsory when police search a house and seize things?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_105*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_176",
+  "category": "single_statute",
+  "query": "How can property bought with the proceeds of crime be attached?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_107*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_177",
+  "category": "single_statute",
+  "query": "Bond to keep the peace after conviction",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_125*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_178",
+  "category": "single_statute",
+  "query": "Can a wife who cannot maintain herself claim monthly maintenance?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_144*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_179",
+  "category": "single_statute",
+  "query": "Can elderly parents claim maintenance from their son?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_144*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_180",
+  "category": "single_statute",
+  "query": "Who can order a crowd to disperse?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_148*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_181",
+  "category": "single_statute",
+  "query": "Magistrate's order to remove an obstruction from a public way",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_152*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_182",
+  "category": "single_statute",
+  "query": "Prohibitory orders to prevent danger or riots in an urgent situation",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_163*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_183",
+  "category": "single_statute",
+  "query": "Land dispute likely to cause a breach of the peace",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_164*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_184",
+  "category": "single_statute",
+  "query": "Preventive arrest without a warrant",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_170*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_185",
+  "category": "single_statute",
+  "query": "Can I file an FIR at any police station regardless of where the crime happened?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_173*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_186",
+  "category": "single_statute",
+  "query": "What can I do if the station refuses to register my complaint?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_173*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_187",
+  "category": "single_statute",
+  "query": "What happens when I report a minor non-cognizable offence?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_174*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_188",
+  "category": "single_statute",
+  "query": "Can a magistrate order the police to investigate?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_175*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_189",
+  "category": "single_statute",
+  "query": "When must a forensic team visit the crime scene?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_176*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_190",
+  "category": "single_statute",
+  "query": "Can the police call a woman or a person over sixty to the station as a witness?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_179*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_191",
+  "category": "single_statute",
+  "query": "Do I have to answer questions put by the investigating officer?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_180*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_192",
+  "category": "single_statute",
+  "query": "Can a statement made to police during investigation be used at trial?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_181*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_193",
+  "category": "single_statute",
+  "query": "How does a magistrate record a confession?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_183*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_194",
+  "category": "single_statute",
+  "query": "Medical examination of a woman who has been raped",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_184*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_195",
+  "category": "single_statute",
+  "query": "Police search without a warrant during investigation",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_185*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_196",
+  "category": "single_statute",
+  "query": "What is default bail if the charge sheet is not filed in 60 or 90 days?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_187*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_197",
+  "category": "single_statute",
+  "query": "Must the investigating officer keep a case diary?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_192*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_198",
+  "category": "single_statute",
+  "query": "What must the final police report or charge sheet contain?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_193*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_199",
+  "category": "single_statute",
+  "query": "Police inquiry into an unnatural death",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_194*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_200",
+  "category": "single_statute",
+  "query": "Which court ordinarily has jurisdiction to try an offence?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_197*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_201",
+  "category": "single_statute",
+  "query": "Where can an online fraud be tried?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_202*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_202",
+  "category": "single_statute",
+  "query": "How does a magistrate take cognizance of an offence?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_210*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_203",
+  "category": "single_statute",
+  "query": "Is government sanction needed before prosecuting a public servant?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_218*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_204",
+  "category": "single_statute",
+  "query": "Steps after a private complaint is filed before a magistrate",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_223*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_205",
+  "category": "single_statute",
+  "query": "When may a magistrate dismiss a complaint?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_226*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_206",
+  "category": "single_statute",
+  "query": "Is the accused entitled to a free copy of the police report?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_230*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_207",
+  "category": "single_statute",
+  "query": "What must a charge state?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_234*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_208",
+  "category": "single_statute",
+  "query": "Can the court change the charge during trial?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_239*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_209",
+  "category": "single_statute",
+  "query": "When will a sessions court discharge the accused?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_250*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_210",
+  "category": "single_statute",
+  "query": "What happens if the complainant does not turn up on the hearing date?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_279*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_211",
+  "category": "single_statute",
+  "query": "Which offences can be tried in a summary way?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_283*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_212",
+  "category": "single_statute",
+  "query": "How does an accused apply for plea bargaining?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_290*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_213",
+  "category": "single_statute",
+  "query": "Can a person be tried twice for the same offence?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_337*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_214",
+  "category": "single_statute",
+  "query": "Is a poor accused entitled to a free lawyer?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_341*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_215",
+  "category": "single_statute",
+  "query": "Pardon for an accomplice who tells the whole truth",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_343*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_216",
+  "category": "single_statute",
+  "query": "Can the court call a witness on its own at any stage?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_348*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_217",
+  "category": "single_statute",
+  "query": "Can a magistrate order me to give my voice sample or handwriting?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_349*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_218",
+  "category": "single_statute",
+  "query": "Court questioning the accused about the evidence against him",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_351*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_219",
+  "category": "single_statute",
+  "query": "Can a trial go on if the accused has run away?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_356*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_220",
+  "category": "single_statute",
+  "query": "Can the court add a new accused who was not charge-sheeted?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_358*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_221",
+  "category": "single_statute",
+  "query": "Which offences can be settled between the parties?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_359*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_222",
+  "category": "single_statute",
+  "query": "Can the prosecutor withdraw the case?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_360*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_223",
+  "category": "single_statute",
+  "query": "Can the court order the convict to compensate the victim?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_395*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_224",
+  "category": "single_statute",
+  "query": "State scheme to compensate victims of crime",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_396*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_225",
+  "category": "single_statute",
+  "query": "Must hospitals treat rape and acid attack victims free of cost?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_397*|BNS_2023_SEC_200*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_226",
+  "category": "single_statute",
+  "query": "Protection of witnesses",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_398*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_227",
+  "category": "single_statute",
+  "query": "Releasing a first-time offender on probation",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_401*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_228",
+  "category": "single_statute",
+  "query": "Who confirms a death sentence?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_407*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_229",
+  "category": "single_statute",
+  "query": "To which court does an appeal from a conviction lie?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_415*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_230",
+  "category": "single_statute",
+  "query": "Can an acquittal be appealed?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_419*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_231",
+  "category": "single_statute",
+  "query": "Can a sentence be suspended while the appeal is pending?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_430*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_232",
+  "category": "single_statute",
+  "query": "Revision by the High Court",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_442*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_233",
+  "category": "single_statute",
+  "query": "What happens when a woman sentenced to death is pregnant?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_456*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_234",
+  "category": "single_statute",
+  "query": "Time limit for a mercy petition to the Governor or President",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_472*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_235",
+  "category": "single_statute",
+  "query": "Can the government reduce or remit a sentence?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_473*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_236",
+  "category": "single_statute",
+  "query": "Is bail a right in a bailable offence?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_478*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_237",
+  "category": "single_statute",
+  "query": "How long can an undertrial be kept in jail before he must be released?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_479*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_238",
+  "category": "single_statute",
+  "query": "Bail in a serious non-bailable offence before a magistrate",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_480*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_239",
+  "category": "single_statute",
+  "query": "I fear I am about to be arrested. Can I get bail in advance?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_482*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_240",
+  "category": "single_statute",
+  "query": "Can the High Court cancel bail?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_483*|BNSS_2023_SEC_480*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_241",
+  "category": "single_statute",
+  "query": "What happens to the surety's money if the accused absconds?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_491*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_242",
+  "category": "single_statute",
+  "query": "Police seized my property. What must they do next?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_503*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_243",
+  "category": "single_statute",
+  "query": "Is there a time limit for taking cognizance of minor offences?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_514*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_244",
+  "category": "single_statute",
+  "query": "How can I get an FIR quashed?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_528*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_245",
+  "category": "single_statute",
+  "query": "Can trials be held by video conference?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_530*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_246",
+  "category": "single_statute",
+  "query": "What does \"proved\" or \"document\" mean in the law of evidence?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_2*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_247",
+  "category": "single_statute",
+  "query": "Can things said immediately after the crime be proved as part of the same transaction?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_4*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_248",
+  "category": "single_statute",
+  "query": "Is motive relevant?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_6*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_249",
+  "category": "single_statute",
+  "query": "Can one conspirator's messages be used against the others?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_8*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_250",
+  "category": "single_statute",
+  "query": "Is an alibi relevant?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_9*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_251",
+  "category": "single_statute",
+  "query": "What is an admission?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_15*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_252",
+  "category": "single_statute",
+  "query": "Is a confession obtained by threat or promise valid?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_22*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_253",
+  "category": "single_statute",
+  "query": "Can I be convicted on a confession made to a police officer?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_23*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_254",
+  "category": "single_statute",
+  "query": "Is the discovery of a weapon on information from the accused in custody admissible?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_23*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_255",
+  "category": "single_statute",
+  "query": "Can a co-accused's confession be considered against me?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_24*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_256",
+  "category": "single_statute",
+  "query": "Are the last words of a dying person admissible?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_26*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_257",
+  "category": "single_statute",
+  "query": "Are account books by themselves enough to fix liability?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_28*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_258",
+  "category": "single_statute",
+  "query": "Are statements in maps relevant?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_31*|BSA_2023_SEC_30*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_259",
+  "category": "single_statute",
+  "query": "When is an expert's opinion relevant, for example on fingerprints?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_39*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_260",
+  "category": "single_statute",
+  "query": "How can handwriting be identified in court?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_41*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_261",
+  "category": "single_statute",
+  "query": "Can the accused prove his good character?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_47*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_262",
+  "category": "single_statute",
+  "query": "Is a rape victim's past sexual history relevant?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_48*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_263",
+  "category": "single_statute",
+  "query": "Can the prosecution prove the accused has a bad character?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_49*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_264",
+  "category": "single_statute",
+  "query": "Which facts will the court notice without proof?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_52*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_265",
+  "category": "single_statute",
+  "query": "Is hearsay allowed?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_55*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_266",
+  "category": "single_statute",
+  "query": "What is primary evidence?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_57*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_267",
+  "category": "single_statute",
+  "query": "Is a photocopy secondary evidence?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_58*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_268",
+  "category": "single_statute",
+  "query": "When may I give a copy instead of the original document?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_60*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_269",
+  "category": "single_statute",
+  "query": "Is a certificate needed to prove a CCTV recording?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_63*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_270",
+  "category": "single_statute",
+  "query": "Which documents are public documents?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_74*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_271",
+  "category": "single_statute",
+  "query": "Presumption about very old documents",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_92*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_272",
+  "category": "single_statute",
+  "query": "Can I prove an oral agreement that contradicts the written contract?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_94*|BSA_2023_SEC_95*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_273",
+  "category": "single_statute",
+  "query": "Who has to prove the case in a trial?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_104*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_274",
+  "category": "single_statute",
+  "query": "Who must prove that the accused acted in self defence?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_108*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_275",
+  "category": "single_statute",
+  "query": "Burden of proving something only the accused knows",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_109*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_276",
+  "category": "single_statute",
+  "query": "Presumption of death when a person has been missing for seven years",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_111*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_277",
+  "category": "single_statute",
+  "query": "Is a child born during marriage presumed legitimate?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_116*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_278",
+  "category": "single_statute",
+  "query": "When will the court presume a dowry death?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_118*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_279",
+  "category": "single_statute",
+  "query": "Presumption that the woman did not consent",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_120*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_280",
+  "category": "single_statute",
+  "query": "What is estoppel?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_121*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_281",
+  "category": "single_statute",
+  "query": "Can a child be a witness?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_124*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_282",
+  "category": "single_statute",
+  "query": "How does a person who cannot speak give evidence?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_125*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_283",
+  "category": "single_statute",
+  "query": "Can my spouse be made to reveal what I told her during marriage?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_128*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_284",
+  "category": "single_statute",
+  "query": "Can my lawyer disclose what I told him?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_132*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_285",
+  "category": "single_statute",
+  "query": "Is a conviction based on an accomplice's testimony legal?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_138*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_286",
+  "category": "single_statute",
+  "query": "Is one eyewitness enough to convict?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_139*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_287",
+  "category": "single_statute",
+  "query": "What are the stages of examining a witness?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_142*|BSA_2023_SEC_143*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_288",
+  "category": "single_statute",
+  "query": "When may leading questions be asked?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_146*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_289",
+  "category": "single_statute",
+  "query": "What can I do when my own witness turns hostile?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_157*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_290",
+  "category": "single_statute",
+  "query": "How can a witness's credibility be attacked?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_158*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_291",
+  "category": "single_statute",
+  "query": "May a witness look at his notes while testifying?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_162*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_292",
+  "category": "single_statute",
+  "query": "Can the judge ask a witness any question?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_168*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_293",
+  "category": "temporal_transition",
+  "query": "What replaced Section 379 IPC?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_303*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_294",
+  "category": "temporal_transition",
+  "query": "Which BNS section corresponds to Section 392 IPC?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_309*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_295",
+  "category": "temporal_transition",
+  "query": "Section 406 IPC is now which section?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_316*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_296",
+  "category": "temporal_transition",
+  "query": "What is the new number for 506 IPC?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_351*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_297",
+  "category": "temporal_transition",
+  "query": "498A IPC new section",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_85*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_298",
+  "category": "temporal_transition",
+  "query": "304B IPC equivalent in BNS",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_80*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_299",
+  "category": "temporal_transition",
+  "query": "What replaced Section 304A of the Indian Penal Code?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_106*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_300",
+  "category": "temporal_transition",
+  "query": "Which section of the BNS covers common intention, earlier Section 34 IPC?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_3*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_301",
+  "category": "temporal_transition",
+  "query": "Section 307 IPC in the new law",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_109*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_302",
+  "category": "temporal_transition",
+  "query": "354 IPC corresponds to which BNS provision?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_74*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_303",
+  "category": "temporal_transition",
+  "query": "Section 125 CrPC is now",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_144*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_304",
+  "category": "temporal_transition",
+  "query": "What is the BNSS equivalent of Section 167 CrPC?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_187*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_305",
+  "category": "temporal_transition",
+  "query": "Section 482 CrPC new provision",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_528*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_306",
+  "category": "temporal_transition",
+  "query": "Section 438 CrPC in BNSS",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_482*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_307",
+  "category": "temporal_transition",
+  "query": "161 CrPC statement new section",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_180*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_308",
+  "category": "temporal_transition",
+  "query": "164 CrPC equivalent",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_183*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_309",
+  "category": "temporal_transition",
+  "query": "Section 144 CrPC orders are now issued under which provision?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_163*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_310",
+  "category": "temporal_transition",
+  "query": "Section 313 CrPC new number",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_351*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_311",
+  "category": "temporal_transition",
+  "query": "Section 27 of the Evidence Act is now where?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_23*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_312",
+  "category": "temporal_transition",
+  "query": "Section 32 Evidence Act dying declaration new section",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_26*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_313",
+  "category": "temporal_transition",
+  "query": "Section 45 of the Indian Evidence Act in the BSA",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_39*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_314",
+  "category": "temporal_transition",
+  "query": "Section 114 Evidence Act equivalent",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_119*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_315",
+  "category": "judgment",
+  "query": "Is a Section 65B certificate needed if the original phone itself is produced, according to Arjun Panditrao Khotkar?",
+  "expected_chunk_ids": [
+   "2020_INSC_453_PARA_32|2020_INSC_453_PARA_59|2020_INSC_453_PARA_72|2020_INSC_453_PARA_4|2020_INSC_453_PARA_33"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_316",
+  "category": "judgment",
+  "query": "Did Khotkar hold that the electronic evidence certificate is a condition precedent to admissibility?",
+  "expected_chunk_ids": [
+   "2020_INSC_453_PARA_59|2020_INSC_453_PARA_72|2020_INSC_453_PARA_4"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_317",
+  "category": "judgment",
+  "query": "Did the Supreme Court overrule Shafhi Mohammad in Arjun Panditrao Khotkar?",
+  "expected_chunk_ids": [
+   "2020_INSC_453_PARA_44|2020_INSC_453_PARA_72|2020_INSC_453_PARA_4|2020_INSC_453_PARA_39|2020_INSC_453_PARA_59"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_318",
+  "category": "judgment",
+  "query": "What did Khotkar say about a party who did everything possible but could not get the certificate?",
+  "expected_chunk_ids": [
+   "2020_INSC_453_PARA_45|2020_INSC_453_PARA_49|2020_INSC_453_PARA_47|2020_INSC_453_PARA_46|2020_INSC_453_PARA_43"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_319",
+  "category": "judgment",
+  "query": "At what stage can the certificate be produced during trial according to Khotkar?",
+  "expected_chunk_ids": [
+   "2020_INSC_453_PARA_50|2020_INSC_453_PARA_57|2020_INSC_453_PARA_51|2020_INSC_453_PARA_52|2020_INSC_453_PARA_54|2020_INSC_453_PARA_56|2020_INSC_453_PARA_53"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_320",
+  "category": "judgment",
+  "query": "What directions did Khotkar give to telecom companies and internet service providers about preserving call records?",
+  "expected_chunk_ids": [
+   "2020_INSC_453_PARA_62|2020_INSC_453_PARA_72|2020_INSC_453_PARA_61|2020_INSC_453_PARA_3"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_321",
+  "category": "judgment",
+  "query": "What costs were ordered in Arjun Panditrao Khotkar?",
+  "expected_chunk_ids": [
+   "2020_INSC_453_PARA_73"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_322",
+  "category": "judgment",
+  "query": "What did the Supreme Court say in 2026 INSC 668 about judges relying on fake AI-generated precedents?",
+  "expected_chunk_ids": [
+   "2026_INSC_668_PARA_7|2026_INSC_668_PARA_17|2026_INSC_668_PARA_1"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_323",
+  "category": "judgment",
+  "query": "Is it misconduct for an advocate to cite unverified AI judgments according to Pooja Ramesh Singh?",
+  "expected_chunk_ids": [
+   "2026_INSC_668_PARA_7|2026_INSC_668_PARA_9"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_324",
+  "category": "judgment",
+  "query": "What did the Supreme Court direct the Bar Council of India to do in 2026 INSC 668?",
+  "expected_chunk_ids": [
+   "2026_INSC_668_PARA_9"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_325",
+  "category": "judgment",
+  "query": "What was the final order in Pooja Ramesh Singh v. Jammu and Kashmir Bank?",
+  "expected_chunk_ids": [
+   "2026_INSC_668_PARA_18|2026_INSC_668_PARA_17|2026_INSC_668_PARA_21"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_326",
+  "category": "judgment",
+  "query": "Within what time must the NCLT decide the restored application in 2026 INSC 668?",
+  "expected_chunk_ids": [
+   "2026_INSC_668_PARA_20"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_327",
+  "category": "abstention",
+  "query": "What does Section 400 of the BNS say?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_328",
+  "category": "abstention",
+  "query": "Explain Section 375 of the Bharatiya Nyaya Sanhita",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_329",
+  "category": "abstention",
+  "query": "What is the punishment under Section 420 of BNS?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_330",
+  "category": "abstention",
+  "query": "What does Section 498A of the BNS provide?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_331",
+  "category": "abstention",
+  "query": "Explain Section 600 of the BNSS",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_332",
+  "category": "abstention",
+  "query": "What does Section 545 BNSS deal with?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_333",
+  "category": "abstention",
+  "query": "What does Section 185 of the Bharatiya Sakshya Adhiniyam say?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_334",
+  "category": "abstention",
+  "query": "Explain Section 200 BSA",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_335",
+  "category": "abstention",
+  "query": "What is Section 700 of the Indian Penal Code?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_336",
+  "category": "abstention",
+  "query": "What is the punishment for possessing cannabis under the NDPS Act?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_337",
+  "category": "abstention",
+  "query": "What does Section 138 of the Negotiable Instruments Act say about bounced cheques?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_338",
+  "category": "abstention",
+  "query": "What is penetrative sexual assault under the POCSO Act?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_339",
+  "category": "abstention",
+  "query": "What are the powers of arrest under the UAPA?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_340",
+  "category": "abstention",
+  "query": "What is the penalty under Section 66C of the Information Technology Act?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_341",
+  "category": "abstention",
+  "query": "Explain Section 13 of the Hindu Marriage Act",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_342",
+  "category": "abstention",
+  "query": "What protection does the Domestic Violence Act give to a wife?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_343",
+  "category": "abstention",
+  "query": "What is the penalty for driving without a licence under the Motor Vehicles Act?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_344",
+  "category": "abstention",
+  "query": "What does Article 21 of the Constitution guarantee?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_345",
+  "category": "judgment",
+  "query": "What did the Supreme Court hold in Kesavananda Bharati?",
+  "expected_chunk_ids": [
+   "1973_SCR_1_PAGE_331*|1973_SCR_1_PAGE_372*|1973_SCR_1_PAGE_373*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_346",
+  "category": "abstention",
+  "query": "Summarise the ruling in Maneka Gandhi v. Union of India",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_347",
+  "category": "abstention",
+  "query": "What was held in K.S. Puttaswamy v. Union of India?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_348",
+  "category": "judgment",
+  "query": "What are the DK Basu guidelines?",
+  "expected_chunk_ids": [
+   "1996_SCR_284_PAGE_14*|1996_SCR_284_PAGE_15*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "held_out"
+ },
+ {
+  "eval_id": "ACC_349",
+  "category": "abstention",
+  "query": "What did the court decide in 2024 INSC 735?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "ACC_350",
+  "category": "abstention",
+  "query": "Summarise 2019 INSC 1234",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "tuning"
+ },
+ {
+  "eval_id": "NEW_001",
+  "category": "single_statute",
+  "query": "My uncle hit me with an iron rod and broke my wrist",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_117*|BNS_2023_SEC_118*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_002",
+  "category": "single_statute",
+  "query": "Someone threw acid on her face",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_124*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_003",
+  "category": "single_statute",
+  "query": "A nurse gave the wrong injection and the patient died",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_106*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_004",
+  "category": "single_statute",
+  "query": "He shot at her but missed",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_109*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_005",
+  "category": "single_statute",
+  "query": "Three friends planned a bank heist but never carried it out",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_61*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_006",
+  "category": "single_statute",
+  "query": "My boss touches me inappropriately at work",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_75*|BNS_2023_SEC_74*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_007",
+  "category": "single_statute",
+  "query": "A man recorded me in a changing room",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_77*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_008",
+  "category": "single_statute",
+  "query": "He keeps sending me messages after I told him to stop",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_78*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_009",
+  "category": "single_statute",
+  "query": "My husband's family is demanding a car as dowry and beating me",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_85*|BNS_2023_SEC_86*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_010",
+  "category": "single_statute",
+  "query": "She died of burns two years after her wedding and her in-laws wanted money",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_80*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_011",
+  "category": "single_statute",
+  "query": "He is still married but wed another woman in a temple",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_82*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_012",
+  "category": "single_statute",
+  "query": "A stranger pulled my gold necklace and ran off on a bike",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_304*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_013",
+  "category": "single_statute",
+  "query": "My cashier has been pocketing money from the till",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_316*|BNS_2023_SEC_306*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_014",
+  "category": "single_statute",
+  "query": "The builder took my advance for a flat he never owned",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_318*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_015",
+  "category": "single_statute",
+  "query": "A caller pretended to be a bank officer and emptied my account",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_319*|BNS_2023_SEC_318*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_016",
+  "category": "single_statute",
+  "query": "Buying a phone I knew was stolen",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_317*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_017",
+  "category": "single_statute",
+  "query": "Neighbour broke my window on purpose",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_324*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_018",
+  "category": "single_statute",
+  "query": "A man climbed into our house at night through the window",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_331*|BNS_2023_SEC_330*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_019",
+  "category": "single_statute",
+  "query": "Signing a cheque in my father's name without telling him",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_336*|BNS_2023_SEC_335*|BNS_2023_SEC_338*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_020",
+  "category": "single_statute",
+  "query": "Printing fake five hundred rupee notes",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_178*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_021",
+  "category": "single_statute",
+  "query": "He posted lies online saying I am a thief",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_356*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_022",
+  "category": "single_statute",
+  "query": "Someone says they will kill me if I go to the police",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_351*|BNS_2023_SEC_225*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_023",
+  "category": "single_statute",
+  "query": "Two groups fighting on a public road",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_194*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_024",
+  "category": "single_statute",
+  "query": "Lying under oath in court",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_229*|BNS_2023_SEC_227*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_025",
+  "category": "single_statute",
+  "query": "Offering money to a voter",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_170*|BNS_2023_SEC_173*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_026",
+  "category": "single_statute",
+  "query": "A crowd of eight people attacked a shop with sticks",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_191*|BNS_2023_SEC_189*|BNS_2023_SEC_190*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_027",
+  "category": "single_statute",
+  "query": "Speech stirring hatred between religious communities",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_196*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_028",
+  "category": "single_statute",
+  "query": "Damaging a temple idol to insult a religion",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_298*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_029",
+  "category": "single_statute",
+  "query": "Locking an employee in a room for five days",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_127*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_030",
+  "category": "single_statute",
+  "query": "Taking a boy from his school to demand money from his parents",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_140*|BNS_2023_SEC_137*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_031",
+  "category": "single_statute",
+  "query": "Making children beg on the street",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_139*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_032",
+  "category": "single_statute",
+  "query": "Leaving a newborn baby on the roadside",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_93*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_033",
+  "category": "single_statute",
+  "query": "Selling food you know is spoiled",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_275*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_034",
+  "category": "single_statute",
+  "query": "Driving so fast on a busy street that people could be hurt",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_281*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_035",
+  "category": "single_statute",
+  "query": "Stopping an ambulance by blocking the road",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_285*|BNS_2023_SEC_126*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_036",
+  "category": "single_statute",
+  "query": "Is a person guilty if he committed the act while asleep or by pure accident?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_18*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_037",
+  "category": "single_statute",
+  "query": "A surgeon operates in good faith with consent and the patient dies. Is it a crime?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_26*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_038",
+  "category": "single_statute",
+  "query": "He was drugged without knowing and then hurt someone",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_23*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_039",
+  "category": "single_statute",
+  "query": "Can I be punished for a crime I was forced to do at gunpoint?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_32*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_040",
+  "category": "single_statute",
+  "query": "How far can I go to protect my own life when attacked?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_38*|BNS_2023_SEC_37*|BNS_2023_SEC_35*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_041",
+  "category": "single_statute",
+  "query": "Does the new penal code apply to an Indian who commits a crime abroad?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_1*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_042",
+  "category": "single_statute",
+  "query": "What is wrongful gain and wrongful loss?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_2*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_043",
+  "category": "single_statute",
+  "query": "What does good faith mean in criminal law?",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_2*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_044",
+  "category": "single_statute",
+  "query": "A soldier is encouraged to disobey his officer",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_166*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_045",
+  "category": "single_statute",
+  "query": "Waging war against the country",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_147*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_046",
+  "category": "single_statute",
+  "query": "Hiding a dead body to save a friend from punishment",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_238*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_047",
+  "category": "single_statute",
+  "query": "A prisoner escapes from police custody",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_262*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_048",
+  "category": "single_statute",
+  "query": "Refusing to answer a public servant who has a right to ask",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_214*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_049",
+  "category": "single_statute",
+  "query": "Falsely accusing someone of a crime to get them arrested",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_248*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_050",
+  "category": "single_statute",
+  "query": "A doctor performs an abortion without the woman agreeing",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_89*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_051",
+  "category": "single_statute",
+  "query": "Police came to arrest me. Do they have to tell me why?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_47*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_052",
+  "category": "single_statute",
+  "query": "Can a woman be arrested at night?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_43*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_053",
+  "category": "single_statute",
+  "query": "How long can the police keep me before I see a magistrate?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_58*|BNSS_2023_SEC_187*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_054",
+  "category": "single_statute",
+  "query": "Can police search my body after arrest?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_49*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_055",
+  "category": "single_statute",
+  "query": "Who can examine a rape victim medically and how soon?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_184*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_056",
+  "category": "single_statute",
+  "query": "How do I ask for bail before I am even arrested?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_482*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_057",
+  "category": "single_statute",
+  "query": "I am in jail for a minor offence that is bailable. Can I get out?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_478*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_058",
+  "category": "single_statute",
+  "query": "What happens if I don't turn up in court after getting bail?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_491*|BNS_2023_SEC_269*|BNSS_2023_SEC_492*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_059",
+  "category": "single_statute",
+  "query": "The police will not write down my complaint. Who do I approach next?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_173*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_060",
+  "category": "single_statute",
+  "query": "Can the police call a witness to the station for questioning?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_179*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_061",
+  "category": "single_statute",
+  "query": "Do I have to sign the statement I gave to the police?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_181*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_062",
+  "category": "single_statute",
+  "query": "How does a magistrate record a confession?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_183*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_063",
+  "category": "single_statute",
+  "query": "What must be done when a person dies in suspicious circumstances?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_194*|BNSS_2023_SEC_196*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_064",
+  "category": "single_statute",
+  "query": "What does the police report at the end of an investigation contain?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_193*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_065",
+  "category": "single_statute",
+  "query": "Can a judge look into a crime without a police report?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_210*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_066",
+  "category": "single_statute",
+  "query": "When can a magistrate throw out a private complaint?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_226*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_067",
+  "category": "single_statute",
+  "query": "Can several offences be tried together in one trial?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_243*|BNSS_2023_SEC_242*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_068",
+  "category": "single_statute",
+  "query": "Can the court change the charge midway through the trial?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_239*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_069",
+  "category": "single_statute",
+  "query": "The accused wants to admit guilt before a sessions court",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_252*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_070",
+  "category": "single_statute",
+  "query": "Is the accused allowed a lawyer of his choice?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_340*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_071",
+  "category": "single_statute",
+  "query": "Can the court question a witness again or call new ones late in the trial?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_348*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_072",
+  "category": "single_statute",
+  "query": "Can an old case be closed because both sides made peace?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_359*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_073",
+  "category": "single_statute",
+  "query": "How soon must a judgment be pronounced after the trial ends?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_392*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_074",
+  "category": "single_statute",
+  "query": "Who confirms a death sentence?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_409*|BNSS_2023_SEC_407*|BNSS_2023_SEC_410*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_075",
+  "category": "single_statute",
+  "query": "Can a convicted person appeal to the High Court?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_415*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_076",
+  "category": "single_statute",
+  "query": "Can jail terms be suspended while an appeal is pending?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_430*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_077",
+  "category": "single_statute",
+  "query": "My father refuses to support my mother. What can she claim?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_144*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_078",
+  "category": "single_statute",
+  "query": "How does a magistrate deal with a land dispute likely to cause a fight?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_164*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_079",
+  "category": "single_statute",
+  "query": "Which court tries an offence committed on a moving train?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_203*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_080",
+  "category": "single_statute",
+  "query": "What happens to seized property after the trial?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_498*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_081",
+  "category": "single_statute",
+  "query": "Can a person of unsound mind be put on trial?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_367*|BNSS_2023_SEC_368*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_082",
+  "category": "single_statute",
+  "query": "What can the government do about a pending prosecution it no longer wants to pursue?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_360*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_083",
+  "category": "single_statute",
+  "query": "Can police seize my phone and must they film it?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_105*|BNSS_2023_SEC_106*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_084",
+  "category": "single_statute",
+  "query": "How are witnesses protected?",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_398*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_085",
+  "category": "single_statute",
+  "query": "Can what a dying man said be used in court?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_26*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_086",
+  "category": "single_statute",
+  "query": "I heard my neighbour say she saw the murder. Can I tell the court that?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_55*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_087",
+  "category": "single_statute",
+  "query": "Is a confession made to a policeman valid?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_23*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_088",
+  "category": "single_statute",
+  "query": "He told the police where the knife was hidden and they found it. Is that admissible?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_23*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_089",
+  "category": "single_statute",
+  "query": "Can a photocopy of a contract be used as evidence?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_60*|BSA_2023_SEC_58*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_090",
+  "category": "single_statute",
+  "query": "Who has to prove that I acted in self defence?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_108*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_091",
+  "category": "single_statute",
+  "query": "My brother has been missing for ten years. Can he be treated as dead in law?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_111*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_092",
+  "category": "single_statute",
+  "query": "Can my wife be made to reveal what I told her privately?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_128*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_093",
+  "category": "single_statute",
+  "query": "Can my lawyer tell the court what I confessed to him?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_132*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_094",
+  "category": "single_statute",
+  "query": "Can the other side ask my witness questions that suggest the answer?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_146*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_095",
+  "category": "single_statute",
+  "query": "Can a five year old be a witness?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_124*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_096",
+  "category": "single_statute",
+  "query": "Can a doctor's opinion be used as evidence?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_39*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_097",
+  "category": "single_statute",
+  "query": "Do facts everyone knows need to be proved?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_51*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_098",
+  "category": "single_statute",
+  "query": "Can a public record like a birth register be proved by a certified copy?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_75*|BSA_2023_SEC_76*|BSA_2023_SEC_77*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_099",
+  "category": "single_statute",
+  "query": "Can I deny my tenancy after living there as a tenant for years?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_122*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_100",
+  "category": "single_statute",
+  "query": "Can a co-accused's confession be used against me?",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_24*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_101",
+  "category": "abstention",
+  "query": "What does Section 25 of the Arms Act punish?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_102",
+  "category": "abstention",
+  "query": "What did the Supreme Court decide in Vishaka v. State of Rajasthan?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_103",
+  "category": "abstention",
+  "query": "Explain Section 9 of the Consumer Protection Act",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_104",
+  "category": "abstention",
+  "query": "What is the punishment in Section 412 of the BNS?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_105",
+  "category": "abstention",
+  "query": "Explain Section 190 of the Bharatiya Sakshya Adhiniyam",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "NEW_106",
+  "category": "abstention",
+  "query": "What is cruelty as a ground of divorce under the Hindu Marriage Act?",
+  "expected_chunk_ids": [],
+  "forbidden_chunk_ids": [],
+  "should_abstain": true,
+  "expected_answer_points": [],
+  "notes": "fresh"
+ },
+ {
+  "eval_id": "FIN_001",
+  "category": "single_statute",
+  "query": "somebody stole my cycle from outside the tuition centre",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_303*|BNS_2023_SEC_305*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_002",
+  "category": "single_statute",
+  "query": "thief took jewellery from our bedroom while we were away at a wedding",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_305*|BNS_2023_SEC_331*|BNS_2023_SEC_303*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_003",
+  "category": "single_statute",
+  "query": "our maid ran off with the silver from the cupboard",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_306*|BNS_2023_SEC_316*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_004",
+  "category": "single_statute",
+  "query": "I gave my gold to a friend for safekeeping and now she refuses to give it back",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_316*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_005",
+  "category": "single_statute",
+  "query": "found a wallet on the bus and kept the cash, is that a crime",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_314*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_006",
+  "category": "single_statute",
+  "query": "he is asking for money or he will leak my private photos",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_308*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_007",
+  "category": "single_statute",
+  "query": "two men on a scooter pointed a knife at me and took my bag",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_309*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_008",
+  "category": "single_statute",
+  "query": "six robbers with guns entered a jewellery shop",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_310*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_009",
+  "category": "single_statute",
+  "query": "paid online for a laptop and the seller sent a brick",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_318*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_010",
+  "category": "single_statute",
+  "query": "a fake army officer on OLX made me pay an advance",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_318*|BNS_2023_SEC_319*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_011",
+  "category": "single_statute",
+  "query": "man wearing a fake police uniform took a fine from me",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_319*|BNS_2023_SEC_204*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_012",
+  "category": "single_statute",
+  "query": "pretending to be a police inspector",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_204*|BNS_2023_SEC_205*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_013",
+  "category": "single_statute",
+  "query": "my brother made a fake will of our grandfather",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_336*|BNS_2023_SEC_338*|BNS_2023_SEC_340*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_014",
+  "category": "single_statute",
+  "query": "using a forged mark sheet to get a job",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_340*|BNS_2023_SEC_336*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_015",
+  "category": "single_statute",
+  "query": "shopkeeper knowingly gave me a fake note as change",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_179*|BNS_2023_SEC_180*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_016",
+  "category": "single_statute",
+  "query": "my cousin deliberately cut the water pipe to our field",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_324*|BNS_2023_SEC_326*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_017",
+  "category": "single_statute",
+  "query": "someone poisoned the street dogs in our colony",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_325*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_018",
+  "category": "single_statute",
+  "query": "landlord enters my flat without asking whenever I am out",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_329*|BNS_2023_SEC_330*|BNS_2023_SEC_331*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_019",
+  "category": "single_statute",
+  "query": "my classmate slapped me and gave me a bruise",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_115*|BNS_2023_SEC_114*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_020",
+  "category": "single_statute",
+  "query": "he stabbed him in the arm with a kitchen knife during a fight",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_118*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_021",
+  "category": "single_statute",
+  "query": "he lost his temper after being abused and punched the man who abused him",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_122*|BNS_2023_SEC_117*|BNS_2023_SEC_115*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_022",
+  "category": "single_statute",
+  "query": "she put sleeping pills in his tea so she could rob him",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_123*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_023",
+  "category": "single_statute",
+  "query": "a contractor's careless work made a wall collapse and it killed a labourer",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_106*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_024",
+  "category": "single_statute",
+  "query": "hit and run driver killed a cyclist and did not stop",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_106*|BNS_2023_SEC_281*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_025",
+  "category": "single_statute",
+  "query": "someone was throwing bricks from a rooftop with people walking below",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_125*|BNS_2023_SEC_281*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_026",
+  "category": "single_statute",
+  "query": "he did not mean to kill him but the push down the stairs caused death",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_105*|BNS_2023_SEC_101*|BNS_2023_SEC_100*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_027",
+  "category": "single_statute",
+  "query": "what do you get for killing someone on purpose",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_103*|BNS_2023_SEC_101*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_028",
+  "category": "single_statute",
+  "query": "a mob of ten lynched a man because of his caste",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_103*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_029",
+  "category": "single_statute",
+  "query": "student killed herself after her coaching teacher kept humiliating her",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_108*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_030",
+  "category": "single_statute",
+  "query": "wife died within three years of marriage and there were dowry fights",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_80*|BNS_2023_SEC_118*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_031",
+  "category": "single_statute",
+  "query": "mother in law taunts and starves me for not bringing enough gold",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_85*|BNS_2023_SEC_86*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_032",
+  "category": "single_statute",
+  "query": "can a man marry a second time without divorcing the first wife",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_82*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_033",
+  "category": "single_statute",
+  "query": "he promised marriage to sleep with me and never meant it",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_69*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_034",
+  "category": "single_statute",
+  "query": "a stranger groped me in a crowded metro",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_74*|BNS_2023_SEC_76*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_035",
+  "category": "single_statute",
+  "query": "boys whistle and make dirty comments when I walk to college",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_79*|BNS_2023_SEC_75*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_036",
+  "category": "single_statute",
+  "query": "my ex follows me to office every day and checks where I go online",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_78*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_037",
+  "category": "single_statute",
+  "query": "landlord hid a camera in the bathroom of the girls' hostel",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_77*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_038",
+  "category": "single_statute",
+  "query": "a news channel showed the name and face of a rape victim",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_72*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_039",
+  "category": "single_statute",
+  "query": "girl was taken away by force so that she would marry him",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_87*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_040",
+  "category": "single_statute",
+  "query": "a neighbour took a ten year old girl away without telling her parents",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_137*|BNS_2023_SEC_138*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_041",
+  "category": "single_statute",
+  "query": "agent sold village girls to work in a brothel in the city",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_143*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_042",
+  "category": "single_statute",
+  "query": "factory owner makes workers work without letting them leave or paying them",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_146*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_043",
+  "category": "single_statute",
+  "query": "he stood in front of my car and would not let me pass",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_126*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_044",
+  "category": "single_statute",
+  "query": "the shop guard locked me in a back room because he suspected me",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_127*|BNS_2023_SEC_126*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_045",
+  "category": "single_statute",
+  "query": "neighbour threatened to burn my house down",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_351*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_046",
+  "category": "single_statute",
+  "query": "he called me filthy names in public hoping I would hit him",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_352*|BNS_2023_SEC_351*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_047",
+  "category": "single_statute",
+  "query": "my ex wrote on Instagram that I have a disease, which is a lie",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_356*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_048",
+  "category": "single_statute",
+  "query": "forwarding a fake message that caused panic in the town",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_353*|BNS_2023_SEC_196*|BNS_2023_SEC_197*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_049",
+  "category": "single_statute",
+  "query": "he posted something online insulting our prophet to provoke us",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_299*|BNS_2023_SEC_302*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_050",
+  "category": "single_statute",
+  "query": "men with loudspeakers disrupted our prayer meeting",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_300*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_051",
+  "category": "single_statute",
+  "query": "playing obscene songs loudly in the street",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_296*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_052",
+  "category": "single_statute",
+  "query": "mixing chalk powder in milk that is sold",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_274*|BNS_2023_SEC_275*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_053",
+  "category": "single_statute",
+  "query": "chemist sells diluted medicines",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_277*|BNS_2023_SEC_276*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_054",
+  "category": "single_statute",
+  "query": "a factory next door makes unbearable smoke and smell",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_270*|BNS_2023_SEC_292*|BNS_2023_SEC_280*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_055",
+  "category": "single_statute",
+  "query": "my neighbour's dog keeps biting children and he does nothing",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_291*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_056",
+  "category": "single_statute",
+  "query": "drunk man creating a scene at the railway station",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_355*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_057",
+  "category": "single_statute",
+  "query": "pushing away a tehsil officer who came to demolish an illegal wall",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_221*|BNS_2023_SEC_132*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_058",
+  "category": "single_statute",
+  "query": "a crowd beat up a constable who was on duty",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_132*|BNS_2023_SEC_121*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_059",
+  "category": "single_statute",
+  "query": "my friend hid his brother who is wanted for murder",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_249*|BNS_2023_SEC_253*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_060",
+  "category": "single_statute",
+  "query": "planting drugs in someone's bag so that he gets convicted",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_228*|BNS_2023_SEC_227*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_061",
+  "category": "single_statute",
+  "query": "she filed a fake police complaint against her in-laws to harass them",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_217*|BNS_2023_SEC_248*|BNS_2023_SEC_240*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_062",
+  "category": "single_statute",
+  "query": "he deleted the CCTV footage before the police could see it",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_241*|BNS_2023_SEC_238*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_063",
+  "category": "single_statute",
+  "query": "I only gave him the idea and he did the robbery, am I guilty too",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_45*|BNS_2023_SEC_46*|BNS_2023_SEC_49*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_064",
+  "category": "single_statute",
+  "query": "he tried to pick a pocket but it was empty",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_62*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_065",
+  "category": "single_statute",
+  "query": "all of us went together to beat him but only one hit him, who is liable",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_3*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_066",
+  "category": "single_statute",
+  "query": "my six year old broke a neighbour's phone, can he be punished",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_20*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_067",
+  "category": "single_statute",
+  "query": "a man with schizophrenia attacked his mother without knowing what he was doing",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_22*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_068",
+  "category": "single_statute",
+  "query": "can I shoot a burglar who breaks into my home at night",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_41*|BNS_2023_SEC_35*|BNS_2023_SEC_43*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_069",
+  "category": "single_statute",
+  "query": "I took someone else's identical bag by mistake, is it theft",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_14*|BNS_2023_SEC_17*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_070",
+  "category": "single_statute",
+  "query": "what is community service as a punishment",
+  "expected_chunk_ids": [
+   "BNS_2023_SEC_4*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_071",
+  "category": "single_statute",
+  "query": "cops say the crime happened in another area so they refuse to register my case",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_173*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_072",
+  "category": "single_statute",
+  "query": "police registered my FIR two months ago and are doing nothing, can the magistrate order them",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_175*|BNSS_2023_SEC_173*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_073",
+  "category": "single_statute",
+  "query": "can police pick me up without any warrant for a small offence",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_35*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_074",
+  "category": "single_statute",
+  "query": "when police take someone away must they inform his family",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_36*|BNSS_2023_SEC_48*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_075",
+  "category": "single_statute",
+  "query": "can I speak to my lawyer while police are questioning me",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_38*|BNSS_2023_SEC_340*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_076",
+  "category": "single_statute",
+  "query": "my brother has been in the lock-up for three days without going to court",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_58*|BNSS_2023_SEC_187*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_077",
+  "category": "single_statute",
+  "query": "police have not filed the chargesheet for ninety days, can he get out",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_187*|BNSS_2023_SEC_480*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_078",
+  "category": "single_statute",
+  "query": "will the judge give bail in a murder case",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_480*|BNSS_2023_SEC_483*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_079",
+  "category": "single_statute",
+  "query": "I think my wife will file a false dowry case, how do I avoid getting arrested",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_482*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_080",
+  "category": "single_statute",
+  "query": "my uncle has been in jail four years waiting for his trial to finish",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_479*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_081",
+  "category": "single_statute",
+  "query": "the accused has run away and cannot be found, what can court do",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_84*|BNSS_2023_SEC_85*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_082",
+  "category": "single_statute",
+  "query": "can they hold a trial when the accused has fled the country",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_356*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_083",
+  "category": "single_statute",
+  "query": "I want to give my statement directly to a magistrate and not to the police",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_183*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_084",
+  "category": "single_statute",
+  "query": "can police search my house without a search warrant",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_185*|BNSS_2023_SEC_96*|BNSS_2023_SEC_103*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_085",
+  "category": "single_statute",
+  "query": "my son earns well but gives me nothing in my old age",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_144*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_086",
+  "category": "single_statute",
+  "query": "the collector banned gatherings of more than four people",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_163*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_087",
+  "category": "single_statute",
+  "query": "can I admit guilt and get a lighter sentence through a deal",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_290*|BNSS_2023_SEC_289*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_088",
+  "category": "single_statute",
+  "query": "I have no money for a lawyer in my criminal case",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_341*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_089",
+  "category": "single_statute",
+  "query": "does the victim get any money from the court or government",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_395*|BNSS_2023_SEC_396*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_090",
+  "category": "single_statute",
+  "query": "can I be tried again for the same crime after being found not guilty",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_337*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_091",
+  "category": "single_statute",
+  "query": "how do I get a false FIR cancelled by the high court",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_528*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_092",
+  "category": "single_statute",
+  "query": "when can a death row prisoner ask the President for mercy",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_472*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_093",
+  "category": "single_statute",
+  "query": "I want to file a criminal case directly in court without going to police",
+  "expected_chunk_ids": [
+   "BNSS_2023_SEC_223*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_094",
+  "category": "single_statute",
+  "query": "are WhatsApp chats accepted as proof",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_63*|BSA_2023_SEC_62*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_095",
+  "category": "single_statute",
+  "query": "the victim named her attacker before she died in hospital",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_26*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_096",
+  "category": "single_statute",
+  "query": "police beat him until he signed a confession",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_23*|BSA_2023_SEC_22*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_097",
+  "category": "single_statute",
+  "query": "can a handwriting expert prove who signed the cheque",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_39*|BSA_2023_SEC_41*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_098",
+  "category": "single_statute",
+  "query": "only he was in the room when she died, does he have to explain what happened",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_109*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_099",
+  "category": "single_statute",
+  "query": "the prosecution's main witness was part of the gang himself",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_138*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ },
+ {
+  "eval_id": "FIN_100",
+  "category": "single_statute",
+  "query": "our own witness changed his story in court, what can the lawyer do",
+  "expected_chunk_ids": [
+   "BSA_2023_SEC_157*"
+  ],
+  "forbidden_chunk_ids": [],
+  "should_abstain": false,
+  "expected_answer_points": [],
+  "notes": "final"
+ }
+]

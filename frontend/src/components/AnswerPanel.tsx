@@ -1,446 +1,272 @@
 import {
-  ArrowLeftRight,
-  ArrowUp,
   Check,
   Copy,
   Download,
-  Info,
   Link2,
+  MessageSquarePlus,
+  Printer,
   RotateCcw,
-  ShieldAlert,
-  ShieldCheck,
-  ShieldQuestion,
+  Square,
+  Volume2,
 } from "lucide-react";
-import { type FormEvent, useEffect, useRef, useState } from "react";
-
-import {
-  formatCrosswalkRef,
-  formatPinpointCitation,
-  parseAnswerSegments,
-  parseChunkId,
-} from "../lib/chunkParser";
-import type { ChunkDetailResponse, QueryResponse } from "../types/api";
+import { useCopy } from "../hooks/useCopy";
+import { useReadAloud } from "../hooks/useReadAloud";
+import { downloadText } from "../lib/casebook";
+import { formatPinpointCitation, parseChunkId } from "../lib/chunkParser";
+import { OUTCOME_LABELS, answerOutcome } from "../lib/outcome";
+import type { ChunkDetailResponse, HistoryEntry, ResponseMode } from "../types/api";
 import { formatShortCitation } from "../utils/citations";
+import { AnswerText } from "./AnswerText";
+import { RESPONSE_MODES } from "./Composer";
+import { Guilloche } from "./Guilloche";
+import { InLanguage } from "./InLanguage";
+import { LawText } from "./LawText";
 
 interface AnswerPanelProps {
-  question: string;
-  response: QueryResponse;
-  latencyMs: number;
+  entry: HistoryEntry;
   selectedChunkId: string | null;
-  chunkCache?: Readonly<Record<string, ChunkDetailResponse>>;
+  chunkCache: Readonly<Record<string, ChunkDetailResponse>>;
   onSelectChunk: (chunkId: string) => void;
-  onSubmitFollowUp: (followUpQuestion: string) => void;
-  onNewQuery: () => void;
-  onRetryFresh?: () => void;
+  onRetryFresh: () => void;
+  onRerunAs: (mode: ResponseMode) => void;
+  onNewQuestion: () => void;
 }
 
-function classifyGuardrailReason(reason: string): { tag: string; headline: string } {
+function explainAbstention(reason: string): string {
   const lower = reason.toLowerCase();
-  if (lower.includes("rate_limited") || lower.includes("rate limit") || lower.includes("429")) {
-    return {
-      tag: "RATE_LIMITED",
-      headline:
-        "API rate limit reached — retrieved provisions are ready on the right; wait ~15 seconds and click Retry",
-    };
+  if (/rate_limited|rate limit|429/.test(lower)) {
+    return "The model is rate limited right now. The sections it found are listed as sources. Wait about 15 seconds, then try again.";
   }
-  if (lower.includes("synthesis_timeout") || lower.includes("timed out")) {
-    return {
-      tag: "SYNTHESIS_TIMEOUT",
-      headline:
-        "Synthesis timed out before completing — inspect the retrieved provisions on the right or click Retry",
-    };
+  if (/synthesis_timeout|timed out/.test(lower)) {
+    return "The answer took too long to write. The sections it found are listed as sources, or you can try again.";
   }
-  if (
-    lower.includes("no_corpus_match") ||
-    lower.includes("no relevant authorities") ||
-    lower.includes("insufficient") ||
-    lower.includes("no retrieved")
-  ) {
-    return {
-      tag: "NO_CORPUS_MATCH",
-      headline: "No relevant authorities found in the indexed corpus",
-    };
+  if (lower.includes("ambiguous_query")) {
+    return "The question mentions a section without saying which Act. Add the Act or the section number.";
   }
-  if (
-    lower.includes("missing_citations") ||
-    lower.includes("no [chunk_id]") ||
-    lower.includes("omitted required")
-  ) {
-    return {
-      tag: "MISSING_CITATIONS",
-      headline: "Draft omitted required inline source citations",
-    };
+  if (/no_corpus_match|no relevant authorities|insufficient|no retrieved/.test(lower)) {
+    return "Nothing in the library covers this. Check the section number, or search repealed law too.";
   }
-  if (lower.includes("unretrieved") || lower.includes("fabricated")) {
-    return {
-      tag: "UNRETRIEVED_CITATION",
-      headline: "Draft referenced a citation absent from retrieved context",
-    };
+  if (/missing_citations|no \[chunk_id\]|omitted required/.test(lower)) {
+    return "The draft answer did not cite its sources, so it was held back.";
   }
-  if (lower.includes("entailment") || lower.includes("failed closed")) {
-    return {
-      tag: "ENTAILMENT_GUARD",
-      headline: "Verifier could not confirm entailment from source text",
-    };
+  if (/unretrieved|fabricated/.test(lower)) {
+    return "The draft cited a source that was never found, so it was held back.";
   }
-  return {
-    tag: "ZERO_HALLUCINATION_GUARD",
-    headline: "Guardrail Triggered — No Unsupported Provision Asserted",
-  };
+  if (/entailment|failed closed/.test(lower)) {
+    return "The sources did not support the draft answer, so it was held back.";
+  }
+  return "The sources did not back up an answer, so none was given.";
 }
 
-function formatVerificationReason(reason: string): string {
-  return reason.replace(/\[CHUNK_ID\]/g, "source");
+/** Why there is no AI answer, when the law it was working from is shown instead. */
+function explainFallback(reason: string): string {
+  if (/^(rate_limited|synthesis_timeout|model_unavailable|empty_draft)/i.test(reason)) {
+    return "The AI didn’t reply in time, so here is the law it would have used.";
+  }
+  if (/^no_corpus_match/i.test(reason)) {
+    return "The AI found no clear answer in these sections. Read them before relying on them.";
+  }
+  return "The AI’s answer didn’t match its sources closely enough, so it was held back. Here is the law itself.";
+}
+
+const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+
+const REWRITES: Record<ResponseMode, string> = {
+  law: "the law itself",
+  research: "a plain explanation",
+  irac: "an IRAC brief",
+  moot_pack: "a moot pack",
+};
+
+function buildBrief(
+  entry: HistoryEntry,
+  status: string,
+  text: string,
+  chunkCache: Readonly<Record<string, ChunkDetailResponse>>,
+): string {
+  const { question, response } = entry;
+  const lines = [
+    "# Nyaya research brief",
+    "",
+    `- **Question:** ${question}`,
+    `- **Status:** ${status}`,
+    `- **Checker note:** ${response.verification_reason}`,
+    `- **Generated:** ${entry.timestamp}`,
+    "",
+    "## Analysis",
+    "",
+    text,
+    "",
+    "## Authorities",
+    "",
+  ];
+  if (response.cited_chunk_ids.length === 0) lines.push("_None cited._");
+  for (const rawId of response.cited_chunk_ids) {
+    const id = rawId.trim().toUpperCase();
+    const detail = chunkCache[id];
+    lines.push(`### ${formatPinpointCitation(parseChunkId(id), detail)} (\`${id}\`)`);
+    if (detail !== undefined) {
+      lines.push(`- **Status:** ${detail.status}`, "", `> ${detail.text.replace(/\n/g, "\n> ")}`);
+    }
+    lines.push("");
+  }
+  return lines.join("\n");
 }
 
 export function AnswerPanel({
-  question,
-  response,
-  latencyMs,
+  entry,
   selectedChunkId,
-  chunkCache = {},
+  chunkCache,
   onSelectChunk,
-  onSubmitFollowUp,
-  onNewQuery,
   onRetryFresh,
+  onRerunAs,
+  onNewQuestion,
 }: AnswerPanelProps) {
-  const [copiedAnswer, setCopiedAnswer] = useState(false);
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [followUp, setFollowUp] = useState("");
-  const articleRef = useRef<HTMLElement | null>(null);
+  const { question, response, latencyMs } = entry;
+  const [copied, copy] = useCopy();
+  const law = response.law ?? [];
+  const lawText = law
+    .map((s) => [s.title, ...s.passages.map((p) => `${p.text} [${p.chunk_id}]`)].filter(Boolean).join("\n\n"))
+    .join("\n\n");
+  const shownText = law.length > 0 ? lawText : response.answer;
+  const speech = useReadAloud(shownText);
 
-  useEffect(() => {
-    setFollowUp("");
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    articleRef.current?.scrollIntoView({
-      behavior: prefersReduced ? "auto" : "smooth",
-      block: "nearest",
-    });
-  }, [question, response]);
-
-  const isVerifiedGrounded = response.verified && !response.abstained;
-  const isAbstained = response.abstained;
-  const guardrailMeta = classifyGuardrailReason(response.verification_reason);
-
-  const statusBarClass = isVerifiedGrounded
-    ? "answer-status-bar answer-status-bar--verified"
-    : isAbstained
-      ? "answer-status-bar answer-status-bar--abstained"
-      : "answer-status-bar answer-status-bar--unverified";
-
-  const statusBadgeClass = isVerifiedGrounded
-    ? "status-badge status-badge--verified badge-pop"
-    : isAbstained
-      ? "status-badge status-badge--abstained badge-pop"
-      : "status-badge status-badge--unverified badge-pop";
-
-  const citedSet = new Set(response.cited_chunk_ids.map((id) => id.trim().toUpperCase()));
-  const paragraphs = response.answer.split(/\n{2,}/);
-
-  const handleCopyAnswer = async () => {
-    try {
-      await navigator.clipboard.writeText(response.answer);
-      setCopiedAnswer(true);
-      window.setTimeout(() => setCopiedAnswer(false), 1600);
-    } catch {
-      setCopiedAnswer(false);
-    }
-  };
-
-  const handleExportBrief = () => {
-    const statusLabel = isVerifiedGrounded
-      ? "Verified Grounded"
-      : isAbstained
-        ? "Abstained (Zero-Hallucination Guard)"
-        : "Unverified";
-    const lines: string[] = [
-      "# Nyaya-RAG Legal Research Brief",
-      "",
-      `- **Question:** ${question}`,
-      `- **Verification Status:** ${statusLabel}`,
-      `- **Verifier Note:** ${response.verification_reason}`,
-      `- **Generated:** ${new Date().toISOString()}`,
-      "",
-      "## Grounded Analysis",
-      "",
-      response.answer,
-      "",
-      "## Cited Authorities",
-      "",
-    ];
-    if (response.cited_chunk_ids.length === 0) {
-      lines.push("_No grounded citations._");
-    } else {
-      for (const rawId of response.cited_chunk_ids) {
-        const cid = rawId.trim().toUpperCase();
-        const detail = chunkCache[cid];
-        const meta = parseChunkId(cid);
-        const pinpoint = formatPinpointCitation(meta, detail);
-        lines.push(`### ${pinpoint} (\`${cid}\`)`);
-        if (detail !== undefined) {
-          lines.push(`- **Status:** ${detail.status}`);
-          lines.push("");
-          lines.push(`> ${detail.text}`);
-        }
-        lines.push("");
-      }
-    }
-    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `nyaya-brief-${Date.now()}.md`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopiedLink(true);
-      window.setTimeout(() => setCopiedLink(false), 1600);
-    } catch {
-      setCopiedLink(false);
-    }
-  };
-
-  const handleFollowUpSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const trimmed = followUp.trim();
-    if (trimmed.length < 3) return;
-    onSubmitFollowUp(trimmed);
-  };
+  const outcome = answerOutcome(response);
+  const sealWord = OUTCOME_LABELS[outcome];
+  const answered = !response.abstained || law.length > 0;
+  const closest = new Set(law[0]?.passages.map((p) => p.chunk_id));
+  const replaced = (response.crosswalks ?? []).filter((cw) => law.length === 0 || closest.has(cw.chunk_id));
+  const citedIds = new Set(response.cited_chunk_ids.map((id) => id.trim().toUpperCase()));
+  const sourceCount = citedIds.size;
+  const mode = entry.mode ?? "research";
 
   return (
-    <article
-      ref={articleRef}
-      key={`${question}-${response.answer.slice(0, 24)}`}
-      className="card answer-card enter-glide"
-      aria-label="Grounded legal research response"
-    >
-      <div className={statusBarClass}>
-        <div className={statusBadgeClass}>
-          {isVerifiedGrounded ? (
-            <>
-              <ShieldCheck size={14} aria-hidden="true" />
-              <span>Verified Grounded</span>
-            </>
-          ) : isAbstained ? (
-            <>
-              <ShieldAlert size={14} aria-hidden="true" />
-              <span>Abstained · Zero-Hallucination Guard</span>
-            </>
-          ) : (
-            <>
-              <ShieldQuestion size={14} aria-hidden="true" />
-              <span>Unverified Response</span>
-            </>
-          )}
+    <article className="answer" aria-label="Answer">
+      <header className="answer-head">
+        <div>
+          <h2>{question}</h2>
+          <p className="answer-meta">
+            {law.length > 0 ? plural(law.length, "section") + " found" : plural(sourceCount, "source")},{" "}
+            {(latencyMs / 1000).toFixed(1)}{" "}
+            seconds{entry.asOfYear !== undefined ? `, law in ${entry.asOfYear}` : ""}
+          </p>
         </div>
-
-        <div className="status-bar-right">
-          {isAbstained && onRetryFresh !== undefined && (
-            <button
-              type="button"
-              className="copy-btn"
-              onClick={onRetryFresh}
-              title="Re-run this query bypassing the cache"
-              aria-label="Retry fresh without cache"
-            >
-              <RotateCcw size={11} aria-hidden="true" />
-              <span>Retry (Fresh)</span>
-            </button>
-          )}
-          <span className="latency-badge">
-            {response.cited_chunk_ids.length}{" "}
-            {response.cited_chunk_ids.length === 1 ? "authority" : "authorities"} ·{" "}
-            {(latencyMs / 1000).toFixed(2)}s
-          </span>
-          <button
-            type="button"
-            className={`copy-btn ${copiedLink ? "copy-btn--copied" : ""}`}
-            onClick={() => void handleCopyLink()}
-            aria-label="Copy shareable query link"
-          >
-            {copiedLink ? (
-              <>
-                <Check size={11} aria-hidden="true" />
-                <span>Link Copied</span>
-              </>
-            ) : (
-              <>
-                <Link2 size={11} aria-hidden="true" />
-                <span>Share</span>
-              </>
-            )}
-          </button>
-          <button
-            type="button"
-            className="copy-btn"
-            onClick={handleExportBrief}
-            title="Download Markdown research brief with cited authorities"
-            aria-label="Export research brief as Markdown"
-          >
-            <Download size={11} aria-hidden="true" />
-            <span>Export Brief</span>
-          </button>
-          <button
-            type="button"
-            className={`copy-btn ${copiedAnswer ? "copy-btn--copied" : ""}`}
-            onClick={() => void handleCopyAnswer()}
-            aria-label="Copy answer text"
-          >
-            {copiedAnswer ? (
-              <>
-                <Check size={11} aria-hidden="true" />
-                <span>Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy size={11} aria-hidden="true" />
-                <span>Copy</span>
-              </>
-            )}
-          </button>
+        <div key={entry.id} className={`seal seal--${outcome}`}>
+          <Guilloche />
+          <strong>{sealWord}</strong>
         </div>
-      </div>
+      </header>
 
-      <div className="answer-question-banner">
-        <p className="answer-question-label">Research Query</p>
-        <h3 className="answer-question-text">{question}</h3>
-
-        {response.crosswalks !== undefined && response.crosswalks.length > 0 && (
-          <div className="crosswalk-strip" aria-label="Statutory transitions">
-            {response.crosswalks.map((cw) => {
-              const isRepealed = cw.status.toLowerCase() === "repealed";
-              const targetRefs = isRepealed
-                ? cw.superseded_by.map(formatCrosswalkRef).join(", ")
-                : cw.supersedes.map(formatCrosswalkRef).join(", ");
-              const label = isRepealed
-                ? `Repealed · Replaced by ${targetRefs}`
-                : `Replaces ${targetRefs}`;
-              return (
-                <button
-                  key={`cw-${cw.chunk_id}`}
-                  type="button"
-                  className={`crosswalk-badge ${isRepealed ? "crosswalk-badge--repealed" : ""}`}
-                  onClick={() => onSelectChunk(cw.chunk_id)}
-                  title={`Inspect ${cw.chunk_id}`}
-                >
-                  <ArrowLeftRight size={11} aria-hidden="true" />
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      <div className="answer-body">
-        {paragraphs.map((paragraph, pIdx) => {
-          const segments = parseAnswerSegments(paragraph);
-          return (
-            <p key={pIdx} className="answer-paragraph">
-              {segments.map((seg, sIdx) => {
-                if (seg.type === "text") {
-                  return <span key={sIdx}>{seg.content}</span>;
-                }
-
-                const isSelected = selectedChunkId === seg.chunkId;
-                const isVerifiedCitation = citedSet.has(seg.chunkId);
-                const pillClass = [
-                  "cite-pill",
-                  isSelected ? "cite-pill--active" : "",
-                  !isVerifiedCitation && !isSelected ? "cite-pill--unverified" : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ");
-
-                return (
-                  <button
-                    key={`${seg.chunkId}-${sIdx}`}
-                    type="button"
-                    className={pillClass}
-                    onClick={() => onSelectChunk(seg.chunkId)}
-                    title={
-                      isVerifiedCitation
-                        ? `Inspect cited authority ${seg.chunkId}`
-                        : `Marker ${seg.chunkId} (not in cited_chunk_ids)`
-                    }
-                    aria-pressed={isSelected}
-                  >
-                    {formatShortCitation(seg.chunkId)}
-                  </button>
-                );
-              })}
-            </p>
-          );
-        })}
-
-        {isAbstained && (
-          <div className="abstention-callout" role="note">
-            <div className="abstention-callout-head">
-              <span className="meta-pill meta-pill--repealed">{guardrailMeta.tag}</span>
-              <p className="abstention-callout-title">{guardrailMeta.headline}</p>
+      {law.length > 0 ? (
+        <>
+          {response.abstained && (
+            <div className="fallback" role="note">
+              <p>{explainFallback(response.verification_reason)}</p>
+              <button type="button" className="tool" onClick={onRetryFresh}>
+                <RotateCcw size={16} aria-hidden="true" />
+                Try the AI again
+              </button>
             </div>
-            <p className="abstention-callout-text">
-              {formatVerificationReason(response.verification_reason) ||
-                "The verifier could not confirm authoritative, active corpus support for this query and intentionally refused to fabricate a citation."}
-            </p>
-          </div>
+          )}
+          <LawText key={entry.id} question={question} sections={law} selectedChunkId={selectedChunkId} onSelectChunk={onSelectChunk} />
+          <p className="study-note">
+            Copied word for word from the library. Search can pick the wrong section, so check that it fits
+            your facts.
+          </p>
+        </>
+      ) : response.abstained ? (
+        <div className="declined" role="note">
+          <h3>No answer is better than a wrong one</h3>
+          <p>{explainAbstention(response.verification_reason)}</p>
+          <button type="button" className="btn btn--violet" onClick={onRetryFresh}>
+            <RotateCcw size={16} aria-hidden="true" />
+            Try again
+          </button>
+        </div>
+      ) : (
+        <AnswerText
+          text={response.answer}
+          citedIds={citedIds}
+          selectedChunkId={selectedChunkId}
+          onSelectChunk={onSelectChunk}
+        />
+      )}
+
+      {!response.abstained && law.length === 0 && <InLanguage text={response.answer} />}
+
+      {replaced.length > 0 && answered && (
+        <div className="replaced" aria-label="Old and new sections">
+          {replaced.map((cw) => {
+            const repealed = cw.status.toLowerCase() === "repealed";
+            const others = repealed ? cw.superseded_by : cw.supersedes;
+            return (
+              <button key={cw.chunk_id} type="button" onClick={() => onSelectChunk(cw.chunk_id)}>
+                <b>{formatShortCitation(cw.chunk_id)}</b>
+                <span>
+                  {repealed ? "replaced by" : "replaced"} {others.map(formatShortCitation).join(", ")}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="answer-tools">
+        {speech.supported && answered && (
+          <button type="button" className="tool" onClick={speech.toggle} aria-pressed={speech.speaking}>
+            {speech.speaking ? <Square size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+            {speech.speaking ? "Stop" : "Listen"}
+          </button>
         )}
+        <button type="button" className="tool" onClick={() => copy("answer", shownText)}>
+          {copied === "answer" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+          {copied === "answer" ? "Copied" : "Copy"}
+        </button>
+        <button type="button" className="tool" onClick={() => copy("link", window.location.href)}>
+          {copied === "link" ? <Check size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />}
+          {copied === "link" ? "Link copied" : "Share link"}
+        </button>
+        <button
+          type="button"
+          className="tool"
+          onClick={() => downloadText(`nyaya-brief-${Date.now()}.md`, buildBrief(entry, sealWord, shownText, chunkCache))}
+        >
+          <Download size={16} aria-hidden="true" />
+          Export
+        </button>
+        <button type="button" className="tool" onClick={() => window.print()}>
+          <Printer size={16} aria-hidden="true" />
+          Print
+        </button>
+        <button type="button" className="tool" onClick={onNewQuestion}>
+          <MessageSquarePlus size={16} aria-hidden="true" />
+          New question
+        </button>
       </div>
 
-      <footer className="verification-footer">
-        <div className="verification-reason-wrap">
-          <Info
-            size={14}
-            style={{ color: "var(--ink-muted)", marginTop: 2, flexShrink: 0 }}
-            aria-hidden="true"
-          />
-          <div>
-            <span className="verification-reason-label">Verification Note</span>
-            <p className="verification-reason-text">
-              {formatVerificationReason(response.verification_reason) ||
-                "No verification note returned."}
-            </p>
-          </div>
+      {answered && (
+        <div className="rerun">
+          <span>{mode === "law" ? "Ask the AI for" : "See this as"}</span>
+          {RESPONSE_MODES.filter((m) => m.id !== mode).map((m) => (
+            <button key={m.id} type="button" className="chip" title={m.hint} onClick={() => onRerunAs(m.id)}>
+              {REWRITES[m.id]}
+            </button>
+          ))}
         </div>
-      </footer>
+      )}
 
-      <form className="quick-followup-bar" onSubmit={handleFollowUpSubmit}>
-        <input
-          type="text"
-          className="quick-followup-input"
-          value={followUp}
-          onChange={(e) => setFollowUp(e.target.value)}
-          placeholder="Ask a follow-up question or refine this provision…"
-          aria-label="Ask a follow-up question"
-        />
-        <div className="quick-followup-actions">
-          <button
-            type="button"
-            className="text-link-btn"
-            onClick={onNewQuery}
-            title="Focus top query workbench"
-          >
-            New Query ↑
-          </button>
-          <button
-            type="submit"
-            className="btn-primary"
-            style={{ height: 30, padding: "0 11px", fontSize: 12 }}
-            disabled={followUp.trim().length < 3}
-          >
-            <span>Ask</span>
-            <ArrowUp size={12} aria-hidden="true" />
-          </button>
-        </div>
-      </form>
+      <details className="checker">
+        <summary>How this was checked</summary>
+        <p>
+          {response.verification_reason.replace(/\[CHUNK_ID\]/g, "source").replace(/^QUOTED: /, "") ||
+            "No note was returned."}
+        </p>
+        <p>
+          {response.repealed_excluded !== false
+            ? "Repealed law was left out of the search."
+            : "Repealed law was included in the search."}
+        </p>
+      </details>
     </article>
   );
 }

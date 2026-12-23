@@ -1,0 +1,351 @@
+# section(s) | question.  B = BNS, N = BNSS, E = BSA; "/" separates equally good answers.
+B4|What kinds of sentence can a criminal court impose, and is community service one of them?
+B11|Can a convict be kept in solitary confinement as part of the sentence?
+B14/B17|A policeman honestly misunderstands the facts and arrests the wrong man. Is he guilty of an offence?
+B18|A hunter's axe head flies off while he is carefully chopping wood and kills a bystander. Is it a crime?
+B19|A ship captain steers into a small boat to avoid ramming a crowded one. Does necessity protect him?
+B20|My six year old took a toy from a shop. Can he be prosecuted?
+B21|Can a ten year old who understands what he is doing be convicted?
+B22|What is the insanity defence under the new penal code?
+B23|Someone spiked my drink and I hit a man without knowing what I was doing. Do I have a defence?
+B24|If I got drunk on my own, will the court assume I had the same knowledge as a sober person?
+B28|Is consent valid if it was given out of fear or under a misconception of fact?
+B32|A gang threatened to kill me on the spot unless I opened the safe for them. Is duress a defence?
+B33|Is it an offence to cause harm so trivial that no sensible person would complain?
+B34|Is an act done in self defence an offence?
+B35|Can I use force to protect a stranger's body or my own belongings?
+B37|When does the law take away the right of self defence?
+B38|In which situations can I kill an attacker in self defence?
+B41|Can I cause the death of a burglar while protecting my house at night?
+B40|When does the right to defend my body begin and how long does it last?
+B45|What does it mean to instigate or aid someone to commit an offence?
+B46|Who is an abettor?
+B49|What is the punishment for abetment when the offence is actually carried out and no separate punishment is given?
+B54|What happens if the instigator is standing at the scene when the crime is done?
+B57|Penalty for instigating the general public or more than ten people to commit an offence
+B58|Hiding a plan to commit an offence punishable with death
+B61|Two friends agree to rob a bank but never do it. Have they committed an offence?
+B62|How is a failed attempt punished when the code has no specific provision for it?
+B63|When does sexual intercourse amount to rape?
+B64|Minimum sentence for rape by a police officer or public servant in custody
+B65|Punishment for raping a girl under sixteen
+B66|What if the rape victim dies or is left in a persistent vegetative state?
+B67|Husband has intercourse with his separated wife without her consent
+B69|He promised to marry her with no intention of doing so and had sex with her. What offence is it?
+B70|Punishment when several men acting together rape a woman
+B72|Can a newspaper print the name of a rape victim?
+B74|Penalty for using force on a woman intending to outrage her modesty
+B75|My boss keeps demanding sexual favours and showing me pornography. What offence is it?
+B76|Punishment for forcibly stripping a woman
+B77|He secretly filmed a woman changing clothes and shared the clip
+B78|He follows her everywhere and keeps monitoring her messages after she said no
+B79|Making lewd gestures and comments at a woman on the street
+B80|A bride dies of burns within seven years of marriage after dowry harassment
+B82|Is it a crime to marry again while my first wife is alive?
+B85|Punishment for a husband or in-laws who treat a wife with cruelty
+B86|What counts as cruelty to a married woman?
+B87|Abducting a woman to force her into marriage
+B89|Causing an abortion against the woman's will
+B93|Parents leave their newborn on the roadside intending to abandon it
+B94|Secretly burying a baby's body to hide the birth
+B95|An adult uses a child to steal phones
+B98|Penalty for selling a child for prostitution
+B100|When does causing death amount to culpable homicide?
+B101|What turns culpable homicide into murder, and what are the exceptions such as grave and sudden provocation?
+B103|What is the sentence for lynching by a mob of five or more on grounds of caste or religion?
+B104|What if a prisoner already serving a life term commits murder?
+B105|Sentence for culpable homicide that does not amount to murder
+B106|A doctor's negligence during surgery kills the patient. What is the punishment?
+B106|Hit and run driver flees without telling the police or a magistrate
+B107|Helping a child or mentally ill person to kill himself
+B108|She was driven to kill herself by constant taunts. What offence did they commit?
+B109|He fired a gun at me but missed. What can he be charged with?
+B111|Punishment for running a crime syndicate engaged in contract killing and extortion
+B112|Gangs that do pickpocketing, ticket touting and selling exam papers
+B113|What is a terrorist act under the Bharatiya Nyaya Sanhita?
+B114|What is the legal meaning of hurt?
+B115|I slapped someone and caused pain. What is the punishment?
+B116|Is breaking a tooth or bone treated as a serious injury in law?
+B118|Injuring someone with a knife or acid-like corrosive substance
+B120|Police beat a suspect to extract a confession
+B123|Drugging someone's tea in order to rob them
+B124|What is the punishment for an acid attack?
+B125|Doing something so rash that it endangers other people's lives
+B126|Blocking someone from walking on a path he has a right to use
+B127|He locked me in a room for ten days. What offence?
+B130|Raising a fist at someone so that he fears being hit
+B132|Using force on a government officer to stop him doing his job
+B137|Taking a minor away from her parents without their consent
+B138|Forcing a person by deceit to go from one place to another
+B139|Maiming a child to make him beg
+B140|Kidnapping a businessman and demanding money for his release
+B143|Recruiting and transporting people for exploitation by coercion or fraud
+B146|Forcing someone to work against his will
+B147|Waging war against the Government of India
+B152|Which provision deals with secession, separatist activities and acts endangering India's sovereignty?
+B170/B173|Giving money to voters to get their votes
+B172/B174|Voting in someone else's name
+B178|Printing fake currency notes
+B179|Knowingly passing off a fake five hundred rupee note in a shop
+B189|How many people make an unlawful assembly?
+B190|If one member of the group kills someone, are all the others liable?
+B191|What is rioting and how is it punished when armed with a deadly weapon?
+B194|Two people brawling in a public place and disturbing the peace
+B196|Speech that spreads hatred between religious communities
+B199|A police officer refuses to register an FIR in a rape case. Is that an offence?
+B200/N397|Private hospital refuses free treatment to an acid attack victim
+B204|Pretending to be a police officer
+B209|Failing to appear after being declared a proclaimed offender
+B217|Giving false information to the police so that they harass an innocent person
+B221|Obstructing a public servant on duty
+B223|Violating a prohibitory order issued by a public servant
+B226|Threatening suicide to stop an officer from doing his duty
+B227|What amounts to giving false evidence?
+B228|Planting fake evidence to be used in court
+B229|What is the punishment for perjury?
+B238|He threw the murder weapon into the river to protect the killer
+B248|Filing a false criminal case to injure someone
+B249|Sheltering a person I know has committed a crime
+B262|Escaping from lawful custody or resisting one's own arrest
+B269|Accused out on bail does not turn up in court
+B270|What is a public nuisance?
+B271|Breaking isolation and carelessly spreading a dangerous infection
+B274|Mixing chalk powder into milk for sale
+B276|Making medicines less effective by adulteration
+B279|Polluting a public well
+B281|Driving recklessly on a public road
+B285|Leaving construction material that blocks a public road
+B289|Factory owner fails to guard dangerous machinery
+B291|My neighbour's dog is dangerous and he takes no care of it
+B294|Selling obscene books or online material
+B296|Singing obscene songs in public to annoy others
+B298|Damaging an idol to insult a religion
+B299|Deliberately insulting religious beliefs with malicious intent
+B303|He took my bicycle from the porch without asking and kept it
+B304|A biker grabbed my gold chain and sped away
+B305|Stealing from inside a house or from a train
+B306|A shop employee steals goods from his employer
+B308|Threatening to publish private photos unless paid
+B309|When does theft or extortion become robbery?
+B310|Five men together rob a house at gunpoint
+B314|I found a wallet, knew whose it was and spent the money
+B316|An agent entrusted with money uses it for himself
+B316|How is a banker or public servant who misappropriates entrusted property punished?
+B317|Buying a phone I know was stolen
+B318|Taking money for a job that never existed
+B319|Pretending to be somebody else to cheat a person
+B324|Deliberately scratching my neighbour's car
+B325|Poisoning a stray dog
+B326|Setting fire to a house
+B329|Entering another's land to intimidate him
+B331|Breaking into a home at night
+B335/B336/B338|Signing a cheque in another person's name
+B340|Submitting a fake degree certificate as genuine
+B344|An accountant alters the books to defraud the company
+B351|Threatening to kill someone to frighten him
+B351|Sending an anonymous threat
+B352|Abusing a person to provoke him into a fight
+B353|Circulating rumours that cause public alarm
+B355|Being drunk and misbehaving in a public place
+B356|Posting lies online that ruin a person's reputation
+B356|Is a true statement made for the public good defamatory?
+B357|A hired carer abandons a helpless patient
+N20|Which body supervises public prosecutors in a State?
+N23|How much imprisonment and fine can a first class magistrate impose?
+N22|What sentences can a Sessions Judge pass and which need High Court confirmation?
+N35|When must police issue a notice of appearance instead of arresting?
+N36|What must a police officer do while making an arrest, such as wearing a name badge and preparing a memo?
+N37|Where must the names of arrested persons be displayed in each district?
+N38|Can I meet my lawyer while the police question me?
+N40|Can an ordinary citizen arrest a thief?
+N43|Can the police handcuff an accused, and can a woman be arrested at night?
+N47|Does an arrested person have to be told why he was arrested and that he can get bail?
+N48|Do the police have to tell my family that I have been arrested?
+N49|Who may search an arrested woman?
+N53|Must an arrested person be medically examined?
+N52|Medical examination of a man accused of rape
+N57/N58|How soon must an arrested person be produced before a magistrate?
+N58|Can the police hold me for more than a day without a magistrate's order?
+N63|Can a summons be sent electronically?
+N66|What if the person to be summoned is not at home?
+N72|What form must an arrest warrant take and how long does it stay in force?
+N84|When can a court declare someone a proclaimed offender?
+N85|Attaching the property of an absconding accused
+N94|Court or police order to produce a document or phone
+N96|When will a court issue a search warrant?
+N105|Is video recording compulsory when police search a house and seize things?
+N107|How can property bought with the proceeds of crime be attached?
+N125|Bond to keep the peace after conviction
+N144|Can a wife who cannot maintain herself claim monthly maintenance?
+N144|Can elderly parents claim maintenance from their son?
+N148|Who can order a crowd to disperse?
+N152|Magistrate's order to remove an obstruction from a public way
+N163|Prohibitory orders to prevent danger or riots in an urgent situation
+N164|Land dispute likely to cause a breach of the peace
+N170|Preventive arrest without a warrant
+N173|Can I file an FIR at any police station regardless of where the crime happened?
+N173|What can I do if the station refuses to register my complaint?
+N174|What happens when I report a minor non-cognizable offence?
+N175|Can a magistrate order the police to investigate?
+N176|When must a forensic team visit the crime scene?
+N179|Can the police call a woman or a person over sixty to the station as a witness?
+N180|Do I have to answer questions put by the investigating officer?
+N181|Can a statement made to police during investigation be used at trial?
+N183|How does a magistrate record a confession?
+N184|Medical examination of a woman who has been raped
+N185|Police search without a warrant during investigation
+N187|What is default bail if the charge sheet is not filed in 60 or 90 days?
+N192|Must the investigating officer keep a case diary?
+N193|What must the final police report or charge sheet contain?
+N194|Police inquiry into an unnatural death
+N197|Which court ordinarily has jurisdiction to try an offence?
+N202|Where can an online fraud be tried?
+N210|How does a magistrate take cognizance of an offence?
+N218|Is government sanction needed before prosecuting a public servant?
+N223|Steps after a private complaint is filed before a magistrate
+N226|When may a magistrate dismiss a complaint?
+N230|Is the accused entitled to a free copy of the police report?
+N234|What must a charge state?
+N239|Can the court change the charge during trial?
+N250|When will a sessions court discharge the accused?
+N279|What happens if the complainant does not turn up on the hearing date?
+N283|Which offences can be tried in a summary way?
+N290|How does an accused apply for plea bargaining?
+N337|Can a person be tried twice for the same offence?
+N341|Is a poor accused entitled to a free lawyer?
+N343|Pardon for an accomplice who tells the whole truth
+N348|Can the court call a witness on its own at any stage?
+N349|Can a magistrate order me to give my voice sample or handwriting?
+N351|Court questioning the accused about the evidence against him
+N356|Can a trial go on if the accused has run away?
+N358|Can the court add a new accused who was not charge-sheeted?
+N359|Which offences can be settled between the parties?
+N360|Can the prosecutor withdraw the case?
+N395|Can the court order the convict to compensate the victim?
+N396|State scheme to compensate victims of crime
+N397/B200|Must hospitals treat rape and acid attack victims free of cost?
+N398|Protection of witnesses
+N401|Releasing a first-time offender on probation
+N407|Who confirms a death sentence?
+N415|To which court does an appeal from a conviction lie?
+N419|Can an acquittal be appealed?
+N430|Can a sentence be suspended while the appeal is pending?
+N442|Revision by the High Court
+N456|What happens when a woman sentenced to death is pregnant?
+N472|Time limit for a mercy petition to the Governor or President
+N473|Can the government reduce or remit a sentence?
+N478|Is bail a right in a bailable offence?
+N479|How long can an undertrial be kept in jail before he must be released?
+N480|Bail in a serious non-bailable offence before a magistrate
+N482|I fear I am about to be arrested. Can I get bail in advance?
+N483/N480|Can the High Court cancel bail?
+N491|What happens to the surety's money if the accused absconds?
+N503|Police seized my property. What must they do next?
+N514|Is there a time limit for taking cognizance of minor offences?
+N528|How can I get an FIR quashed?
+N530|Can trials be held by video conference?
+E2|What does "proved" or "document" mean in the law of evidence?
+E4|Can things said immediately after the crime be proved as part of the same transaction?
+E6|Is motive relevant?
+E8|Can one conspirator's messages be used against the others?
+E9|Is an alibi relevant?
+E15|What is an admission?
+E22|Is a confession obtained by threat or promise valid?
+E23|Can I be convicted on a confession made to a police officer?
+E23|Is the discovery of a weapon on information from the accused in custody admissible?
+E24|Can a co-accused's confession be considered against me?
+E26|Are the last words of a dying person admissible?
+E28|Are account books by themselves enough to fix liability?
+E31/E30|Are statements in maps relevant?
+E39|When is an expert's opinion relevant, for example on fingerprints?
+E41|How can handwriting be identified in court?
+E47|Can the accused prove his good character?
+E48|Is a rape victim's past sexual history relevant?
+E49|Can the prosecution prove the accused has a bad character?
+E52|Which facts will the court notice without proof?
+E55|Is hearsay allowed?
+E57|What is primary evidence?
+E58|Is a photocopy secondary evidence?
+E60|When may I give a copy instead of the original document?
+E63|Is a certificate needed to prove a CCTV recording?
+E74|Which documents are public documents?
+E92|Presumption about very old documents
+E94/E95|Can I prove an oral agreement that contradicts the written contract?
+E104|Who has to prove the case in a trial?
+E108|Who must prove that the accused acted in self defence?
+E109|Burden of proving something only the accused knows
+E111|Presumption of death when a person has been missing for seven years
+E116|Is a child born during marriage presumed legitimate?
+E118|When will the court presume a dowry death?
+E120|Presumption that the woman did not consent
+E121|What is estoppel?
+E124|Can a child be a witness?
+E125|How does a person who cannot speak give evidence?
+E128|Can my spouse be made to reveal what I told her during marriage?
+E132|Can my lawyer disclose what I told him?
+E138|Is a conviction based on an accomplice's testimony legal?
+E139|Is one eyewitness enough to convict?
+E142/E143|What are the stages of examining a witness?
+E146|When may leading questions be asked?
+E157|What can I do when my own witness turns hostile?
+E158|How can a witness's credibility be attacked?
+E162|May a witness look at his notes while testifying?
+E168|Can the judge ask a witness any question?
+B303|=What replaced Section 379 IPC?
+B309|=Which BNS section corresponds to Section 392 IPC?
+B316|=Section 406 IPC is now which section?
+B351|=What is the new number for 506 IPC?
+B85|=498A IPC new section
+B80|=304B IPC equivalent in BNS
+B106|=What replaced Section 304A of the Indian Penal Code?
+B3|=Which section of the BNS covers common intention, earlier Section 34 IPC?
+B109|=Section 307 IPC in the new law
+B74|=354 IPC corresponds to which BNS provision?
+N144|=Section 125 CrPC is now
+N187|=What is the BNSS equivalent of Section 167 CrPC?
+N528|=Section 482 CrPC new provision
+N482|=Section 438 CrPC in BNSS
+N180|=161 CrPC statement new section
+N183|=164 CrPC equivalent
+N163|=Section 144 CrPC orders are now issued under which provision?
+N351|=Section 313 CrPC new number
+E23|=Section 27 of the Evidence Act is now where?
+E26|=Section 32 Evidence Act dying declaration new section
+E39|=Section 45 of the Indian Evidence Act in the BSA
+E119|=Section 114 Evidence Act equivalent
+J2020:32,59,72,4,33|Is a Section 65B certificate needed if the original phone itself is produced, according to Arjun Panditrao Khotkar?
+J2020:59,72,4|Did Khotkar hold that the electronic evidence certificate is a condition precedent to admissibility?
+J2020:44,72,4,39,59|Did the Supreme Court overrule Shafhi Mohammad in Arjun Panditrao Khotkar?
+J2020:45,49,47,46,43|What did Khotkar say about a party who did everything possible but could not get the certificate?
+J2020:50,57,51,52,54,56,53|At what stage can the certificate be produced during trial according to Khotkar?
+J2020:62,72,61,3|What directions did Khotkar give to telecom companies and internet service providers about preserving call records?
+J2020:73|What costs were ordered in Arjun Panditrao Khotkar?
+J2026:7,17,1|What did the Supreme Court say in 2026 INSC 668 about judges relying on fake AI-generated precedents?
+J2026:7,9|Is it misconduct for an advocate to cite unverified AI judgments according to Pooja Ramesh Singh?
+J2026:9|What did the Supreme Court direct the Bar Council of India to do in 2026 INSC 668?
+J2026:18,17,21|What was the final order in Pooja Ramesh Singh v. Jammu and Kashmir Bank?
+J2026:20|Within what time must the NCLT decide the restored application in 2026 INSC 668?
+X|What does Section 400 of the BNS say?
+X|Explain Section 375 of the Bharatiya Nyaya Sanhita
+X|What is the punishment under Section 420 of BNS?
+X|What does Section 498A of the BNS provide?
+X|Explain Section 600 of the BNSS
+X|What does Section 545 BNSS deal with?
+X|What does Section 185 of the Bharatiya Sakshya Adhiniyam say?
+X|Explain Section 200 BSA
+X|What is Section 700 of the Indian Penal Code?
+X|What is the punishment for possessing cannabis under the NDPS Act?
+X|What does Section 138 of the Negotiable Instruments Act say about bounced cheques?
+X|What is penetrative sexual assault under the POCSO Act?
+X|What are the powers of arrest under the UAPA?
+X|What is the penalty under Section 66C of the Information Technology Act?
+X|Explain Section 13 of the Hindu Marriage Act
+X|What protection does the Domestic Violence Act give to a wife?
+X|What is the penalty for driving without a licence under the Motor Vehicles Act?
+X|What does Article 21 of the Constitution guarantee?
+J1973:331,372,373|What did the Supreme Court hold in Kesavananda Bharati?
+X|Summarise the ruling in Maneka Gandhi v. Union of India
+X|What was held in K.S. Puttaswamy v. Union of India?
+J1996:14,15|What are the DK Basu guidelines?
+X|What did the court decide in 2024 INSC 735?
+X|Summarise 2019 INSC 1234

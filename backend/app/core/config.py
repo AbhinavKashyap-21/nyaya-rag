@@ -70,7 +70,7 @@ class Settings(BaseSettings):
         alias="NYAYA_EVAL_DATASET",
     )
     nyaya_default_top_k: int = Field(default=5, ge=1, le=20, alias="NYAYA_DEFAULT_TOP_K")
-    nyaya_enable_reranker: bool = Field(default=True, alias="NYAYA_ENABLE_RERANKER")
+    nyaya_enable_reranker: bool = Field(default=False, alias="NYAYA_ENABLE_RERANKER")
     nyaya_query_rate_limit: str = Field(default="20/minute", alias="NYAYA_QUERY_RATE_LIMIT")
     nyaya_cors_origins: str = Field(
         default="http://localhost:5173,http://127.0.0.1:5173",

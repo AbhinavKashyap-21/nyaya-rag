@@ -1,13 +1,18 @@
-export function Footer() {
+interface FooterProps {
+  onOpenEvals: () => void;
+}
+
+export function Footer({ onOpenEvals }: FooterProps) {
   return (
-    <footer className="site-footer" aria-label="Footer and legal disclaimer">
-      <div className="site-footer-inner">
-        <p className="site-footer-note">
-          Citation-grounded Indian legal research workbench · For informational &amp; research use
-          only, not formal legal advice.
-        </p>
-        <p className="site-footer-author">Created by Abhinav Kashyap</p>
-      </div>
+    <footer className="footer">
+      <p>For research and study. This is not legal advice.</p>
+      <p>
+        <button type="button" onClick={onOpenEvals}>
+          Accuracy benchmark
+        </button>
+        <a href="/intro.html">Watch the intro</a>
+        <span>Created by Abhinav Kashyap</span>
+      </p>
     </footer>
   );
 }

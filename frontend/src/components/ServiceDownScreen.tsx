@@ -82,21 +82,20 @@ export function ServiceDownScreen({
             <ServerOff size={13} aria-hidden="true" />
             <span>
               {import.meta.env.DEV
-                ? `BACKEND UNREACHABLE · ${badgeCode}`
-                : "SERVICE TEMPORARILY UNAVAILABLE"}
+                ? `Backend unreachable: ${badgeCode}`
+                : "Temporarily unavailable"}
             </span>
           </span>
         </div>
 
         <h2 className="service-down-title">
-          {import.meta.env.DEV
-            ? "Nyaya-RAG Research Engine is Offline"
-            : "Nyaya-RAG Research Engine is Waking Up"}
+          {import.meta.env.DEV ? "The research server is offline" : "The research server is waking up"}
         </h2>
         <p className="service-down-lead">
           {import.meta.env.DEV
             ? "The frontend cannot reach the FastAPI retrieval and verification server. Live legal queries and evaluations are paused until the backend responds."
-            : "The legal research server is starting up or temporarily unreachable. Please wait a few seconds and retry—cold starts can take up to 45 seconds."}
+            : "The legal research server is starting up or temporarily unreachable. A cold start can take up to 45 seconds."}{" "}
+          Convert, Drill and Casebook work in the meantime.
         </p>
 
         {import.meta.env.DEV && (
@@ -152,12 +151,12 @@ export function ServiceDownScreen({
             {isChecking ? (
               <>
                 <Loader2 size={14} className="spin" aria-hidden="true" />
-                <span>Checking Health…</span>
+                <span>Checking…</span>
               </>
             ) : (
               <>
                 <RefreshCw size={14} aria-hidden="true" />
-                <span>Retry Connection</span>
+                <span>Try again</span>
               </>
             )}
           </button>
@@ -170,7 +169,7 @@ export function ServiceDownScreen({
             {autoRetryPaused ? (
               <>
                 <Play size={12} aria-hidden="true" />
-                <span>Resume Auto-Retry</span>
+                <span>Resume auto-retry</span>
               </>
             ) : (
               <>
@@ -187,7 +186,7 @@ export function ServiceDownScreen({
               onClick={onViewCachedHistory}
             >
               <History size={13} aria-hidden="true" />
-              <span>View Cached Session History ({cachedHistoryCount})</span>
+              <span>View your history ({cachedHistoryCount})</span>
             </button>
           )}
         </div>

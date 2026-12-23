@@ -1,4 +1,5 @@
-export type ResponseMode = "research" | "irac" | "moot_pack";
+/** "law" quotes the sections found and uses no AI. */
+export type ResponseMode = "law" | "research" | "irac" | "moot_pack";
 
 /** Matches `QueryRequest` in backend/app/main.py */
 export interface QueryRequest {
@@ -10,25 +11,20 @@ export interface QueryRequest {
   response_mode?: ResponseMode;
 }
 
-export interface CrosswalkEntry {
-  legacy_chunk_id: string;
-  legacy_ref: string;
-  active_chunk_id: string;
-  active_ref: string;
-  sample_question: string;
-}
-
-export interface CrosswalkListResponse {
-  count: number;
-  entries: CrosswalkEntry[];
-}
-
 export interface CrosswalkBadge {
   chunk_id: string;
   status: string;
   supersedes: string[];
   superseded_by: string[];
   summary: string;
+}
+
+/** One section of an Act, or one paragraph of a judgment, word for word. */
+export interface LawSection {
+  section_id: string;
+  title: string;
+  repealed: boolean;
+  passages: { chunk_id: string; text: string }[];
 }
 
 /** Matches `QueryResponse` in backend/app/main.py */
@@ -40,6 +36,9 @@ export interface QueryResponse {
   verification_reason: string;
   repealed_excluded?: boolean;
   crosswalks?: CrosswalkBadge[];
+  llm_provider_used?: string;
+  /** Filled for "law" answers and when an AI answer was held back. */
+  law?: LawSection[];
 }
 
 /** Matches `CorpusStatsResponse` in backend/app/ingestion/schemas.py */
@@ -207,4 +206,8 @@ export interface HistoryEntry {
   timestamp: string;
   response: QueryResponse;
   latencyMs: number;
+  /** Absent on entries saved before these were recorded. */
+  mode?: ResponseMode;
+  asOfYear?: number;
+  includeRepealed?: boolean;
 }

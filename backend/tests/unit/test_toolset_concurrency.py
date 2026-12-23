@@ -11,6 +11,12 @@ from app.retrieval.reranker import ScoredChunk
 class _StubRetriever:
     """Minimal retriever stub returning distinct chunks depending on query text."""
 
+    def get_section_chunks(self, section_id: str) -> list[LegalChunk]:
+        return []
+
+    def best_matches(self, query: str, chunks: list[LegalChunk], limit: int) -> list[LegalChunk]:
+        return chunks[:limit]
+
     def retrieve(
         self,
         query: str,
@@ -83,7 +89,7 @@ async def test_toolset_isolates_state_across_concurrent_tasks() -> None:
     assert res_a[1] == ["CRPC_1973_SEC_41_REPEALED->BNSS_2023_SEC_35_SUB_1"]
 
     assert res_b[0] == {"BNS_2023_SEC_318_SUB_1"}
-    assert res_b[1] == ["IPC_1860_SEC_420_REPEALED->BNS_2023_SEC_318_SUB_1"]
+    assert res_b[1] == ["IPC_1860_SEC_420_REPEALED->BNS_2023_SEC_318_SUB_4"]
 
 
 def test_lookup_statutory_mapping_matches_subsection_chunk_ids() -> None:
@@ -92,6 +98,19 @@ def test_lookup_statutory_mapping_matches_subsection_chunk_ids() -> None:
 
     assert result["count"] == 1
     assert result["matches"][0]["current_chunk_id"] == "BNSS_2023_SEC_35_SUB_1"
+
+
+def test_lookup_pairs_each_section_with_its_own_act() -> None:
+    toolset = LegalResearchToolset(retriever=_StubRetriever())  # type: ignore[arg-type]
+
+    def targets(citation: str) -> set[str | None]:
+        return {m["current_chunk_id"] for m in toolset.lookup_statutory_mapping(citation)["matches"]}
+
+    assert targets("Section 302 of the Indian Penal Code, 1860") == {"BNS_2023_SEC_103_SUB_1"}
+    assert targets("IPC 302 and 307") == {"BNS_2023_SEC_103_SUB_1", "BNS_2023_SEC_109_SUB_1"}
+    assert targets("Section 482 CrPC") == {"BNSS_2023_SEC_528"}
+    assert targets("What does the IPC say about theft?") == set()
+    assert targets("2020 INSC 453 on the Evidence Act") == set()
 
 
 async def test_search_statute_and_precedent_runs_concurrently() -> None:
@@ -112,3 +131,50 @@ async def test_search_statute_and_precedent_runs_concurrently() -> None:
         }
     finally:
         toolset.reset_request_state(token)
+
+
+def test_lookup_recognises_well_known_sections_without_an_act() -> None:
+    toolset = LegalResearchToolset(retriever=_StubRetriever())  # type: ignore[arg-type]
+
+    def targets(citation: str) -> list[str | None]:
+        return [m["current_chunk_id"] for m in toolset.lookup_statutory_mapping(citation)["matches"]]
+
+    assert targets("What is 420?") == ["BNS_2023_SEC_318_SUB_4"]
+    assert targets("What is section 12?") == []
+
+
+def test_search_brings_the_punishment_with_the_definition() -> None:
+    def passage(sub: int, text: str) -> LegalChunk:
+        return LegalChunk(
+            chunk_id=f"BNS_2023_SEC_318_SUB_{sub}",
+            text=text,
+            metadata=ChunkMetadata(
+                doc_type=DocumentType.STATUTE,
+                status=LegalStatus.ACTIVE,
+                act_or_citation="BNS_2023",
+                section_or_para=f"318({sub})",
+                year=2023,
+            ),
+        )
+
+    section = [
+        passage(1, "Cheating is defined here."),
+        passage(2, "Whoever cheats shall be punished with imprisonment."),
+        passage(3, "An illustration."),
+    ]
+
+    class Retriever(_StubRetriever):
+        def get_section_chunks(self, section_id: str) -> list[LegalChunk]:
+            return section if section_id == "BNS_2023_SEC_318" else []
+
+    toolset = LegalResearchToolset(retriever=Retriever())  # type: ignore[arg-type]
+    for question, expected in (
+        ("What is the punishment for cheating?", ["SUB_1", "SUB_2"]),
+        ("What is cheating?", ["SUB_1", "SUB_2", "SUB_3"]),
+    ):
+        state, token = toolset.start_request_state(False, None)
+        try:
+            toolset.search_legal_corpus(question)
+            assert [cid[-5:] for cid in state.chunks_by_id] == expected
+        finally:
+            toolset.reset_request_state(token)

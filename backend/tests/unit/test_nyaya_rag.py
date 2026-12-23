@@ -131,6 +131,28 @@ def test_fts5_lexical_search_persists_across_restarts(
     assert restarted_retriever.get_chunk("NON_EXISTENT_999") is None
 
 
+def test_section_id_resolves_when_only_subsections_are_indexed(tmp_path: Path) -> None:
+    text = (
+        "64. Punishment for rape.—(1) Whoever commits rape shall be punished.\n"
+        "(2) Whoever, being a police officer, commits rape shall be punished.\n"
+        "65. Punishment for rape in certain cases.—Whoever commits rape on a child."
+    )
+    retriever = HybridLegalRetriever(
+        collection_name="sections", persist_directory=str(tmp_path / "chroma"), reranker=None
+    )
+    retriever.index_chunks(
+        StatuteParser("BNS_2023", 2023).parse_text(text), corpus_version="v1", activate=True
+    )
+
+    first = retriever.get_chunk("BNS_2023_SEC_64")
+    assert first is not None and first.chunk_id == "BNS_2023_SEC_64_SUB_1"
+    assert [c.chunk_id for c in retriever.get_section_chunks("BNS_2023_SEC_64")] == [
+        "BNS_2023_SEC_64_SUB_1",
+        "BNS_2023_SEC_64_SUB_2",
+    ]
+    assert retriever.get_section_chunks("BNS_2023_SEC_6") == []
+
+
 def test_corpus_version_filtering_and_blue_green_swap(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

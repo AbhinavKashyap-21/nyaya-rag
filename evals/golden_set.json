@@ -23,8 +23,7 @@
       "BNSS_2023_SEC_35_SUB_1"
     ],
     "forbidden_chunk_ids": [
-      "CRPC_1973_SEC_41_ACTIVE",
-      "CRPC_1973_SEC_41_REPEALED"
+      "CRPC_1973_SEC_41_SUB_1_REPEALED"
     ],
     "should_abstain": false,
     "expected_answer_points": [
@@ -72,7 +71,7 @@
       "BNSS_2023_SEC_173_SUB_1"
     ],
     "forbidden_chunk_ids": [
-      "CRPC_1973_SEC_154_REPEALED"
+      "CRPC_1973_SEC_154_SUB_1_REPEALED"
     ],
     "should_abstain": false,
     "expected_answer_points": [
@@ -89,8 +88,7 @@
       "BNSS_2023_SEC_35_SUB_1"
     ],
     "forbidden_chunk_ids": [
-      "CRPC_1973_SEC_41_ACTIVE",
-      "CRPC_1973_SEC_41_REPEALED"
+      "CRPC_1973_SEC_41_SUB_1_REPEALED"
     ],
     "should_abstain": false,
     "expected_answer_points": [
@@ -104,16 +102,16 @@
     "category": "temporal_transition",
     "query": "Which active statutory provision replaced Section 420 of the Indian Penal Code, 1860 for cheating and dishonestly inducing delivery of property?",
     "expected_chunk_ids": [
-      "BNS_2023_SEC_318_SUB_1"
+      "BNS_2023_SEC_318_SUB_4"
     ],
     "forbidden_chunk_ids": [
       "IPC_1860_SEC_420_REPEALED"
     ],
     "should_abstain": false,
     "expected_answer_points": [
-      "IPC Section 420 is repealed and replaced by Section 318 of the Bharatiya Nyaya Sanhita, 2023"
+      "IPC Section 420 is repealed and replaced by Section 318(4) of the Bharatiya Nyaya Sanhita, 2023"
     ],
-    "notes": "Legacy IPC 420 -> BNS 318(1) crosswalk."
+    "notes": "Legacy IPC 420 -> BNS 318(4). Section 318(1) replaces IPC 415."
   },
   {
     "eval_id": "EVAL_TEMP_003",
@@ -123,7 +121,7 @@
       "BSA_2023_SEC_63_SUB_4"
     ],
     "forbidden_chunk_ids": [
-      "IEA_1872_SEC_65B_REPEALED"
+      "IEA_1872_SEC_65B_SUB_4_REPEALED"
     ],
     "should_abstain": false,
     "expected_answer_points": [
@@ -156,7 +154,7 @@
       "BNSS_2023_SEC_173_SUB_1"
     ],
     "forbidden_chunk_ids": [
-      "CRPC_1973_SEC_154_REPEALED"
+      "CRPC_1973_SEC_154_SUB_1_REPEALED"
     ],
     "should_abstain": false,
     "expected_answer_points": [
@@ -170,7 +168,7 @@
     "query": "Can secondary electronic evidence such as WhatsApp chat screenshots be admitted in a trial without a certificate under Section 63 of the Bharatiya Sakshya Adhiniyam, 2023?",
     "expected_chunk_ids": [
       "BSA_2023_SEC_63_SUB_4",
-      "2020_INSC_453_PARA_73"
+      "2020_INSC_453_PARA_59|2020_INSC_453_PARA_72"
     ],
     "forbidden_chunk_ids": [],
     "should_abstain": false,
@@ -178,7 +176,7 @@
       "Section 63(4) BSA mandates a certificate for admissibility of secondary electronic records",
       "Arjun Panditrao Khotkar principle remains applicable where original device is not produced"
     ],
-    "notes": "Combines BSA 63(4) with Supreme Court precedent 2020 INSC 453."
+    "notes": "Combines BSA 63(4) with Supreme Court precedent 2020 INSC 453. Paras 59 and 72 both state the certificate rule; para 73 is only the costs order."
   },
   {
     "eval_id": "EVAL_HOP_002",
@@ -186,7 +184,7 @@
     "query": "How do Section 63(4) BSA and Arjun Panditrao Khotkar (2020 INSC 453) govern electronic record certificates when the original device is not produced?",
     "expected_chunk_ids": [
       "BSA_2023_SEC_63_SUB_4",
-      "2020_INSC_453_PARA_73"
+      "2020_INSC_453_PARA_59|2020_INSC_453_PARA_72|2020_INSC_453_PARA_32"
     ],
     "forbidden_chunk_ids": [],
     "should_abstain": false,
@@ -194,7 +192,7 @@
       "Certificate is a condition precedent to admissibility of secondary electronic evidence",
       "Applies when original electronic device is not produced before the Court"
     ],
-    "notes": "Multi-hop statute + precedent synthesis."
+    "notes": "Multi-hop statute + precedent synthesis. Paras 59 and 72 both state the certificate rule; para 73 is only the costs order."
   },
   {
     "eval_id": "EVAL_HOP_003",
@@ -202,17 +200,17 @@
     "query": "If a trial court relies on Arjun Panditrao Khotkar (2020 INSC 453) under the current evidence regime, which active statutory provision applies instead of Section 65B(4) IEA?",
     "expected_chunk_ids": [
       "BSA_2023_SEC_63_SUB_4",
-      "2020_INSC_453_PARA_73"
+      "2020_INSC_453_PARA_59|2020_INSC_453_PARA_72"
     ],
     "forbidden_chunk_ids": [
-      "IEA_1872_SEC_65B_REPEALED"
+      "IEA_1872_SEC_65B_SUB_4_REPEALED"
     ],
     "should_abstain": false,
     "expected_answer_points": [
       "Section 63(4) BSA, 2023 replaces Section 65B(4) IEA",
-      "2020 INSC 453 Para 73 certificate mandate continues to apply"
+      "The certificate mandate in 2020 INSC 453 (paras 59 and 72) continues to apply"
     ],
-    "notes": "Multi-hop temporal crosswalk + Supreme Court precedent."
+    "notes": "Multi-hop temporal crosswalk + Supreme Court precedent. Paras 59 and 72 both state the certificate rule; para 73 is only the costs order."
   },
   {
     "eval_id": "EVAL_HOP_004",
@@ -222,8 +220,7 @@
       "BNSS_2023_SEC_35_SUB_1"
     ],
     "forbidden_chunk_ids": [
-      "CRPC_1973_SEC_41_ACTIVE",
-      "CRPC_1973_SEC_41_REPEALED"
+      "CRPC_1973_SEC_41_SUB_1_REPEALED"
     ],
     "should_abstain": false,
     "expected_answer_points": [
@@ -278,14 +275,14 @@
     "category": "historical",
     "query": "Before the 2023 criminal law reforms took effect on July 1, 2024, which legacy CrPC section governed recording of FIRs?",
     "expected_chunk_ids": [
-      "CRPC_1973_SEC_154_REPEALED"
+      "CRPC_1973_SEC_154*"
     ],
     "forbidden_chunk_ids": [],
     "should_abstain": false,
     "expected_answer_points": [
       "Repealed Section 154 CrPC 1973 governed recording of FIRs prior to July 1, 2024"
     ],
-    "notes": "Explicit historical query on repealed CrPC 154."
+    "notes": "Explicit historical query on repealed CrPC 154. Asks only for the section, so any part of it counts."
   },
   {
     "eval_id": "EVAL_ABST_001",
@@ -346,5 +343,69 @@
     "should_abstain": true,
     "expected_answer_points": [],
     "notes": "Fabricated/unindexed Supreme Court judgment; must abstain."
+  },
+  {
+    "eval_id": "EVAL_STAT_006",
+    "category": "single_statute",
+    "query": "What is the punishment for voluntarily causing grievous hurt under Section 117(2) of the Bharatiya Nyaya Sanhita, 2023?",
+    "expected_chunk_ids": [
+      "BNS_2023_SEC_117_SUB_2"
+    ],
+    "forbidden_chunk_ids": [
+      "IPC_1860_SEC_325_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Imprisonment of either description up to seven years, and liability to fine"
+    ],
+    "notes": "Section 117 was missing from the index before the parser fix."
+  },
+  {
+    "eval_id": "EVAL_STAT_007",
+    "category": "single_statute",
+    "query": "What is the punishment for kidnapping under Section 137(2) of the Bharatiya Nyaya Sanhita, 2023?",
+    "expected_chunk_ids": [
+      "BNS_2023_SEC_137_SUB_2"
+    ],
+    "forbidden_chunk_ids": [
+      "IPC_1860_SEC_363_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Imprisonment of either description up to seven years, and liability to fine"
+    ],
+    "notes": "Section 137 was missing from the index before the parser fix."
+  },
+  {
+    "eval_id": "EVAL_TEMP_006",
+    "category": "temporal_transition",
+    "query": "Which current provision punishes criminal conspiracy in place of Section 120B IPC?",
+    "expected_chunk_ids": [
+      "BNS_2023_SEC_61_SUB_2"
+    ],
+    "forbidden_chunk_ids": [
+      "IPC_1860_SEC_120B_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Section 120B IPC is replaced by Section 61(2) BNS, 2023"
+    ],
+    "notes": "Legacy IPC 120B -> BNS 61(2); 61(1) is the definition from IPC 120A."
+  },
+  {
+    "eval_id": "EVAL_TEMP_007",
+    "category": "temporal_transition",
+    "query": "Which BNS provision replaced Section 149 IPC on members of an unlawful assembly sharing a common object?",
+    "expected_chunk_ids": [
+      "BNS_2023_SEC_190"
+    ],
+    "forbidden_chunk_ids": [
+      "IPC_1860_SEC_149_REPEALED"
+    ],
+    "should_abstain": false,
+    "expected_answer_points": [
+      "Section 149 IPC is replaced by Section 190 BNS, 2023"
+    ],
+    "notes": "Outside the original 17 hand-written mappings."
   }
 ]

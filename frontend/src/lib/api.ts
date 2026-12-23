@@ -2,7 +2,6 @@ import type {
   ApiErrorInfo,
   ChunkDetailResponse,
   CorpusStatsResponse,
-  CrosswalkListResponse,
   EvalHistoryResponse,
   EvalRunRequest,
   EvalRunResponse,
@@ -243,6 +242,8 @@ export async function submitQuery(
       question: payload.question.trim(),
       user_id: payload.user_id?.trim() || "researcher",
       include_repealed: payload.include_repealed ?? false,
+      response_mode: payload.response_mode ?? "research",
+      bypass_cache: payload.bypass_cache ?? false,
       ...(payload.as_of_year !== undefined ? { as_of_year: payload.as_of_year } : {}),
     };
 
@@ -326,12 +327,16 @@ export async function fetchCorpusStats(signal?: AbortSignal): Promise<CorpusStat
     throw new NyayaApiError(normalizeFetchError(err, url));
   }
 }
+
 export async function fetchChunkDetail(
   chunkId: string,
-  signal?: AbortSignal,
+  options: { wholeSection?: boolean; signal?: AbortSignal } = {},
 ): Promise<ChunkDetailResponse> {
   const normalized = chunkId.trim().toUpperCase();
-  const url = resolveApiUrl(`/chunks/${encodeURIComponent(normalized)}`);
+  const { wholeSection = false, signal } = options;
+  const url = resolveApiUrl(
+    `/chunks/${encodeURIComponent(normalized)}${wholeSection ? "?whole_section=true" : ""}`,
+  );
   try {
     const init: RequestInit = {
       method: "GET",
@@ -366,38 +371,6 @@ export async function fetchChunkDetail(
       });
     }
     return data;
-  } catch (err) {
-    throw new NyayaApiError(normalizeFetchError(err, url));
-  }
-}
-
-export async function fetchCrosswalkMappings(
-  query?: string,
-  signal?: AbortSignal,
-): Promise<CrosswalkListResponse> {
-  const qs = query && query.trim().length > 0 ? `?q=${encodeURIComponent(query.trim())}` : "";
-  const url = resolveApiUrl(`/crosswalk${qs}`);
-  try {
-    const init: RequestInit = {
-      method: "GET",
-      headers: { Accept: "application/json" },
-    };
-    if (signal !== undefined) {
-      init.signal = signal;
-    }
-    const response = await fetch(url, init);
-    if (!response.ok) {
-      const text = await response.text().catch(() => "");
-      const detail = extractFastApiDetail(text);
-      throw new NyayaApiError({
-        category: "http",
-        title: `Crosswalk lookup failed (HTTP ${response.status})`,
-        message: detail ?? `GET /crosswalk returned HTTP ${response.status}.`,
-        statusCode: response.status,
-        detail,
-      });
-    }
-    return (await response.json()) as CrosswalkListResponse;
   } catch (err) {
     throw new NyayaApiError(normalizeFetchError(err, url));
   }

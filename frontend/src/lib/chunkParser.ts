@@ -4,6 +4,7 @@ import type {
   ChunkStatusHint,
   ParsedChunkMeta,
 } from "../types/api";
+import { citationOf } from "../utils/citations";
 
 /** Matches `CHUNK_CITATION_PATTERN` in backend/app/agents/verifier.py */
 const CHUNK_CITATION_REGEX = /\[([A-Z0-9_]+)\]/g;
@@ -108,25 +109,26 @@ export function parseChunkId(rawId: string): ParsedChunkMeta {
   const rawSegments = chunkId.split("_").filter(Boolean);
 
   // 1. Neutral citation judgment pattern: e.g., 2020_INSC_453_PARA_73
-  const judgmentMatch = /^(\d{4})_([A-Z]+)_(\d+)(?:_PARA_([A-Z0-9]+))?(?:_(ACTIVE|REPEALED|AMENDED))?$/.exec(
+  const judgmentMatch = /^(\d{4})_([A-Z]+)_(\d+)(?:_(PARA|PAGE)_([A-Z0-9]+))?(?:_V\d+)?$/.exec(
     chunkId,
   );
   if (judgmentMatch !== null) {
     const yearStr = judgmentMatch[1];
     const courtCode = judgmentMatch[2] ?? "INSC";
     const docketNum = judgmentMatch[3] ?? "";
-    const paraNum = judgmentMatch[4] ?? null;
+    const paraNum = judgmentMatch[5] ?? null;
+    const unit = judgmentMatch[4] === "PAGE" ? "PDF page" : "Para";
     const year = yearStr !== undefined ? Number.parseInt(yearStr, 10) : null;
     const court = COURT_CODE_MAP[courtCode] ?? `${courtCode} Court`;
-    const citationLabel = `${yearStr ?? ""} ${courtCode} ${docketNum}`.trim();
+    const citationLabel = citationOf(`${yearStr ?? ""}_${courtCode}_${docketNum}`);
 
     return {
       chunkId,
       kind: "judgment",
       actOrCitationCode: citationLabel,
-      displayTitle: paraNum !== null ? `${citationLabel}, Para ${paraNum}` : citationLabel,
+      displayTitle: paraNum !== null ? `${citationLabel}, ${unit} ${paraNum}` : citationLabel,
       year,
-      sectionOrPara: paraNum !== null ? `Para ${paraNum}` : null,
+      sectionOrPara: paraNum !== null ? `${unit} ${paraNum}` : null,
       subsection: null,
       court,
       statusHint: "precedent",
@@ -249,12 +251,18 @@ export function formatPinpointCitation(
   const effectiveKind = detail?.doc_type ?? meta.kind;
 
   if (effectiveKind === "judgment") {
-    const rawCitation = (detail?.act_or_citation ?? meta.actOrCitationCode).replace(/_/g, " ");
+    const rawCitation = citationOf(detail?.act_or_citation ?? meta.actOrCitationCode);
     const rawPara = (detail?.section_or_para ?? meta.sectionOrPara ?? "")
       .replace(/^Para\s+/i, "")
       .trim();
     const caseTitle = detail?.parent_heading?.trim();
-    const paraPart = rawPara.length > 0 && rawPara !== "HEADER_META" ? `, ¶ ${rawPara}` : "";
+    const isPage = /^(PDF )?page /i.test(rawPara);
+    const paraPart =
+      rawPara.length === 0 || rawPara === "HEADER_META"
+        ? ""
+        : isPage
+          ? `, PDF ${rawPara.replace(/^PDF /, "")}`
+          : `, ¶ ${rawPara}`;
 
     if (
       caseTitle !== undefined &&

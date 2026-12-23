@@ -29,8 +29,14 @@ if str(_BACKEND_DIR) not in sys.path:
 
 from app.core.config import get_settings  # noqa: E402
 from app.ingestion.judgment_parser import JudgmentParser  # noqa: E402
+from app.ingestion.older_judgments import OLDER_JUDGMENTS  # noqa: E402
+from app.ingestion.older_judgments import parse_pdf as parse_older_judgment  # noqa: E402
 from app.ingestion.schemas import LegalChunk, LegalStatus  # noqa: E402
-from app.ingestion.statute_parser import CORE_CRIMINAL_CROSSWALK, StatuteParser  # noqa: E402
+from app.ingestion.statute_parser import (  # noqa: E402
+    CORE_CRIMINAL_CROSSWALK,
+    StatuteParser,
+    find_missing_sections,
+)
 from app.retrieval.hybrid_search import HybridLegalRetriever, deduplicate_chunks  # noqa: E402
 
 _STATUTE_CODE_HINTS: tuple[tuple[str, str, int, LegalStatus], ...] = (
@@ -102,6 +108,18 @@ class CorpusCoverageReport:
     active_chunks: int
     repealed_chunks: int
     flagged_files: list[FileParseSummary]
+    missing_sections: dict[str, list[int]]
+
+
+def format_section_ranges(numbers: list[int]) -> str:
+    """Formats ``[42, 43, 44, 50]`` as ``42-44, 50``."""
+    ranges: list[list[int]] = []
+    for number in numbers:
+        if ranges and number == ranges[-1][1] + 1:
+            ranges[-1][1] = number
+        else:
+            ranges.append([number, number])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in ranges)
 
 
 def infer_statute_metadata(pdf_path: Path) -> tuple[str, int, LegalStatus]:
@@ -288,6 +306,27 @@ def parse_directories(
             citation, case_title, year = infer_judgment_metadata(pdf_path)
             citation_key = citation.replace(" ", "_")
             try:
+                if pdf_path.stem in OLDER_JUDGMENTS:
+                    citation_key = pdf_path.stem
+                    older, page_count, extracted_chars = parse_older_judgment(pdf_path)
+                    stamp = {"corpus_version": corpus_version, "ingested_at": ingested_at}
+                    all_chunks.extend(
+                        c.model_copy(update={"metadata": c.metadata.model_copy(update=stamp)})
+                        for c in older
+                    )
+                    summaries.append(
+                        FileParseSummary(
+                            path=pdf_path,
+                            doc_type="judgment",
+                            label=citation_key,
+                            chunk_count=len(older),
+                            extracted_chars=extracted_chars,
+                            page_count=page_count,
+                            chars_per_page=round(extracted_chars / max(page_count, 1), 1),
+                            sample_ids=[c.chunk_id for c in older[:3]],
+                        )
+                    )
+                    continue
                 probe_parser = JudgmentParser(
                     neutral_citation=citation,
                     case_title=case_title,
@@ -393,6 +432,9 @@ def build_coverage_report(
         active_chunks=active_chunks,
         repealed_chunks=repealed_chunks,
         flagged_files=flagged,
+        missing_sections={
+            act: missing for act in sorted(by_act) if (missing := find_missing_sections(act, chunks))
+        },
     )
 
 
@@ -465,6 +507,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Exit non-zero if any PDF fails to parse or yields zero chunks.",
     )
+    parser.add_argument(
+        "--require-complete",
+        action="store_true",
+        help="Stop before indexing if any known Act is missing sections.",
+    )
     return parser.parse_args(argv)
 
 
@@ -515,6 +562,11 @@ def main(argv: list[str] | None = None) -> None:
     print(
         f"Status totals: ACTIVE={coverage.active_chunks}, REPEALED={coverage.repealed_chunks}"
     )
+
+    for act, missing in coverage.missing_sections.items():
+        print(f"[WARN:incomplete] {act} is missing {len(missing)} section(s): {format_section_ranges(missing)}")
+    if args.require_complete and coverage.missing_sections:
+        raise SystemExit("Stopped before indexing: some Acts are incomplete (see warnings above).")
 
     unique_chunks, duplicate_ids = deduplicate_chunks(chunks, corpus_version=args.corpus_version)
     if duplicate_ids:

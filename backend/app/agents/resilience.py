@@ -80,6 +80,7 @@ async def call_ollama_chat(
     timeout_seconds: float = 25.0,
     num_ctx: int = 4096,
     json_mode: bool = False,
+    schema: dict[str, Any] | None = None,
 ) -> str:
     """Calls Ollama's /api/chat endpoint with bounded timeout and deterministic options."""
     url = f"{base_url.rstrip('/')}/api/chat"
@@ -95,7 +96,9 @@ async def call_ollama_chat(
             "num_ctx": num_ctx,
         },
     }
-    if json_mode:
+    if schema is not None:
+        payload["format"] = schema
+    elif json_mode:
         payload["format"] = "json"
 
     async with httpx.AsyncClient(timeout=timeout_seconds) as client:

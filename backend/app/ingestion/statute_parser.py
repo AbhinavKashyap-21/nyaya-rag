@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import bisect
 import re
 from pathlib import Path
 
 import fitz  # PyMuPDF
 
+from app.ingestion.crosswalk import build_link_index, load_crosswalk_rows
 from app.ingestion.schemas import ChunkMetadata, DocumentType, LegalChunk, LegalStatus
+from app.ingestion.statute_layout import UNTITLED, extract_structured_text
 
 _ACT_DISPLAY_NAMES: dict[str, str] = {
     "BNS": "Bharatiya Nyaya Sanhita",
@@ -16,63 +19,34 @@ _ACT_DISPLAY_NAMES: dict[str, str] = {
     "IEA": "Indian Evidence Act",
 }
 
-CORE_CRIMINAL_CROSSWALK: dict[str, list[str]] = {
-    # Murder & culpable homicide / negligence / attempt
-    "BNS_2023_SEC_103": ["IPC_1860_SEC_302_REPEALED", "IPC_1860_SEC_302"],
-    "BNS_2023_SEC_103_SUB_1": ["IPC_1860_SEC_302_REPEALED"],
-    "IPC_1860_SEC_302_REPEALED": ["BNS_2023_SEC_103_SUB_1", "BNS_2023_SEC_103"],
-    "BNS_2023_SEC_106": ["IPC_1860_SEC_304A_REPEALED"],
-    "BNS_2023_SEC_106_SUB_1": ["IPC_1860_SEC_304A_REPEALED"],
-    "IPC_1860_SEC_304A_REPEALED": ["BNS_2023_SEC_106_SUB_1", "BNS_2023_SEC_106"],
-    "BNS_2023_SEC_109": ["IPC_1860_SEC_307_REPEALED"],
-    "BNS_2023_SEC_109_SUB_1": ["IPC_1860_SEC_307_REPEALED"],
-    "IPC_1860_SEC_307_REPEALED": ["BNS_2023_SEC_109_SUB_1", "BNS_2023_SEC_109"],
-    # Sexual offences
-    "BNS_2023_SEC_63": ["IPC_1860_SEC_375_REPEALED"],
-    "IPC_1860_SEC_375_REPEALED": ["BNS_2023_SEC_63"],
-    "BNS_2023_SEC_64": ["IPC_1860_SEC_376_REPEALED"],
-    "BNS_2023_SEC_64_SUB_1": ["IPC_1860_SEC_376_REPEALED"],
-    "IPC_1860_SEC_376_REPEALED": ["BNS_2023_SEC_64_SUB_1", "BNS_2023_SEC_64"],
-    # Cheating, cruelty, criminal conspiracy
-    "BNS_2023_SEC_318": ["IPC_1860_SEC_420", "IPC_1860_SEC_420_REPEALED"],
-    "BNS_2023_SEC_318_SUB_1": ["IPC_1860_SEC_420_REPEALED"],
-    "BNS_2023_SEC_318_SUB_4": ["IPC_1860_SEC_420_REPEALED"],
-    "IPC_1860_SEC_420_REPEALED": ["BNS_2023_SEC_318_SUB_1", "BNS_2023_SEC_318_SUB_4"],
-    "BNS_2023_SEC_85": ["IPC_1860_SEC_498A_REPEALED"],
-    "IPC_1860_SEC_498A_REPEALED": ["BNS_2023_SEC_85"],
-    "BNS_2023_SEC_61": ["IPC_1860_SEC_120B_REPEALED"],
-    "BNS_2023_SEC_61_SUB_1": ["IPC_1860_SEC_120B_REPEALED"],
-    "IPC_1860_SEC_120B_REPEALED": ["BNS_2023_SEC_61_SUB_1", "BNS_2023_SEC_61"],
-    # Arrest, FIR, statements, bail, inherent powers (CrPC -> BNSS)
-    "BNSS_2023_SEC_35": ["CRPC_1973_SEC_41_REPEALED"],
-    "BNSS_2023_SEC_35_SUB_1": ["CRPC_1973_SEC_41_REPEALED"],
-    "BNSS_2023_SEC_35_SUB_3": ["CRPC_1973_SEC_41A_REPEALED"],
-    "CRPC_1973_SEC_41_REPEALED": ["BNSS_2023_SEC_35_SUB_1"],
-    "CRPC_1973_SEC_41_SUB_1_REPEALED": ["BNSS_2023_SEC_35_SUB_1"],
-    "CRPC_1973_SEC_41A_REPEALED": ["BNSS_2023_SEC_35_SUB_3"],
-    "BNSS_2023_SEC_173": ["CRPC_1973_SEC_154_REPEALED"],
-    "BNSS_2023_SEC_173_SUB_1": ["CRPC_1973_SEC_154_REPEALED"],
-    "CRPC_1973_SEC_154_REPEALED": ["BNSS_2023_SEC_173_SUB_1"],
-    "BNSS_2023_SEC_180": ["CRPC_1973_SEC_161_REPEALED"],
-    "BNSS_2023_SEC_180_SUB_1": ["CRPC_1973_SEC_161_REPEALED"],
-    "CRPC_1973_SEC_161_REPEALED": ["BNSS_2023_SEC_180_SUB_1"],
-    "BNSS_2023_SEC_183": ["CRPC_1973_SEC_164_REPEALED"],
-    "BNSS_2023_SEC_183_SUB_1": ["CRPC_1973_SEC_164_REPEALED"],
-    "CRPC_1973_SEC_164_REPEALED": ["BNSS_2023_SEC_183_SUB_1"],
-    "BNSS_2023_SEC_482": ["CRPC_1973_SEC_438_REPEALED"],
-    "BNSS_2023_SEC_482_SUB_1": ["CRPC_1973_SEC_438_REPEALED"],
-    "CRPC_1973_SEC_438_REPEALED": ["BNSS_2023_SEC_482_SUB_1"],
-    "BNSS_2023_SEC_483": ["CRPC_1973_SEC_439_REPEALED"],
-    "BNSS_2023_SEC_483_SUB_1": ["CRPC_1973_SEC_439_REPEALED"],
-    "CRPC_1973_SEC_439_REPEALED": ["BNSS_2023_SEC_483_SUB_1"],
-    "BNSS_2023_SEC_528": ["CRPC_1973_SEC_482_REPEALED"],
-    "CRPC_1973_SEC_482_REPEALED": ["BNSS_2023_SEC_528"],
-    # Electronic evidence (IEA 65B -> BSA 63)
-    "BSA_2023_SEC_63": ["IEA_1872_SEC_65B_REPEALED"],
-    "BSA_2023_SEC_63_SUB_4": ["IEA_1872_SEC_65B_REPEALED", "IEA_1872_SEC_65B_SUB_4_REPEALED"],
-    "IEA_1872_SEC_65B_REPEALED": ["BSA_2023_SEC_63_SUB_4", "BSA_2023_SEC_63"],
-    "IEA_1872_SEC_65B_SUB_4_REPEALED": ["BSA_2023_SEC_63_SUB_4"],
+CORE_CRIMINAL_CROSSWALK: dict[str, list[str]] = build_link_index(load_crosswalk_rows())
+
+
+# Last numbered section of each Act, and numbers repealed so long ago that no text survives.
+_SECTION_TOTALS: dict[str, int] = {
+    "BNS_2023": 358,
+    "BNSS_2023": 531,
+    "BSA_2023": 170,
+    "IPC_1860": 511,
+    "CRPC_1973": 484,
+    "IEA_1872": 167,
 }
+_REPEALED_WITHOUT_TEXT: dict[str, frozenset[int]] = {"IPC_1860": frozenset(range(161, 166))}
+
+
+def find_missing_sections(act_code: str, chunks: list[LegalChunk]) -> list[int]:
+    """Lists section numbers the Act has but the parsed chunks do not."""
+    total = _SECTION_TOTALS.get(act_code)
+    if total is None:
+        return []
+    found = {
+        int(match.group(1))
+        for chunk in chunks
+        if chunk.metadata.act_or_citation == act_code
+        and (match := re.match(r"(\d+)", chunk.metadata.section_or_para)) is not None
+    }
+    skipped = _REPEALED_WITHOUT_TEXT.get(act_code, frozenset())
+    return [n for n in range(1, total + 1) if n not in found and n not in skipped]
 
 
 def _format_act_label(act_code: str) -> str:
@@ -110,6 +84,22 @@ def _crosswalk_search_aliases(chunk_id: str) -> list[str]:
     return [f"{sec} {act}", f"{act} {sec}"]
 
 
+def _split_into_windows(text: str, max_chars: int) -> list[str]:
+    """Splits long text at line breaks into pieces of about ``max_chars``."""
+    windows: list[str] = []
+    current: list[str] = []
+    size = 0
+    for line in text.splitlines():
+        if current and size + len(line) > max_chars:
+            windows.append("\n".join(current))
+            current, size = [], 0
+        current.append(line)
+        size += len(line) + 1
+    if any(line.strip() for line in current):
+        windows.append("\n".join(current))
+    return windows
+
+
 def disambiguate_chunk_ids(chunks: list[LegalChunk]) -> list[LegalChunk]:
     """Ensures distinct chunks never collide on chunk_id while dropping exact text duplicates."""
     seen_texts: dict[str, set[str]] = {}
@@ -144,8 +134,18 @@ class StatuteParser:
         r"(?m)^\s*(?P<sec_num>\d+[A-Z]?)\.\s+(?P<title>[^.—–\n]+)"
         r"(?:\.[—–-]+|[—–-]+|\n\s*[.—–-]+)\s*(?P<body>.*)"
     )
+    # One line per section, as statute_layout writes it. The title may hold periods ("“Year”. “Month”").
+    CANONICAL_SECTION_PATTERN = re.compile(
+        r"(?m)^(?P<sec_num>\d{1,3}[A-Z]{0,2})\.[ ](?P<title>[^\n—]{2,400}?)\.—(?P<body>.*)$"
+    )
+    # "[Trade Mark.] Rep. by the Trade and Merchandise Marks Act, 1958..."
+    OMITTED_SECTION_PATTERN = re.compile(
+        r"^\[?(?P<title>[^\]]{3,220})\]\s*[.—–]*\s*(?:Rep|Omitted)\b", re.DOTALL
+    )
+    STATE_AMENDMENT_PATTERN = re.compile(r"(?im)^\s*\[?\s*STATE\s+AMENDMENTS?\b")
     # Matches subsection boundaries like "(1) ", "(2) " at start of line or after newline
-    SUBSECTION_PATTERN = re.compile(r"(?:^|\n)\((?P<sub_num>\d+[a-z]?)\)\s+")
+    WINDOW_CHARS = 1800
+    SUBSECTION_PATTERN = re.compile(r"(?:^|\n)\s*\[?\((?P<sub_num>\d+[A-Za-z]{0,2})\)\s*")
     CHAPTER_PATTERN = re.compile(r"(?m)^(CHAPTER\s+[IVX0-9]+(?:\s*[:—–-]\s*|\s+)[^\n]+)")
     CLAUSE_SPLIT_PATTERN = re.compile(
         r"(?m)(?:^|\n)\s*(?P<kind>Provided\s+that|Explanation(?:\s*\d+)?\.?|Illustration(?:\s*\([a-z0-9]+\))?\.?)\b",
@@ -181,6 +181,9 @@ class StatuteParser:
         re.IGNORECASE,
     )
     ENACTED_SEC1_PATTERN = re.compile(
+        r"(?im)^\s*1\.\s*(?:[^\n—]{2,120}\.—)?\(1\)\s+This\s+(?:Act|Sanhita|Adhiniyam)\s+may\s+be\s+called\b"
+    )
+    MARGINAL_SEC1_PATTERN = re.compile(
         r"(?im)^\s*1\.\s*\(1\)\s+This\s+(?:Act|Sanhita|Adhiniyam)\s+may\s+be\s+called\b"
     )
     BE_IT_ENACTED_PATTERN = re.compile(
@@ -211,22 +214,14 @@ class StatuteParser:
         self.long_clause_threshold = long_clause_threshold
 
     def extract_clean_text_with_stats(self, pdf_path: Path) -> tuple[str, int]:
-        """Extracts full-page text via PyMuPDF, strips headers/footers, and returns (text, page_count)."""
+        """Extracts text with one canonical header line per section; returns (text, page_count)."""
         doc = fitz.open(pdf_path)
-        pages_text: list[str] = []
         page_count = len(doc)
-
-        for page in doc:
-            raw_page = page.get_text("text").replace("\xa0", " ").replace("\xad", "")
-            kept_lines = [
-                line
-                for line in raw_page.splitlines()
-                if not self.RUNNING_HEADER_FOOTER_PATTERN.match(line.strip())
-            ]
-            pages_text.append("\n".join(kept_lines))
-
+        raw_text = extract_structured_text(
+            doc,
+            lambda line: self.RUNNING_HEADER_FOOTER_PATTERN.match(line) is not None,
+        )
         doc.close()
-        raw_text = "\n".join(pages_text)
         raw_text = re.sub(r"-\n([a-z])", r"\1", raw_text)
         return raw_text, page_count
 
@@ -286,27 +281,30 @@ class StatuteParser:
         chunks: list[LegalChunk] = []
 
         if not part_matches:
-            chunk_id = f"{self.act_code}_SCHEDULE{status_suffix}"
-            body = re.sub(r"\s+", " ", schedule_text).strip()
-            anchor = (
-                f"[{_format_act_label(self.act_code)} | Schedule | "
-                f"Status: {self.status.value.upper()}]"
-            )
-            chunks.append(
-                LegalChunk(
-                    chunk_id=chunk_id,
-                    text=f"{anchor} {body}",
-                    metadata=ChunkMetadata(
-                        doc_type=DocumentType.STATUTE,
-                        status=self.status,
-                        act_or_citation=self.act_code,
-                        section_or_para="SCHEDULE",
-                        parent_heading="Schedule",
-                        year=self.year,
-                        search_aliases=[f"{act_short} Schedule", "Schedule", chunk_id],
-                    ),
+            windows = _split_into_windows(schedule_text, self.WINDOW_CHARS)
+            for number, window in enumerate(windows, start=1):
+                part = f"_{number}" if len(windows) > 1 else ""
+                chunk_id = f"{self.act_code}_SCHEDULE{part}{status_suffix}"
+                anchor = (
+                    f"[{_format_act_label(self.act_code)} | Schedule | "
+                    f"Status: {self.status.value.upper()}]"
                 )
-            )
+                window_text = re.sub(r"\s+", " ", window).strip()
+                chunks.append(
+                    LegalChunk(
+                        chunk_id=chunk_id,
+                        text=f"{anchor} {window_text}",
+                        metadata=ChunkMetadata(
+                            doc_type=DocumentType.STATUTE,
+                            status=self.status,
+                            act_or_citation=self.act_code,
+                            section_or_para="SCHEDULE",
+                            parent_heading="Schedule",
+                            year=self.year,
+                            search_aliases=[f"{act_short} Schedule", "Schedule", chunk_id],
+                        ),
+                    )
+                )
             return chunks
 
         for idx, pm in enumerate(part_matches):
@@ -357,7 +355,13 @@ class StatuteParser:
             r"\1. ",
             body_text,
         )
+        canonical = self._in_section_order(
+            list(self.CANONICAL_SECTION_PATTERN.finditer(normalized_text))
+        )
         matches = list(self.SECTION_PATTERN.finditer(normalized_text))
+        uses_canonical = len(canonical) >= max(3, len(matches))
+        if uses_canonical:
+            matches = canonical
         chapters = [
             (m.start(), re.sub(r"\s+", " ", m.group(1)).strip())
             for m in self.CHAPTER_PATTERN.finditer(normalized_text)
@@ -371,7 +375,9 @@ class StatuteParser:
                 named_chunks.extend(self._parse_schedule(schedule_text))
             return disambiguate_chunk_ids(named_chunks)
 
-        if not matches or self.ENACTED_SEC1_PATTERN.search(normalized_text) is not None:
+        if not uses_canonical and (
+            not matches or self.MARGINAL_SEC1_PATTERN.search(normalized_text) is not None
+        ):
             marginal_chunks = self._parse_marginal_sections(normalized_text, chapters)
             if len(marginal_chunks) > len(matches):
                 if schedule_text:
@@ -391,7 +397,15 @@ class StatuteParser:
 
             start_pos = match.end()
             end_pos = matches[idx + 1].start() if idx + 1 < len(matches) else len(normalized_text)
-            full_section_body = (match.group("body") + "\n" + normalized_text[start_pos:end_pos]).strip()
+            next_chapter = next((pos for pos, _ in chapters if start_pos <= pos < end_pos), end_pos)
+            full_section_body = (
+                match.group("body") + "\n" + normalized_text[start_pos:next_chapter]
+            ).strip()
+            if sec_title == UNTITLED:
+                sec_title = self._title_from_arrangement(clean_input, sec_num) or UNTITLED
+                omitted = self.OMITTED_SECTION_PATTERN.match(full_section_body)
+                if omitted is not None:
+                    sec_title = re.sub(r"\s+", " ", omitted.group("title")).strip(" .")
             chunks.extend(
                 self._split_section(sec_num, sec_title, full_section_body, chapter_label)
             )
@@ -400,6 +414,59 @@ class StatuteParser:
             chunks.extend(self._parse_schedule(schedule_text))
 
         return disambiguate_chunk_ids(chunks)
+
+    @staticmethod
+    def _section_key(sec_num: str) -> tuple[int, str]:
+        match = re.match(r"^(\d+)([A-Za-z]*)$", sec_num)
+        return (int(match.group(1)), match.group(2).upper()) if match else (0, "")
+
+    @classmethod
+    def _in_section_order(
+        cls, matches: list[re.Match[str]], group: str = "sec_num"
+    ) -> list[re.Match[str]]:
+        """Keeps the longest strictly increasing run of section (or subsection) numbers.
+
+        An Act numbers its provisions in order, so anything outside that run is a stray numbered
+        line or a wrapped cross-reference rather than a provision.
+        """
+        tail_keys: list[tuple[int, str]] = []
+        tail_idx: list[int] = []
+        previous: list[int] = [-1] * len(matches)
+        for idx, match in enumerate(matches):
+            key = cls._section_key(match.group(group))
+            slot = bisect.bisect_left(tail_keys, key)
+            previous[idx] = tail_idx[slot - 1] if slot > 0 else -1
+            if slot == len(tail_keys):
+                tail_keys.append(key)
+                tail_idx.append(idx)
+            else:
+                tail_keys[slot] = key
+                tail_idx[slot] = idx
+        kept: list[re.Match[str]] = []
+        cursor = tail_idx[-1] if tail_idx else -1
+        while cursor >= 0:
+            kept.append(matches[cursor])
+            cursor = previous[cursor]
+        kept.reverse()
+        return kept
+
+    @classmethod
+    def _in_subsection_order(cls, matches: list[re.Match[str]]) -> list[re.Match[str]]:
+        """Drops cross-references such as "sub-section / (1)" that wrapped onto a new line."""
+        candidates = [
+            m
+            for m in matches
+            if re.search(r"(?:section|clause)s?\s*$", m.string[: m.start()][-40:], re.I) is None
+        ]
+        return cls._in_section_order(candidates, group="sub_num")
+
+    @staticmethod
+    def _title_from_arrangement(text: str, sec_num: str) -> str | None:
+        """Looks up a section's title in the arrangement of sections at the front of the Act."""
+        match = re.search(
+            rf"(?m)^\s*{re.escape(sec_num)}\.\s*\n?\s*(?P<title>[A-Z][^\n]{{3,160}}?)\.?\s*$", text
+        )
+        return match.group("title").strip() if match is not None else None
 
     @staticmethod
     def _sec_base_int(sec_num: str) -> int:
@@ -497,7 +564,28 @@ class StatuteParser:
         body: str,
         chapter_label: str | None = None,
     ) -> list[LegalChunk]:
-        sub_matches = list(self.SUBSECTION_PATTERN.finditer(body))
+        amendment = self.STATE_AMENDMENT_PATTERN.search(body)
+        if amendment is not None and amendment.start() > 0:
+            # State amendments restate subsection numbers, so they must not be read as this section's.
+            central = self._split_section(
+                sec_num, sec_title, body[: amendment.start()].strip(), chapter_label
+            )
+            suffix = "_REPEALED" if self.status == LegalStatus.REPEALED else ""
+            pieces = _split_into_windows(body[amendment.start() :], self.WINDOW_CHARS)
+            return central + [
+                self._build_chunk(
+                    chunk_id=f"{self.act_code}_SEC_{sec_num}_STATE_AMENDMENTS_{n}{suffix}",
+                    sec_num=sec_num,
+                    sub_num=None,
+                    section_label=sec_num,
+                    sec_title=f"{sec_title} (State amendments)",
+                    content=piece,
+                    chapter_label=chapter_label,
+                )
+                for n, piece in enumerate(pieces, start=1)
+            ]
+
+        sub_matches = self._in_subsection_order(list(self.SUBSECTION_PATTERN.finditer(body)))
         status_suffix = "_REPEALED" if self.status == LegalStatus.REPEALED else ""
 
         if not sub_matches:
@@ -632,9 +720,13 @@ class StatuteParser:
             return list(self.crosswalk[chunk_id])
         status_suffix = "_REPEALED" if self.status == LegalStatus.REPEALED else ""
         base_id = f"{self.act_code}_SEC_{sec_num}{status_suffix}"
-        if base_id in self.crosswalk:
-            return list(self.crosswalk[base_id])
-        return []
+        # A subsection without its own entry inherits only links made to the section as a whole:
+        # BNS 103(2) does not replace IPC 302 just because BNS 103(1) does.
+        return [
+            target
+            for target in self.crosswalk.get(base_id, [])
+            if base_id in self.crosswalk.get(target, [base_id])
+        ]
 
     def _build_chunk(
         self,
@@ -651,10 +743,12 @@ class StatuteParser:
         superseded_by = linked_ids if self.status == LegalStatus.REPEALED else []
         supersedes = linked_ids if self.status == LegalStatus.ACTIVE else []
 
+        # Amendment brackets in a title would end the "[Act | Section | Status]" header early.
+        sec_title = re.sub(r"[\[\]]", "", sec_title).strip()
         act_short = self.act_code.split("_")[0]
         header_parts = [_format_act_label(self.act_code)]
         if chapter_label:
-            header_parts.append(chapter_label)
+            header_parts.append(re.sub(r"[\[\]]", "", chapter_label))
         header_parts.append(f"Section {section_label} — {sec_title}")
         header_parts.append(f"Status: {self.status.value.upper()}")
         if supersedes:
