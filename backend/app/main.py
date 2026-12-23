@@ -213,6 +213,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     retriever = HybridLegalRetriever(
         persist_directory=str(settings.nyaya_chroma_dir),
         reranker=reranker,
+        # More threads spin while they wait, which eats the small CPU share of a free host.
+        encoder_threads=1,
     )
     workflow = NyayaResearchWorkflow(
         retriever=retriever,

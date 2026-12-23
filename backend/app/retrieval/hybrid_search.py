@@ -137,6 +137,7 @@ class HybridLegalRetriever:
         reranker: LegalCrossEncoderReranker | None = None,
         rrf_k: int = 60,
         max_cache_size: int = 2048,
+        encoder_threads: int | None = None,
     ) -> None:
         self.collection_name = collection_name
         self.rrf_k = rrf_k
@@ -160,7 +161,9 @@ class HybridLegalRetriever:
             metadata={"hnsw:space": "cosine"},
         )
         # The arena never gives memory back, which matters on a host with 512 MB.
-        self._dense_encoder = TextEmbedding(model_name=dense_model, enable_cpu_mem_arena=False)
+        self._dense_encoder = TextEmbedding(
+            model_name=dense_model, threads=encoder_threads, enable_cpu_mem_arena=False
+        )
         # Retain sparse_model parameter for API compatibility; lexical search runs via SQLite FTS5
         self._sparse_model_name = sparse_model
         self._reranker = reranker
