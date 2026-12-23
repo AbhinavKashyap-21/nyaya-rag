@@ -46,14 +46,15 @@ On 1 July 2024, three new codes replaced India's Penal Code, Criminal Procedure 
 The law is shown first and never rewritten. An AI explanation is optional, and it has to earn its place.
 
 ```mermaid
-flowchart LR
-    Q([Question]) --> S["<b>Search</b><br/>meaning, exact words<br/>and section titles"]
-    S --> T["<b>Closest five sections</b><br/>repealed law left out<br/>unless you ask for it"]
+%%{init: {"flowchart": {"wrappingWidth": 280, "nodeSpacing": 28, "rankSpacing": 28, "diagramPadding": 4}}}%%
+flowchart TB
+    Q([Question]) --> S["<b>Search</b><br/>meaning, exact words and section titles"]
+    S --> T["<b>Closest five sections</b><br/>repealed law left out unless you ask for it"]
     T --> L([The law, word for word])
     T -. "if you ask for an explanation" .-> D["<b>AI draft</b><br/>every claim cites a passage"]
-    D --> V{"<b>Citation check</b>"}
-    V -- supported --> A([Explanation with sources])
+    D --> V["<b>Citation check</b>"]
     V -- "not supported" --> L
+    V -- supported --> A([Explanation with sources])
     classDef red fill:#b3102f,stroke:#b3102f,color:#fff
     classDef green fill:#0a6847,stroke:#0a6847,color:#fff
     class V red
