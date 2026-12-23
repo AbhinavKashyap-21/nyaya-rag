@@ -139,7 +139,7 @@ export function parseChunkId(rawId: string): ParsedChunkMeta {
 
   // 2. Statute pattern: e.g., BNSS_2023_SEC_35_SUB_1_ACTIVE / CRPC_1973_SEC_41_REPEALED
   const statuteMatch =
-    /^([A-Z]+)_(\d{4})_SEC_([A-Z0-9]+)(?:_SUB_([A-Z0-9]+))?(?:_(ACTIVE|REPEALED|AMENDED))?$/.exec(
+    /^([A-Z]+)_(\d{4})_SEC_([A-Z0-9]+)(?:_SUB_([A-Z0-9]+))?(?:_(?:PROVISO|EXPLANATION|STATE_AMENDMENTS)_[A-Z0-9]+)?(?:_(ACTIVE|REPEALED|AMENDED))?(?:_(?:PROVISO|EXPLANATION)_[A-Z0-9]+)?$/.exec(
       chunkId,
     );
   if (statuteMatch !== null) {

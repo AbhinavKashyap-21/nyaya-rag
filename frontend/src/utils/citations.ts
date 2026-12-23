@@ -41,7 +41,7 @@ export function formatShortCitation(rawId: string): string {
   //    e.g. BNSS_2023_SEC_35_SUB_1, IPC_1860_SEC_420_REPEALED,
   //    IPC_1860_SEC_120B_SUB_2_REPEALED_EXPLANATION_1
   const statuteMatch =
-    /^([A-Z]+)_(\d{4})_SEC_([A-Z0-9]+)(?:_SUB_([A-Z0-9]+))?(?:_(REPEALED|ACTIVE|AMENDED))?(?:_(PROVISO|EXPLANATION)_([A-Z0-9]+))?(?:_(REPEALED|ACTIVE|AMENDED))?(?:_V\d+)?$/.exec(
+    /^([A-Z]+)_(\d{4})_SEC_([A-Z0-9]+)(?:_SUB_([A-Z0-9]+))?(?:_(REPEALED|ACTIVE|AMENDED))?(?:_(PROVISO|EXPLANATION|STATE_AMENDMENTS)_([A-Z0-9]+))?(?:_(REPEALED|ACTIVE|AMENDED))?(?:_V\d+)?$/.exec(
       clean,
     );
   if (statuteMatch !== null) {
@@ -60,7 +60,9 @@ export function formatShortCitation(rawId: string): string {
         ? ` Proviso ${childNum ?? ""}`.trimEnd()
         : childKind === "EXPLANATION"
           ? ` Expl. ${childNum ?? ""}`.trimEnd()
-          : "";
+          : childKind === "STATE_AMENDMENTS"
+            ? " State amendments"
+            : "";
     const isRepealed = status1 === "REPEALED" || status2 === "REPEALED";
     const isAmended = status1 === "AMENDED" || status2 === "AMENDED";
     const statusPart = isRepealed ? " (Repealed)" : isAmended ? " (Amended)" : "";
@@ -69,13 +71,13 @@ export function formatShortCitation(rawId: string): string {
   }
 
   // 3. Schedule pattern: e.g. BSA_2023_SCHEDULE_PART_A
-  const scheduleMatch = /^([A-Z]+)_(\d{4})_SCHEDULE(?:_([A-Z0-9_]+))?$/.exec(clean);
+  const scheduleMatch = /^([A-Z]+)_(\d{4})_SCHEDULE(?:_([A-Z0-9_]+?))?(_REPEALED)?$/.exec(clean);
   if (scheduleMatch !== null) {
     const actRaw = scheduleMatch[1] ?? "";
     const act = ACT_DISPLAY_MAP[actRaw] ?? actRaw;
     const year = scheduleMatch[2] ?? "";
     const tail = (scheduleMatch[3] ?? "").replace(/_/g, " ");
-    return `${act} ${year} Schedule${tail ? ` ${tail}` : ""}`.trim();
+    return `${act} ${year} Schedule${tail ? ` ${tail}` : ""}${scheduleMatch[4] ? " (Repealed)" : ""}`.trim();
   }
 
   // 4. Graceful fallback
